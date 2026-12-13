@@ -109,7 +109,7 @@ pub fn set_fade(gain: u8) {
 fn apply_volume() {
     // The title's fade-out leaves FADE at zero; the fight's song has no fade.
     let (gain, fade) = if unsafe { BOSS.phase } != Boss::Off {
-        (BOSS_GAIN, unsafe { BOSS_FADE })
+        (BOSS_GAIN, unsafe { HK_MUSIC_BOSS_FADE })
     } else {
         (TITLE_GAIN, unsafe { FADE })
     };
@@ -335,8 +335,10 @@ static mut BOSS: BossState = BossState {
 pub fn boss_active() -> bool {
     unsafe { BOSS.want || BOSS.phase != Boss::Off }
 }
-/// The fight's XA gain while `Floor Break`'s snapshot fades it (128 is 1.0).
-static mut BOSS_FADE: u8 = 128;
+/// The fight's XA gain while `Floor Break`'s snapshot fades it (128 is 1.0). Exported for walk-hornet-death: unexported,
+/// the link map names it `hk_psx::music::BOSS_FADE (.0)` and psoxide-gate cannot resolve it.
+#[no_mangle]
+pub static mut HK_MUSIC_BOSS_FADE: u8 = 128;
 /// An area snapshot no cooked mix uses: `Silent`, which `mix` answers with
 /// silence and which differs from every real snapshot, so the next scene or
 /// music region that applies one is heard again.
@@ -826,7 +828,7 @@ fn boss_service(now: u32) {
             b.fade_len = 0;
         } else {
             unsafe {
-                BOSS_FADE = (128 * (b.fade_len as u32 - elapsed) / b.fade_len as u32) as u8;
+                HK_MUSIC_BOSS_FADE = (128 * (b.fade_len as u32 - elapsed) / b.fade_len as u32) as u8;
             }
             apply_volume();
         }
@@ -844,7 +846,7 @@ fn boss_service(now: u32) {
             unsafe {
                 HK_MUSIC_BOSS = 1;
                 HK_MUSIC_BOSS_TRACK = b.track as u32;
-                BOSS_FADE = 128;
+                HK_MUSIC_BOSS_FADE = 128;
             }
             apply_volume();
             spu::enable_cd_audio(true);

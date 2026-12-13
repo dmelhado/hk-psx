@@ -3,7 +3,7 @@ title Fungus1_31's Toll Machine with 49 Geo: Yes is not selectable, No closes th
 max_ticks 6000
 # Boots from tools/cards/toll-31-geo49.mcd (a seeded record: the left machine, 49 Geo, one short of the toll).
 card toll-31-geo49.mcd
-wait 300
+wait 600
 press cross
 wait 40
 press cross

@@ -56,16 +56,50 @@ timing has been measured. The ledger names each gap and its cause.
 
 ## Validation
 
-Every build replays 26 route tapes from `tools/tapes` against the final CUE and
-fails on any fault or on a pinned value (`REQUIRED` in `host/hk-build/main.rs`).
-Most boot from a card fixture under `tools/cards` so each tests one thing. Four
-do not: the journey (`journey-kings`, `journey-crossroads`,
-`journey-false-knight`, `journey-reload`) starts a new game on an empty card,
-climbs King's Pass, saves in Dirtmouth, crosses the Crossroads to the stag
-bench, kills the False Knight, saves, and reloads to find the boss gone and the
-arena open, carrying one card through four power cycles. It uses the
-Invincibility cheat to travel and turns it off for the fight, and a pin proves
-the kill happened with no cheat on.
+A build validates three kinds of replay against the final disc (`validate` in
+`host/hk-build/main.rs`); only routes with a `.pins` file in `tools/tapes` are
+checked, and a fault or a pinned value (`REQUIRED`) fails the build:
+
+- **Open-loop route tapes** (51 on 2026-12-13): recorded pad input. Most boot
+  from a card fixture under `tools/cards` so each tests one thing. They play only
+  on a route-input disc (`HK_GUEST_FEATURES=route-input`: no intro movies, a
+  fixed start); on the shipping disc nearly all fail.
+- **Closed-loop journeys** (`journey-kings`, `journey-crossroads`; the
+  `journey-false-knight` and `journey-reload` segments have no `.pins` and are
+  skipped): a new game on an empty card, King's Pass, Dirtmouth, the
+  Crossroads. They need psoxide-gate: `HK_PSX_GATE` (path) and
+  `HK_PSX_GATE_SHA256`.
+- **Walk scripts** (39 in `tools/walks`, docs/ROUTES.md "Walks"): compiled
+  closed-loop scripts that play the shipping disc in `HK_WALK_LIBRARY`, with
+  its link map from `<library>/game.map`, else the last build's
+  (`.hkpsx/build.json`). The driver plays them one at a time (about 35
+  minutes).
+
+Because the tapes and the walks want different discs, a full validation on this
+fork is four steps. Test discs go in a temporary folder inside the disc
+library, which is deleted afterwards; the shipping disc is built last so
+`build/` and `.hkpsx/build.json` describe it:
+
+```sh
+export HK_OVERLAY_SDK=$PWD/local/overlay-sdk CARGO_BUILD_JOBS=10 HK_COOK_JOBS=6
+export HK_PSX_GATE=$PWD/.hkpsx/emulator/$(sed -n 's/.*"revision": "\([0-9a-f]*\)".*/\1/p' emulator.lock.json)/target/release/psoxide-gate
+export HK_PSX_GATE_SHA256=$(sha256sum "$HK_PSX_GATE" | cut -d' ' -f1)
+CAP="systemd-run --user --scope -p MemoryMax=11G -p MemorySwapMax=1G --quiet"
+LIB=~/"Downloads/ps1 games"
+# 1. the route-input test disc, in a temporary library folder
+HK_GUEST_FEATURES=route-input $CAP cargo hk-build build --no-validate --library "$LIB/hk-psx-route-input"
+# 2. the tapes and journeys on it, the walks on the shipping disc
+HK_WALK_LIBRARY="$LIB" $CAP cargo hk-build validate --library "$LIB/hk-psx-route-input"
+# 3. delete the test disc
+rm -r "$LIB/hk-psx-route-input"
+# 4. rebuild the shipping disc (the cook cache makes this about 3.5 minutes)
+$CAP cargo hk-build build --no-validate
+```
+
+On this 24-thread, 15 GB machine, 10 compile jobs and 6 cook jobs peaked at
+10.8 GB under an 11 GB cap (`systemd-run --user --scope -p MemoryMax=11G`);
+do not go higher. The walks are independent of each other and run in about 11
+minutes eight at a time, but the driver does not run them in parallel yet.
 
 The current game is always `~/Downloads/ps1 games/Hollow Knight (hk-psx).cue`. There are no
 alternate candidate or telemetry discs; every build updates this same entry.
@@ -139,9 +173,9 @@ cookers, the guest cargo build, the disc packer and the replays, and fails the b
 Three caches keep it fast: the region cook (per region, misses cooked by one
 worker process per scene), the asset stage (skipped when no cooker code, the
 region report or a generated output changed) and the menu. The independent
-route replays run concurrently and the four journey segments run one after
-another beside them, each on the card the one before it wrote, so the journey
-sets the validation's wall time. `--recook` bypasses the caches.
+route replays run concurrently and the journey segments run one after
+another beside them, each on the card the one before it wrote; the walks
+run after them, one at a time, and set the validation's wall time. `--recook` bypasses the caches.
 
 The cookers are moving from Python (`host/*.py`) to Rust, one tool at a time,
 each port byte-identical to the Python it replaces before the Python goes.
