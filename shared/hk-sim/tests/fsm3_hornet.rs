@@ -235,8 +235,9 @@ fn hornet_matches_the_original() {
     let times: Vec<f64> = frames.iter().map(|f| f.time).collect();
     let time_at = |u: i64| times[frame_at(u)];
     let mut theirs: Vec<Obs> = vec![];
-    let mut wait_enter: HashMap<usize, i64> = HashMap::new();
-    let mut wait_queue: HashMap<usize, Vec<(i64, f64)>> = HashMap::new();
+    // Every WaitRandom the original entered, per FSM, in order, with the time it finished at (None: the state left by another
+    // event first, as Run does at a wall, so the kernel's wait must not end on its own either).
+    let mut wait_queue: HashMap<usize, Vec<(i64, Option<f64>)>> = HashMap::new();
     let mut last_action: HashMap<usize, String> = HashMap::new();
     let mut pending_draw: HashMap<(usize, String), usize> = HashMap::new();
     for r in rows.iter().filter(|r| r.fsm.contains('#')) {
@@ -247,7 +248,7 @@ fn hornet_matches_the_original() {
             "TRANSITION" => theirs.push((r.unity.max(first), "TRANS", f, r.a.clone(), r.b.clone())),
             "ACTION_ENTER" => {
                 if r.a == "WaitRandom" {
-                    wait_enter.insert(f, r.unity);
+                    wait_queue.entry(f).or_default().push((r.unity, None));
                 }
                 if r.a.starts_with("SendRandomEvent") {
                     frames[at].draws.push((f, None));
@@ -284,10 +285,10 @@ fn hornet_matches_the_original() {
                             frames[at].draws[i].1 = Some(r.a.clone());
                         }
                     } else if r.b.contains("WaitRandom") {
-                        if let Some(start) = wait_enter.get(&f) {
-                            // Fed in order per FSM, as the time the original's wait ended at: the length is worked out on the
-                            // frame our entry happens, however many frames that is from the original's.
-                            wait_queue.entry(f).or_default().push((*start, time_at(r.unity)));
+                        // Fed in order per FSM, as the time the original's wait ended at: the length is worked out on the
+                        // frame our entry happens, however many frames that is from the original's.
+                        if let Some(w) = wait_queue.get_mut(&f).and_then(|q| q.last_mut()) {
+                            w.1 = Some(time_at(r.unity));
                         }
                     }
                 }
@@ -305,7 +306,7 @@ fn hornet_matches_the_original() {
         }
     }
 
-    let mut wait_next: Vec<(usize, std::collections::VecDeque<(i64, f64)>)> = wait_queue
+    let mut wait_next: Vec<(usize, std::collections::VecDeque<(i64, Option<f64>)>)> = wait_queue
         .into_iter()
         .map(|(f, mut q)| {
             q.sort_by_key(|w| w.0);
@@ -361,7 +362,9 @@ fn hornet_matches_the_original() {
             // Offered afresh every frame until our entry takes it: just under the length that ends the wait on the frame
             // the original's ended (a taken draw is the front of the queue, gone on the next frame).
             h.env.forced_wait[(*f).min(23)] = match q.front() {
-                Some((_, end)) => (q16(end - fr.time) - 40).max(0),
+                Some((_, Some(end))) => (q16(end - fr.time) - 40).max(0),
+                // A wait the original left by another event: it does not end on its own.
+                Some((_, None)) => i32::MAX,
                 // Past the last wait the original finished: the one it was in when the recording ended never finishes.
                 None => i32::MAX,
             };
@@ -488,8 +491,11 @@ const KNOWN: &[(usize, &str, usize)] = &[
     (0, "airdash against landing: the contact frame", 292),
     // The Needle's return is an iTween whose time is its distance over its speed, and the distance is the physics' position.
     (1, "needle return, two frames late: its iTween length", 10),
-    // The range FSM flips on the trigger callbacks the replay replays from rows that carry frames, not sub-frame order.
-    (6, "trigger order inside a frame", 3145),
+    // The range FSM flips on the trigger callbacks the replay replays from rows that carry frames, not sub-frame order. On the
+    // Linux trace (2026-12-13) its every-frame Detect/Exit loop is a frame out of phase already during the greeting.
+    (6, "trigger order inside a frame", 1115),
+    // The Needle's own Control waits on the same iTween as Stun Control's return (FSM 1).
+    (8, "needle return, two frames late: its iTween length", 12),
 ];
 
 fn compare(ours: &[Obs], theirs: &[Obs], fsm_count: usize, skew: i64, n: &Names) -> Result<usize, String> {

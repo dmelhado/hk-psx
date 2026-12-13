@@ -1,0 +1,22 @@
+{
+  "name": "hornet1-arena",
+  "port": {
+    "disc": "~/Downloads/ps1 games/Hollow Knight (hk-psx).cue",
+    "map": "build/hk-psx-normal.map",
+    "polls": 1,
+    "events": "0:left:60,90:cross:3,114:cross:3,138:cross:3,162:cross:3,186:cross:3,210:cross:3,234:cross:3,258:cross:3,282:cross:3,306:cross:3"
+  },
+  "window": {
+    "ticks": 7200
+  },
+  "og": {
+    "scene": "Fungus1_04",
+    "gate": "right1",
+    "seed": 1,
+    "timeout": 1800,
+    "fsmtrace": "Hornet Boss 1,Hornet Infected Knight Encounter",
+    "fsmsend": "Hornet Infected Knight Encounter|Encounter|START|60",
+    "fsmseek": "Hornet Boss 1|6|0|330",
+    "player_data": "health=99;maxHealth=99"
+  }
+}
