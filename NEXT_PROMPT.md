@@ -1,6 +1,70 @@
 # Hollow Knight PS1: current handoff
 
-## Current state (2026-09-17)
+## Current state (2026-12-13, fork dmelhado/hk-psx)
+
+This section is current. Every section below it is history: its build numbers,
+paths (`/Users/ebonura/...`), SDK pins, CrossOver source and push rules are out
+of date. AGENTS.md, README.md and the top of docs/STATUS.md are authoritative.
+
+**Where the work happens.** This is a fork of EBonura/hk-psx developed on Linux.
+Work on `main`, which is the fork's own history with upstream merged in
+(`git fetch upstream && git merge upstream/main`, then rebuild and replay the
+walks; never rebase pushed history). `linux-build` is the branch of the open
+upstream PR #2: do not push to it. Ask before any push, PR or other outward
+action.
+
+**The disc.** One playable pair, `~/Downloads/ps1 games/Hollow Knight (hk-psx).cue`
+and `.bin`, cooked from the private Windows copy at `~/hk-source/windows`.
+66 scenes in 1,078 views: King's Pass, Dirtmouth, 43 Forgotten Crossroads
+scenes and 20 Greenpath scenes, through Hornet's arena (Fungus1_04). One walk plays
+a new game from the title to Hornet beaten, through the False Knight, the
+Crest, the Mound's spell and the Elder Baldur (walk-new-game-to-hornet, 264
+checks).
+
+**The plan.** docs/plans/COMPLETE_GAME_SOL.md defines 32 packages (P00-P31) in
+seven milestones; docs/plans/COMPLETE_GAME_PROGRESS.md tracks them, with one
+row per package in its "Package state" table. M0 (import) is done; M1 to M4
+(scalable content, connected world, persistent adventure, combat roster) are
+in progress; M5 and M6 have not started. The ledger names the per-scene linked
+RAM cost (P05, about 3.2 KB per scene against 501 scenes) as the constraint on
+finishing the game. P19/P20 admit 182 of 236 enemy placements in the packed
+world.
+
+**Build and validate** (README "Validation" has the exact commands):
+
+- Build with `HK_OVERLAY_SDK=$PWD/local/overlay-sdk CARGO_BUILD_JOBS=10
+  HK_COOK_JOBS=6` under `systemd-run --user --scope -p MemoryMax=11G
+  -p MemorySwapMax=1G`. Higher parallelism has exhausted this machine's 15 GB.
+- 51 open-loop tapes need a `HK_GUEST_FEATURES=route-input` disc, built into a
+  temporary folder inside the disc library and deleted afterwards. The driver
+  refuses a movie disc for tapes.
+- Closed-loop journeys and the 39 walks (`tools/walks`: walk-*.walk plus
+  shared fragments) need `HK_PSX_GATE`
+  and `HK_PSX_GATE_SHA256`, which point at the pinned emulator's psoxide-gate
+  under `.hkpsx/emulator/`. `HK_VALIDATE_ONLY=walks cargo hk-build routes`
+  plays only the walks: 8 at a time, about 11 minutes.
+- Rebuild the shipping disc last.
+
+On 2026-12-13 everything validate runs passed: 51/51 tapes, journey-kings and
+journey-crossroads, 39/39 walks, the power-cut save check, 0 hazards.
+
+**The original-game oracle.** `tools/hkref` runs the native Linux build
+(`~/hk-source/linux`) headless; see tools/hkref/README.md. tools/compare_sources.py
+found the Linux and Windows data the same apart from expected platform
+differences (videos, platform assemblies) and six unexplained objects. Do not
+trust the oracle in White_Palace_02, Room_Sly_Storeroom, Crossroads_02,
+Abyss_09 or the Colosseum's teleport hashes without checking those first
+(docs/BOOTSTRAP.md).
+
+**Open choices for the next session** (the user picks):
+
+- Play the disc and fix what the user reports, adding a walk test for each fix.
+- Compare an existing fight (Hornet, the False Knight) against hkref traces.
+- P05 per-scene RAM.
+- The P19/P20 enemy roster.
+- Upstream contributions wait until PR #2 is resolved.
+
+## History: state on 2026-09-17
 
 Build 94 is the sole disc: King's Pass, Dirtmouth and the whole Forgotten
 Crossroads (45 scenes, 693 views) connected by the authored gates,
@@ -329,7 +393,7 @@ Memory: code340680/data771376/BSS567812/alignment8, span1679876,
 end0x801aa204, gap302332 before49152-byte stack. Main32120, nested reserve17032.
 Scene arena354032, scratch948/1024. Linked budgets are not stack high-water.
 
-## Mandatory build discipline
+## Mandatory build discipline (upstream, 2026-09; superseded by AGENTS.md)
 
 Exactly one playable pair, ALWAYS and ONLY in the user's library:
 `/Users/ebonura/Downloads/ps1 games/Hollow Knight (hk-psx).bin` and `Hollow Knight (hk-psx).cue`.
