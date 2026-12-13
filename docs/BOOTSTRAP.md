@@ -1,5 +1,47 @@
 # Bootstrap observations
 
+## Game sources on this fork (2026-12-13)
+
+This fork builds on Linux (Debian 13) from private copies kept outside Steam:
+
+- `~/hk-source/windows/`: a copy of the Windows depot (from the Proton
+  install). The cook input; tools/doctor.py selects it before any Steam
+  library.
+- `~/hk-source/linux/`: the native Linux depot, fetched with SteamCMD. The
+  hkref oracle only (`hollow_knight.x86_64`).
+
+Observed in both: Steam build ID `22529139`, Unity `6000.0.61f1`, Mono
+scripting (not IL2CPP).
+
+Comparison of the two, observed:
+
+- `PlayMaker.dll` is byte-identical. `Assembly-CSharp.dll` differs in 38
+  methods, all platform services (InControl input, GameCore saves, Steam) once
+  MethodSpec (0x2B) tokens are resolved to names; host/inspect_il.py does not
+  resolve them, so a naive IL diff reports about 300 false differences.
+- `tools/compare_sources.py` swept all 1,623 data files (2.07 million objects;
+  525 files byte-identical). Apart from renumbering and platform encodings
+  (the MonoBehaviour m_Script PPtr, textures, shaders, preload lists, player
+  settings, 332 Xbox/GOG-only scripts, cinematics as MP4/H.264 on Windows and
+  WebM/VP8 on Linux), it found six differences:
+  - White_Palace_02 (level366): in the Linux build `wp_floor_long` is a root
+    object instead of a child of `white_palace_plat_set_01`, so it sits about
+    (125, 44) units away from where Windows places it.
+  - Sprite meshes tessellated slightly differently: `Sly_Storeroom_0021_7`
+    (Room_Sly_Storeroom), `temple_ext_01` (Crossroads_02) and the physics
+    shape of `lighthouse_light_0001_1` (Abyss_09).
+  - The SceneTeleportMap asset records different editor `SceneFileHash` values
+    for Room_Colosseum_Bronze and Room_Colosseum_Silver.
+  - Also from the cinematics: StagTunnelRun is 3.87 s (116 frames) on Windows
+    and 4.30 s (129 frames) on Linux; FinalD and FinalE are 1080p on Windows and
+    720p on Linux.
+
+So the native Linux build is a faithful oracle for gameplay except in the
+scenes and clips named above. The Windows-only observations below are kept as
+the record of upstream's setup.
+
+## Upstream setup (2026-09-08)
+
 Recorded 2026-09-08 during setup. Recheck all installation and toolchain state.
 
 ## Authoritative local game source: Windows in CrossOver

@@ -3,8 +3,8 @@
 ## Objective
 
 Build a native Hollow Knight port for original PS1 hardware using the user's
-Windows Steam copy installed in CrossOver as build input, with a reproducible bring-your-own-assets
-workflow like the sibling hl-psx project. Begin with an authentic playable
+Windows build of the game as build input (see "Local inputs and scope"), with a
+reproducible bring-your-own-assets workflow like the sibling hl-psx project. Begin with an authentic playable
 room and expand toward the full game. Do not confuse a prototype with a
 complete port or promise full compatibility before investigating the source.
 
@@ -45,10 +45,22 @@ skill for guest build, emulator and hardware work.
   An explicit telemetry build replaces this same pair. Report unresolved replay
   failures honestly; a successful build does not imply seamless performance.
 
-- Use the Windows installation in CrossOver. Do not use the macOS Steam copy
-  or fall back to it when Windows source discovery fails. Re-derive all version,
+- The cook input is always a Windows build of the game (hollow_knight.exe
+  beside hollow_knight_Data). On this fork it is the private copy at
+  `~/hk-source/windows/` (a copy of the Windows depot kept outside Steam, so a
+  Steam update cannot change the input); tools/doctor.py selects it first,
+  `--hollow-knight DIR` or `HK_DIR` override it, and a Steam install in
+  CrossOver (macOS) or Proton (Linux) is the fallback. Re-derive all version,
   assembly and asset-format assumptions from the Windows files.
-- Steam files and saves are read-only build inputs. Do not change the install.
+- A native build is the hkref oracle only, never cook input and never a
+  fallback when Windows discovery fails: `~/hk-source/linux/` (the Linux depot)
+  on Linux, the macOS Steam copy on macOS. Both copies are Steam build
+  22529139, Unity 6000.0.61f1, Mono. `tools/compare_sources.py` checks a native
+  copy against the Windows one object by object; rerun it after either changes
+  and read its unexplained differences before trusting the oracle in the scenes
+  it names.
+- Steam files, the `~/hk-source` copies and saves are read-only build inputs.
+  Do not change them.
 - Disc images must ALWAYS and ONLY be written to `~/Downloads/ps1 games/`,
   the user's PS1 library. This includes temporary and diagnostic BIN/CUE images.
   Do not retain duplicate discs in this repository, even in ignored directories.
@@ -58,7 +70,9 @@ skill for guest build, emulator and hardware work.
 - Work in hk-psx. Read sibling projects for patterns; only change a sibling
   when necessary for a demonstrated blocker and explain that change.
 - Do not publish, push a remote, burn a disc or alter Steam settings as part
-  of routine development. This task starts as a local repository.
+  of routine development. This fork (origin dmelhado/hk-psx, upstream
+  EBonura/hk-psx) changes upstream's source rules above; ask before pushing or
+  opening pull requests.
 - Check licenses before reusing code. Use lawful local inputs and public
   documentation; do not rely on leaked source or redistribute retail content.
 

@@ -2816,7 +2816,7 @@ fn closed_routes(root: &Path, options: &Options, measure: bool) -> Result<()> {
 fn usage() -> ! {
     eprintln!(
         "usage: cargo hk-build <cook|build|prelink|pgo|validate|routes|cuts|tape-hold|tape-stall|tape-extend|phase-sweep|pace-pins|earned-focus|gate-receipt|disc|card-check|intro-cook|walk-compile|scene-specs|store|determinism|help> [--recook] [--telemetry] [--no-validate]\n       \
-         [--hollow-knight DIR] [--sdk-source DIR] [--emulator-source DIR] [--frontend PATH] [--tape PATH]... [--jobs N] [--prune] [--repin] [--resume]\n\
+         [--hollow-knight DIR (or HK_DIR; default ~/hk-source/windows, then Steam: tools/doctor.py)] [--sdk-source DIR] [--emulator-source DIR] [--frontend PATH] [--tape PATH]... [--jobs N] [--prune] [--repin] [--resume]\n\
          cook      verify source and SDK, then cook regions only; stop before guest work\n\
          build     cook (cached), build the guest, replace 'Hollow Knight (hk-psx)'.bin/.cue in --library, report, then validate\n\
          prelink   link and publish the guest against the last cook's data, without cooking (host/hk-build/prelink.rs)\n\

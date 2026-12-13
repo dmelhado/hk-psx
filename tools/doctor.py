@@ -1,5 +1,15 @@
 #!/usr/bin/env python3
-"""Discover Windows Hollow Knight in CrossOver (macOS) or Steam Proton (Linux); no third-party packages required."""
+"""Select the Windows Hollow Knight install the cookers read; no third-party packages required.
+
+Candidates, in order: --hollow-knight or HK_DIR when given (then nothing else);
+else a private copy at ~/hk-source/windows (PRIVATE_COPY: a copy of the Windows
+depot kept outside Steam, so a Steam update cannot change the cook input), then
+Steam libraries in CrossOver bottles (macOS) and native Steam's Proton installs
+(Linux). The first install with a Windows layout is written first in
+.hkpsx/doctor.json, which every cooker and the build driver read
+(`installs[0]`). A native Linux or macOS build is never accepted: the cook
+input must carry hollow_knight.exe.
+"""
 
 import argparse
 import json
@@ -11,6 +21,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 APP_ID = "367520"
+PRIVATE_COPY = Path.home() / "hk-source/windows"
 
 
 def vdf_value(text, key):
@@ -108,6 +119,8 @@ def main():
     if args.hollow_knight:
         candidates.append((Path(args.hollow_knight).expanduser().resolve(), None))
     else:
+        if PRIVATE_COPY.is_dir():
+            candidates.append((PRIVATE_COPY.resolve(), None))
         for library in steam_libraries():
             manifest = library / f"steamapps/appmanifest_{APP_ID}.acf"
             name = "Hollow Knight"
@@ -122,8 +135,14 @@ def main():
             installs.append(inspect(install, manifest))
         except OSError as error:
             installs.append({"install": str(install), "layout_detected": False, "error": str(error)})
+    # Consumers read installs[0]: put the selected install (the first detected) there.
+    installs.sort(key=lambda item: not item["layout_detected"])
+    selected = installs[0] if installs and installs[0]["layout_detected"] else None
+    origin = ("explicit (--hollow-knight / HK_DIR)" if args.hollow_knight else
+              "private copy" if selected and Path(selected["install"]) == PRIVATE_COPY.resolve() else
+              "Steam (Proton)" if sys.platform.startswith("linux") else "Steam (CrossOver)")
     report = {
-        "schema_version": 2, "app_id": APP_ID, "source_platform": "Windows (Steam Proton)" if sys.platform.startswith("linux") else "Windows (CrossOver)",
+        "schema_version": 2, "app_id": APP_ID, "source_platform": "Windows", "source_origin": origin,
         "note": "Layout discovery only. Steam completion and asset integrity are not verified.",
         "installs": installs,
         "host_tools": {name: shutil.which(name) for name in
@@ -135,11 +154,15 @@ def main():
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2) + "\n")
     found = any(item["layout_detected"] for item in installs)
-    print("Windows Hollow Knight layout detected." if found else "No Windows Hollow Knight layout detected in CrossOver or Linux Steam. Use --hollow-knight with its host path; macOS installs are excluded.")
+    print(f"Windows Hollow Knight layout detected ({origin})." if found else
+          (f"No Windows Hollow Knight layout at {args.hollow_knight} (--hollow-knight / HK_DIR)." if args.hollow_knight else
+           f"No Windows Hollow Knight layout detected at {PRIVATE_COPY}, in CrossOver or in Linux Steam. "
+           "Use --hollow-knight or HK_DIR with its host path.") + " Native Linux and macOS builds are excluded.")
     for item in installs:
-        print(f"  Source: {item['install']}")
+        mark = "Selected" if item is selected else "Also found" if item["layout_detected"] else "Rejected"
+        print(f"  {mark}: {item['install']}")
         if item.get("unity_version_candidates"):
-            print("  Unity header: " + ", ".join(item["unity_version_candidates"]))
+            print("    Unity header: " + ", ".join(item["unity_version_candidates"]))
     print(report["note"])
     print(f"Report: {output}")
     return 0 if found else 1

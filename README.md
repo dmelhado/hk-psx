@@ -3,7 +3,7 @@
 > **Largely written with agentic coding.** I direct the agents and test their work in two places: PSoXide's emulator, which profiles every cycle, and a real PlayStation, which shows me where the emulator is wrong. Working between them is where the accuracy and the speed come from. [How PSoXide is built](https://ebonura.github.io/PSoXide/how-its-built/)
 
 A native Hollow Knight port experiment for original PlayStation, built from the
-user's Windows Steam copy in CrossOver. Nothing is hand-authored: rooms, sprites,
+user's own Windows copy of the game (see Game sources below). Nothing is hand-authored: rooms, sprites,
 text, audio and gameplay numbers are cooked from the local install by the
 Python cookers in `host/`.
 
@@ -70,10 +70,41 @@ the kill happened with no cheat on.
 The current game is always `~/Downloads/ps1 games/Hollow Knight (hk-psx).cue`. There are no
 alternate candidate or telemetry discs; every build updates this same entry.
 
+## Game sources
+
+The cookers read a Windows build of the game (Steam app 367520, build 22529139,
+Unity 6000.0.61f1, Mono): `hollow_knight.exe` beside `hollow_knight_Data`.
+`tools/doctor.py` selects it and records it in `.hkpsx/doctor.json`, which every
+cooker and the build driver read; the driver reruns the doctor on each build.
+In order, it takes:
+
+1. `--hollow-knight DIR` (on the doctor or on `cargo hk-build`), or `HK_DIR`;
+2. a private copy at `~/hk-source/windows/`;
+3. a Steam install in a CrossOver bottle (macOS) or native Steam's Proton
+   library (Linux).
+
+A private copy keeps a Steam update from changing the cook input under a build.
+On Linux, make one from the Proton install and fetch the native Linux build
+beside it for the hkref oracle (tools/hkref), for example with SteamCMD
+(`+@sSteamCmdForcePlatformType linux +force_install_dir ~/hk-source/linux
++login USER +app_update 367520 validate`). Check the two still match after
+either changes:
+
+```sh
+.venv/bin/python -I tools/compare_sources.py ~/hk-source/windows ~/hk-source/linux
+```
+
+It compares every data file object by object and lists what is not explained by
+renumbering or by the platform (textures, shaders, videos, settings); the report
+is `.hkpsx/source-compare.json`. A native Linux or macOS build is never cook
+input. All of these are read-only inputs: never modify them, and never commit
+or publish their content or anything cooked from them.
+
 ## Build locally
 
-Prerequisites: Python 3.11+, Rust/rustup, Git, mipsel-none-elf-objdump, the Windows
-Steam install, and the sibling PSoXide checkout containing the pinned revision.
+Prerequisites: Python 3.11+, Rust/rustup, Git, mipsel-none-elf-objdump, a Windows
+copy of the game (Game sources above), and the sibling PSoXide checkout
+containing the pinned revision.
 The first build installs pinned host Python packages in .venv. Rust selects
 nightly-2026-03-25 and uses SDK components without the 3D engine.
 
@@ -96,7 +127,7 @@ cargo hk-build validate --frontend ../PSoXide-emulator/target/release/frontend
 # .hkpsx/emulator, so a given pin always yields the same profile and image.
 # Needs a checkout path without spaces; the profile is rebuilt every run:
 cargo hk-build pgo
-# Explicit Windows installation and SDK source overrides:
+# Explicit Windows installation (or HK_DIR) and SDK source overrides:
 cargo hk-build build --hollow-knight "/path/to/Hollow Knight" --sdk-source "../PSoXide"
 ```
 
@@ -150,11 +181,12 @@ Crystal Heart, hold Triangle for the Dream Nail, R1 quick casts and L1 holds the
 own PlayStation layout; the map needs one bought from Cornifer). The Cheats page's Reset session row
 resets the development session. Open the CUE to play: the standalone EXE needs its matching disc.
 
-The builder locates Windows files, checks source and generated-output hashes,
+The builder locates the Windows files (Game sources), checks source and generated-output hashes,
 cooks when those inputs change, validates the pack, compiles the guest, checks
 final executable code for R3000 hazards and writes the disc. --recook forces
 conversion; --telemetry includes emulator-only profiling. Normal builds omit it.
-Only the tested Windows format is accepted. The macOS copy is never a fallback.
+Only the tested Windows format is accepted. A native Linux or macOS copy is never
+a fallback.
 An explicit telemetry build replaces the same disc and EXE; a subsequent normal
 build restores the normal instrumentation setting.
 
