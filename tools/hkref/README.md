@@ -1,45 +1,59 @@
 # hkref: the original game next to the port
 
-`hkref` runs the original Hollow Knight (the macOS Steam build, instrumented) and the
+`hkref` runs the original Hollow Knight (a native macOS or Linux build, instrumented) and the
 PS1 port (headless PSoXide) from one input tape and one scene profile, turns both
 into per-tick traces, and reports where they differ: hero motion, enemy state, hits,
 sounds, screenshots at matched ticks. It also sweeps scenes of the original for
 ground truth (every sound a scene plays, every actor in it).
 
-It replaces the old Windows and CrossOver runner. The original runs natively on macOS
-in batch mode: no window, no audio (the sandbox denies the audio services and the
-driver sets `AudioListener.volume = 0`).
+It replaces the old Windows and CrossOver runner. The original runs natively in batch
+mode with no window and no audio: on macOS a sandbox denies the audio services; on
+Linux the player gets no display, PulseAudio and PipeWire point at a socket that does
+not exist and ALSA's default device is a null sink. On both the driver sets
+`AudioListener.volume = 0`.
 
 ## What it does not ship
 
 The repository contains no game files. The in-game driver (`mod/`, C#) is compiled
 against the assemblies of the Hollow Knight you already own, and the patcher
 (`patcher/`, Mono.Cecil) rewrites **a private copy** of `Assembly-CSharp.dll`. The
-copy is an APFS clone (`cp -c`) of your Steam install, made inside the work directory,
-so nothing is written to the Steam install. The patcher refuses to run unless the
+copy is a clone of your install made inside the work directory (APFS `cp -c` on macOS,
+`cp --reflink=auto` on Linux, which costs nothing on btrfs or XFS and is a full 5 GB
+copy elsewhere), so nothing is written to the install. The patcher refuses to run unless the
 target carries the `.hkref-copy` marker that `hkref build` puts in its own clone, and
 refuses any path under `steamapps`. Nothing a run produces (traces, screenshots,
 the clone) belongs in git.
 
 Note this is a different thing from the Windows copy the cook reads (`AGENTS.md`): the
-macOS build is only an oracle to measure against, never an input to the disc.
+native build is only an oracle to measure against, never an input to the disc, and
+`hkref build` refuses a Windows install. Before trusting the Linux build in a scene,
+check `tools/compare_sources.py`'s report (docs/BOOTSTRAP.md lists what differs).
 
 ## Requirements
 
-* macOS with an APFS volume, Apple silicon or Intel. The Steam game is an x86_64 Unity
-  2020.2.2f1 Mono build; on Apple silicon it runs under Rosetta. Tested: Hollow Knight
-  1.5.78 from Steam.
-* The game installed through Steam at
-  `~/Library/Application Support/Steam/steamapps/common/Hollow Knight/hollow_knight.app`
-  (or set `HKREF_GAME` to the `.app`). Steam does not need to be running.
+* One native Mono build of the game (Steam build 22529139, Unity 6000.0.61f1), either:
+  * macOS with an APFS volume, Apple silicon (under Rosetta) or Intel: the Steam app at
+    `~/Library/Application Support/Steam/steamapps/common/Hollow Knight/hollow_knight.app`;
+  * Linux x86_64: the Linux depot, by default at `~/hk-source/linux` (the folder
+    holding `hollow_knight.x86_64` and `hollow_knight_Data`; README.md, Game sources).
+    Tested on Debian 13 with Mesa: batch mode still opens an OpenGL 4.6 device without
+    a display, so cameras render and screenshots work.
+
+  `HKREF_GAME` names another `.app` or Linux folder. Steam does not need to be running.
 * A .NET SDK 9 (compiles the driver, builds the patcher). Found in this order:
   `HKREF_DOTNET` (directory holding `dotnet`), `.hkpsx/og-reference/deps/dotnet`,
-  `DOTNET_ROOT`, `/usr/local/share/dotnet`, Homebrew, `~/.dotnet`. The first patcher
-  build restores Mono.Cecil 0.11.6 from NuGet (network, or an existing NuGet cache).
+  `DOTNET_ROOT`, `/usr/local/share/dotnet`, Homebrew, `/usr/share/dotnet`,
+  `/usr/lib/dotnet`, `~/.dotnet`. Without a system SDK, Microsoft's install script puts
+  one where hkref looks first:
+  `bash dotnet-install.sh --channel 9.0 --install-dir .hkpsx/og-reference/deps/dotnet --no-path`
+  (from https://dot.net/v1/dotnet-install.sh). The first patcher build restores
+  Mono.Cecil 0.11.6 from NuGet (network, or an existing NuGet cache).
 * Rust (stable) for hkref itself; `cargo build --release --offline` works once
   `serde_json` and `png` are in the cargo cache.
 * For the port side: a built `hk-psx` disc, its link map, and the PSoXide headless
-  frontend (`HKREF_FRONTEND` or `port.frontend` in the profile).
+  frontend (`port.frontend` in the profile or `HKREF_FRONTEND`, else the emulator
+  `emulator.lock.json` pins, once `cargo hk-build` has built it under `.hkpsx/emulator`).
+  Every profile names one, even for original-only commands.
 
 ## Run it
 
@@ -47,7 +61,7 @@ macOS build is only an oracle to measure against, never an input to the disc.
 cd tools/hkref
 cargo build --release --offline
 export HKREF_DOTNET=/path/to/dotnet-root      # if not auto-detected
-export HKREF_FRONTEND=/path/to/PSoXide/target/release/frontend
+export HKREF_FRONTEND=/path/to/PSoXide/target/release/frontend   # if not the pinned one
 W=~/hkref-work                                 # any scratch directory, not in the repo
 target/release/hkref --work $W build           # clone the game, compile the driver, patch the clone
 target/release/hkref --work $W all profiles/kp-playtest.json     # port, original, diff, sheets
@@ -69,9 +83,11 @@ binary). Without them the game calls `SteamAPI.RestartAppIfNecessary`, which sta
 **Steam client** through `steam://run` and can download a bootstrap into the fake
 `HOME`. If you start the binary by hand, set both variables first.
 
-Other launch details hkref handles: a fake `HOME` inside the work directory (the
-game's prefs and saves stay out of yours), the sandbox profile that denies CoreAudio,
-exact-PID bookkeeping in `$W/PIDS`, a retry on the rare native crash.
+Other launch details hkref handles: a fake `HOME` (and, on Linux, `XDG_*` folders)
+inside the work directory (the game's prefs and saves stay out of yours), the muting
+above, exact-PID bookkeeping in `$W/PIDS`, a retry on the rare native crash. On Linux
+the player's Steam API cannot find `steamclient.so` under the fake home and runs without
+Steam (logged in `unity.log`).
 
 ## Profiles
 
@@ -98,8 +114,12 @@ ticks depending on where a press falls against its fixed step.
 * Random AI choices differ by seed: compare against a spread (`sweep`), not one run.
   The driver seeds `UnityEngine.Random` (`HK_REFERENCE_SEED`) so a run repeats.
 * Open-loop tapes diverge after the first hit.
-* Muting was verified by the sandbox and the volume, not by ear.
-* Screenshots are batch-mode Metal renders at 960x540 of every camera in depth order,
+* Muting was verified by the sandbox (macOS) or the missing endpoints (Linux) and the
+  volume, not by ear.
+* Animation-driven state changes land a frame apart between runs (batch mode's frame
+  time varies): the Plant Trap's Cooldown came 2.355 s and 2.359 s after Ready in two
+  Linux runs, 2.356 s on macOS. Compare game time with a frame's tolerance.
+* Screenshots are batch-mode Metal (macOS) or OpenGL (Linux) renders at 960x540 of every camera in depth order,
   with the original's four camera image effects on (the colour grade, see below).
 
 ## PlayMaker event trace (FSM v2 oracle)

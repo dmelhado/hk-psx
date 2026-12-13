@@ -152,8 +152,10 @@ impl Profile {
             map: p(port, "map").ok_or("port.map")?,
             frontend: p(port, "frontend")
                 .or_else(|| std::env::var("HKREF_FRONTEND").ok().map(PathBuf::from))
+                .or_else(pinned_frontend)
                 .ok_or(
-                    "set port.frontend or HKREF_FRONTEND to the PSoXide headless frontend binary",
+                    "set port.frontend or HKREF_FRONTEND to the PSoXide headless frontend binary \
+                     (or build the pinned one: cargo hk-build validate)",
                 )?,
             card: p(port, "card"),
             tape: p(port, "tape"),
@@ -203,4 +205,16 @@ impl Profile {
             og_timeout: og.get("timeout").and_then(Value::as_u64).unwrap_or(300),
         })
     }
+}
+
+/// The frontend of the emulator emulator.lock.json pins, as `cargo hk-build` builds it
+/// (.hkpsx/emulator/<revision>/target/release/frontend), when it exists.
+fn pinned_frontend() -> Option<PathBuf> {
+    let root = crate::og::repo_root();
+    let lock: Value = serde_json::from_str(&std::fs::read_to_string(root.join("emulator.lock.json")).ok()?).ok()?;
+    let path = root
+        .join(".hkpsx/emulator")
+        .join(lock.get("revision")?.as_str()?)
+        .join("target/release/frontend");
+    path.is_file().then_some(path)
 }

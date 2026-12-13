@@ -1,6 +1,16 @@
-//! Original side: the macOS Steam build (Unity 2020.2.2f1, Mono, x86_64 under
-//! Rosetta) cloned copy-on-write, patched with the reference driver, and run in
-//! batch mode with Metal (so cameras render) inside an audio-denying sandbox.
+//! Original side: a native Mono build of the game, cloned copy-on-write, patched
+//! with the reference driver and run in batch mode, muted.
+//!
+//! - macOS: the Steam app bundle (x86_64, under Rosetta on Apple silicon), cloned
+//!   with APFS `cp -c`, run with Metal (so cameras render) inside a sandbox that
+//!   denies the audio services.
+//! - Linux: the native Linux depot (`hollow_knight.x86_64` beside
+//!   `hollow_knight_Data`, by default the private copy at ~/hk-source/linux),
+//!   cloned with `cp --reflink=auto` (free on btrfs and XFS, a full copy
+//!   elsewhere), run with no display and with PulseAudio and PipeWire pointed at
+//!   nothing and ALSA at a null device.
+//!
+//! The game's Windows build is the cook input, never the oracle: it is refused here.
 
 use crate::profile::Profile;
 use crate::trace::{Event, Trace};
@@ -14,7 +24,50 @@ pub struct Env {
     pub work: PathBuf,
     pub dotnet: PathBuf,
     pub hkref_dir: PathBuf,
-    pub steam: PathBuf,
+    /// The installed original (never written): the .app bundle or the Linux player folder.
+    pub source: PathBuf,
+    pub layout: Layout,
+}
+
+/// How a native build of the original is laid out on disk.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Layout {
+    /// `hollow_knight.app`: Contents/MacOS/Hollow Knight, Contents/Resources/Data.
+    MacApp,
+    /// The Linux player folder: hollow_knight.x86_64 beside hollow_knight_Data.
+    Linux,
+}
+
+impl Layout {
+    /// The layout a source path has: an `.app` bundle is macOS, anything else Linux.
+    pub fn of(source: &Path) -> Layout {
+        if source.extension().is_some_and(|e| e == "app") || source.join("Contents/MacOS").is_dir() {
+            Layout::MacApp
+        } else {
+            Layout::Linux
+        }
+    }
+    /// The Unity data folder, relative to the bundle or player folder.
+    pub fn data(self) -> &'static str {
+        match self {
+            Layout::MacApp => "Contents/Resources/Data",
+            Layout::Linux => "hollow_knight_Data",
+        }
+    }
+    /// The player binary, relative to the bundle or player folder.
+    pub fn exe(self) -> &'static str {
+        match self {
+            Layout::MacApp => "Contents/MacOS/Hollow Knight",
+            Layout::Linux => "hollow_knight.x86_64",
+        }
+    }
+    /// The clone's folder name in the work directory.
+    fn clone_name(self) -> &'static str {
+        match self {
+            Layout::MacApp => "hollow_knight.app",
+            Layout::Linux => "hollow_knight",
+        }
+    }
 }
 
 /// The `tools/hkref` directory this binary was built from (mod sources, patcher).
@@ -41,6 +94,8 @@ fn find_dotnet() -> PathBuf {
             "/usr/local/share/dotnet",
             "/opt/homebrew/opt/dotnet/libexec",
             "/usr/local/opt/dotnet/libexec",
+            "/usr/share/dotnet",
+            "/usr/lib/dotnet",
         ]
         .iter()
         .map(PathBuf::from),
@@ -54,20 +109,68 @@ fn find_dotnet() -> PathBuf {
 
 impl Env {
     pub fn detect(work: &Path) -> Env {
-        let home = PathBuf::from(std::env::var("HOME").unwrap_or_default());
+        let source = std::env::var("HKREF_GAME")
+            .map(PathBuf::from)
+            .unwrap_or_else(|_| default_source());
         Env {
             work: work.to_path_buf(),
             dotnet: find_dotnet(),
             hkref_dir: hkref_dir(),
-            steam: std::env::var("HKREF_GAME").map(PathBuf::from)
-                .unwrap_or(home.join("Library/Application Support/Steam/steamapps/common/Hollow Knight/hollow_knight.app")),
+            layout: Layout::of(&source),
+            source,
         }
     }
+    /// The private clone the driver patches and every run launches.
     pub fn app(&self) -> PathBuf {
-        self.work.join("og/game/hollow_knight.app")
+        self.work.join("og/game").join(self.layout.clone_name())
     }
     pub fn managed(&self) -> PathBuf {
-        self.app().join("Contents/Resources/Data/Managed")
+        self.app().join(self.layout.data()).join("Managed")
+    }
+    fn source_managed(&self) -> PathBuf {
+        self.source.join(self.layout.data()).join("Managed")
+    }
+    fn exe(&self) -> PathBuf {
+        self.app().join(self.layout.exe())
+    }
+    /// The original's player, muted, with a private HOME: the sandbox on macOS, no
+    /// display and null audio endpoints on Linux. `out` receives the Unity log.
+    fn launcher(&self, out: &Path) -> Result<Command, String> {
+        let home = self.work.join("og/fakehome");
+        fs::create_dir_all(&home).map_err(|e| e.to_string())?;
+        let mut c = match self.layout {
+            Layout::MacApp => {
+                let mut c = Command::new("sandbox-exec");
+                c.args(["-p", SANDBOX]).arg(self.exe());
+                c.env("CFFIXED_USER_HOME", &home);
+                c
+            }
+            Layout::Linux => {
+                let mut c = Command::new(self.exe());
+                // Headless: no window, whatever session started hkref.
+                c.env_remove("DISPLAY").env_remove("WAYLAND_DISPLAY");
+                // Prefs and saves under the fake home (Unity follows XDG on Linux).
+                c.env("XDG_CONFIG_HOME", home.join(".config"))
+                    .env("XDG_DATA_HOME", home.join(".local/share"))
+                    .env("XDG_CACHE_HOME", home.join(".cache"));
+                // Muted like the macOS sandbox: no sound server, and ALSA's default a null sink.
+                let none = self.work.join("og/no-audio-server");
+                let alsa = self.work.join("og/asound-null.conf");
+                fs::write(&alsa, ALSA_NULL).map_err(|e| e.to_string())?;
+                c.env("PULSE_SERVER", format!("unix:{}", none.display()))
+                    .env("PIPEWIRE_REMOTE", &none)
+                    .env("ALSA_CONFIG_PATH", &alsa)
+                    .env("SDL_AUDIODRIVER", "dummy");
+                c
+            }
+        };
+        c.args(["-batchmode", "-logFile"])
+            .arg(out.join("unity.log"))
+            .current_dir(self.work.join("og"))
+            .env("SteamAppId", "367520")
+            .env("SteamGameId", "367520")
+            .env("HOME", &home);
+        Ok(c)
     }
     fn dotnet_cmd(&self) -> Command {
         let mut c = Command::new(self.dotnet.join("dotnet"));
@@ -94,27 +197,47 @@ impl Env {
     }
 }
 
-/// Clone the Steam app (APFS copy-on-write, no disk cost until a file is
-/// rewritten), compile the driver against the game's own assemblies and patch
-/// the clone's Assembly-CSharp.dll. The Steam copy is never written; the repo
-/// ships no game files (the driver is compiled against, and the patcher reads,
-/// the assemblies of the copy of the game on this machine).
+/// The installed original hkref uses when HKREF_GAME is not set.
+fn default_source() -> PathBuf {
+    let home = PathBuf::from(std::env::var("HOME").unwrap_or_default());
+    if cfg!(target_os = "macos") {
+        home.join("Library/Application Support/Steam/steamapps/common/Hollow Knight/hollow_knight.app")
+    } else {
+        home.join("hk-source/linux")
+    }
+}
+
+/// Clone the installed original (copy-on-write where the filesystem has it, so
+/// no disk cost until a file is rewritten), compile the driver against the
+/// game's own assemblies and patch the clone's Assembly-CSharp.dll. The
+/// installed copy is never written; the repo ships no game files (the driver is
+/// compiled against, and the patcher reads, the assemblies of the copy of the
+/// game on this machine).
 pub fn build(env: &Env) -> Result<(), String> {
-    if !env
-        .steam
-        .join("Contents/Resources/Data/Managed/Assembly-CSharp.dll")
-        .exists()
+    if !env.source_managed().join("Assembly-CSharp.dll").exists()
+        || !env.source.join(env.layout.exe()).exists()
     {
+        let hint = if env.source.join("hollow_knight.exe").exists() {
+            " (that is the Windows build, the cook input; hkref needs a native build)"
+        } else {
+            ""
+        };
         return Err(format!(
-            "no Hollow Knight at {} (set HKREF_GAME to the hollow_knight.app path)",
-            env.steam.display()
+            "no native Hollow Knight at {}{hint}; set HKREF_GAME to the hollow_knight.app \
+             bundle (macOS) or the folder holding hollow_knight.x86_64 (Linux)",
+            env.source.display()
         ));
     }
     if !env.app().exists() {
         fs::create_dir_all(env.app().parent().unwrap()).map_err(|e| e.to_string())?;
-        let st = Command::new("cp")
-            .arg("-cR")
-            .arg(&env.steam)
+        let mut cp = Command::new("cp");
+        match env.layout {
+            Layout::MacApp => cp.arg("-cR"),
+            // GNU cp: a reflink where the filesystem supports it, else a plain copy.
+            Layout::Linux => cp.args(["-R", "--reflink=auto"]),
+        };
+        let st = cp
+            .arg(&env.source)
             .arg(env.app())
             .status()
             .map_err(|e| e.to_string())?;
@@ -131,9 +254,9 @@ pub fn build(env: &Env) -> Result<(), String> {
     // A real steam_appid.txt next to the binary, and SteamAppId in the environment of
     // every launch below: without them the game calls RestartAppIfNecessary and
     // launches the Steam client.
-    let _ = fs::write(env.app().join("Contents/MacOS/steam_appid.txt"), "367520\n");
+    let _ = fs::write(env.exe().with_file_name("steam_appid.txt"), "367520\n");
     let managed = env.managed();
-    let steam_managed = env.steam.join("Contents/Resources/Data/Managed");
+    let steam_managed = env.source_managed();
     let src = env.hkref_dir.join("mod");
     let bin = env.work.join("og/build");
     fs::create_dir_all(&bin).map_err(|e| e.to_string())?;
@@ -222,6 +345,8 @@ pub struct Window {
 }
 
 const SANDBOX: &str = "(version 1)(allow default)(deny mach-lookup (global-name-prefix \"com.apple.audio\"))(deny mach-lookup (global-name \"com.apple.coreaudio.audiohald\"))";
+/// ALSA configuration whose only device discards everything (Linux runs).
+const ALSA_NULL: &str = "pcm.!default { type null }\nctl.!default { type hw card 0 }\n";
 
 pub fn run(env: &Env, p: &Profile, w: &Window) -> Result<PathBuf, String> {
     let out = p.dir.join("og");
@@ -229,20 +354,8 @@ pub fn run(env: &Env, p: &Profile, w: &Window) -> Result<PathBuf, String> {
     fs::create_dir_all(&out).map_err(|e| e.to_string())?;
     fs::write(out.join("input.csv"), crate::tape::rows_to_csv(&w.rows))
         .map_err(|e| e.to_string())?;
-    let home = env.work.join("og/fakehome");
-    fs::create_dir_all(&home).map_err(|e| e.to_string())?;
-    let exe = env.app().join("Contents/MacOS/Hollow Knight");
-    let mut c = Command::new("sandbox-exec");
-    c.args(["-p", SANDBOX])
-        .arg(&exe)
-        .args(["-batchmode", "-logFile"])
-        .arg(out.join("unity.log"))
-        .current_dir(env.work.join("og"))
-        .env("SteamAppId", "367520")
-        .env("SteamGameId", "367520")
-        .env("HOME", &home)
-        .env("CFFIXED_USER_HOME", &home)
-        .env("HK_REFERENCE_OUTPUT", &out)
+    let mut c = env.launcher(&out)?;
+    c.env("HK_REFERENCE_OUTPUT", &out)
         .env("HK_REFERENCE_MAX_FRAMES", w.frames.to_string())
         .env("HK_REFERENCE_MAX_SECONDS", p.og_timeout.to_string());
     if !p.scene.is_empty() {
@@ -290,7 +403,7 @@ pub fn run(env: &Env, p: &Profile, w: &Window) -> Result<PathBuf, String> {
         .map_err(|e| format!("original: {e}"))?;
     append_pid(&env.work, &format!("og-{}", p.name), child.id());
     eprintln!(
-        "[og] original pid {} (muted: sandboxed audio, volume 0), {} frames",
+        "[og] original pid {} (muted: no audio endpoint, volume 0), {} frames",
         child.id(),
         w.frames
     );
@@ -313,9 +426,6 @@ pub fn survey(env: &Env, p: &Profile) -> Result<Vec<PathBuf>, String> {
     fs::create_dir_all(&base).map_err(|e| e.to_string())?;
     let state = base.join("state");
     fs::create_dir_all(&state).map_err(|e| e.to_string())?;
-    let home = env.work.join("og/fakehome");
-    fs::create_dir_all(&home).map_err(|e| e.to_string())?;
-    let exe = env.app().join("Contents/MacOS/Hollow Knight");
     let done_file = state.join("survey-done.txt");
     let count = |f: &Path| {
         fs::read_to_string(f)
@@ -332,17 +442,8 @@ pub fn survey(env: &Env, p: &Profile) -> Result<Vec<PathBuf>, String> {
             continue;
         }
         fs::create_dir_all(&out).map_err(|e| e.to_string())?;
-        let mut c = Command::new("sandbox-exec");
-        c.args(["-p", SANDBOX])
-            .arg(&exe)
-            .args(["-batchmode", "-logFile"])
-            .arg(out.join("unity.log"))
-            .current_dir(env.work.join("og"))
-            .env("SteamAppId", "367520")
-            .env("SteamGameId", "367520")
-            .env("HOME", &home)
-            .env("CFFIXED_USER_HOME", &home)
-            .env("HK_REFERENCE_OUTPUT", &out)
+        let mut c = env.launcher(&out)?;
+        c.env("HK_REFERENCE_OUTPUT", &out)
             .env("HK_REFERENCE_SURVEY_STATE", &state)
             .env("HK_REFERENCE_MAX_FRAMES", "100000000")
             .env("HK_REFERENCE_MAX_SECONDS", p.og_timeout.to_string())

@@ -1,4 +1,4 @@
-//! hkref: drive the original Hollow Knight (macOS Steam build, instrumented) and
+//! hkref: drive the original Hollow Knight (a native macOS or Linux build, instrumented) and
 //! the PS1 port (headless PSoXide) from one input tape and one scene profile,
 //! normalise both into a common per-tick trace, and report where they diverge.
 //!
