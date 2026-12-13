@@ -29,6 +29,11 @@ pub const PH_FIXED: u8 = 2;
 pub const PH_LATE: u8 = 3;
 pub const PH_COLLISION_ENTER: u8 = 4;
 pub const PH_COLLISION_STAY: u8 = 5;
+const _: () = assert!(F_UPDATE == 1 << (PH_UPDATE - 1) && F_FIXED == 1 << (PH_FIXED - 1) && F_LATE == 1 << (PH_LATE - 1));
+// `pass` picks the two collision actions as `op | 1 == CHECK_COLLISION_SIDE_ENTER`: an even op and the one after it.
+const _: () = assert!(
+    f3::ops::ai::CHECK_COLLISION_SIDE & 1 == 0 && f3::ops::ai::CHECK_COLLISION_SIDE + 1 == f3::ops::ai::CHECK_COLLISION_SIDE_ENTER
+);
 
 /// A handler's result: bit 0 = the action finished, the rest = 1 + the event it raises (0 = none).
 pub const R_CONT: u16 = 0;
@@ -604,12 +609,16 @@ impl<'a> Tree<'a> {
             }
             let k = self.bank.arity_at(at);
             let done = *fin.add((i >> 3) as usize) & (1 << (i & 7)) != 0;
-            let wanted = match phase {
-                PH_ENTER => true,
-                PH_UPDATE => flags & F_UPDATE != 0,
-                PH_FIXED => flags & F_FIXED != 0,
-                PH_LATE => flags & F_LATE != 0,
-                _ => true,
+            // Update, fixed and late run the actions flagged for them (F_UPDATE, F_FIXED, F_LATE are 1 << (phase - 1)).
+            // A collision callback reaches only the actions that answer one (PlayMaker's DoCollisionEnter2D/Stay2D):
+            // run as a whole pass, every grounded tick also counted a Wait down a second time (Hornet's 1 s Sphere
+            // lasted 0.5 s, her 0.35 s G Dash 0.17 s; hkref hornet1-arena, 2026-12-13).
+            let wanted = if phase == PH_ENTER {
+                true
+            } else if phase <= PH_LATE {
+                flags & (1 << (phase - 1)) != 0
+            } else {
+                fam == 5 && op | 1 == f3::ops::ai::CHECK_COLLISION_SIDE_ENTER
             };
             if !done && wanted {
                 let mut c = Ctx { t: &mut *(self as *mut Self), f, flags, phase, index: i, ops: at + 2, at: lay };

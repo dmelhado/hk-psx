@@ -41,6 +41,44 @@ corpse's `HORNET LEAVE`. `HK_HORNET_ART=off` leaves her out of a build.
   `GET_DASH_2` line and `Press R2 to dash forwards.`, cooked from the UI and Prompts sheets) until a button closes it. A room entered
   with the Cloak already taken shows nothing. Not reproduced: the Knight's kneel animation while the panel is up (the panel does not lock him).
 
+## Checked against the original (hkref, 2026-12-13)
+
+`tools/hkref/profiles/hornet1-arena.json` runs the fight headless on the native Linux build: the Knight seeked 6 units right of
+her (`og.fsmseek`), 99 masks so she cannot end the run, her greeting turned through, then 7,200 ticks of her FSMs logged
+(`og/fsmtrace.csv`: every state entry, and her position and velocity each tick). Four seeds of it are set against
+`walk-hornet-fight` with the guest's `HK_HORNET_*` rows (one per 60 Hz tick). Durations are wall time from state entry to the next
+state. The original runs her waits on Unity's frame clock, so its durations come in 0.02 s steps (one 50 Hz physics frame),
+the port's in 1/60 s.
+
+Measured before the fix, the waits of every state ran at twice their speed whenever she stood on the floor: Sphere 0.47 to 0.50 s
+(original 1.00 to 1.02), G Dash 0.15 to 0.18 s (original up to 0.36, so her dash covered half its distance), Evade 0.12 s
+(original 0.24 to 0.26), the needle's Thrown 0.63 to 0.65 s (original 1.14 to 1.20), Idle and Run cut short. Cause:
+`hornet_fight::report_contacts` steps her tree with `PH_COLLISION_STAY` on every tick she touches the ground, and `Tree::pass` ran
+the whole state for that phase, so each Wait (`fsm3b/timers.rs`, which counts every phase but the entry) was counted down a second
+time. PlayMaker hands a collision only to the actions that answer it (`CheckCollisionSide`, `CheckCollisionSideEnter`); the pass now
+does the same (`fsm3.rs`, `Tree::pass`). The Gruzzer's `bonk` sends the same phase: its
+`CheckCollisionSide` still answers, and the rest of its state no longer runs a second time on a bounce.
+
+After the fix, same walk, same seeds (state: original / port, seconds):
+
+| state | original | port |
+|---|---|---|
+| GDash Antic | 0.54 to 0.58 | 0.533 to 0.55 |
+| G Dash | 0.02 to 0.363 (ended by a wall) | 0.30 to 0.367 |
+| GDash Recover1 / 2 | 0.20 to 0.224 / 0.10 to 0.139 | 0.20 to 0.217 / 0.10 to 0.117 |
+| Jump Antic | 0.30 to 0.34 | 0.30 to 0.333 |
+| Land | 0.22 to 0.24 | 0.217 to 0.25 |
+| ADash Antic / A Dash | up to 0.44 / 0.20 to 0.74 | 0.433 to 0.45 / 0.267 to 0.533 |
+| Sphere Antic G / Sphere / Recover | 0.82 to 0.86 / 1.00 to 1.02 / 0.14 to 0.16 | 0.817 to 0.833 / 0.983 to 1.00 / 0.15 to 0.167 |
+| Sphere Antic A / Sphere A / Recover A | 0.58 to 0.60 / 1.00 to 1.02 / 0.22 to 0.24 | 0.55 to 0.583 / 0.967 to 1.00 / 0.233 to 0.25 |
+| Throw Antic / Thrown / Throw Recover | 0.76 to 0.78 / 1.14 to 1.20 / 0.32 | 0.767 to 0.783 / 1.083 to 1.117 / 0.30 to 0.333 |
+
+Still different, known: Thrown ends 2 to 5 frames early (the needle's return is an iTween whose length the port takes from the
+FSM's time, the replay test's KNOWN entry 8). Not compared: Evade after the fix (the walk dodged her twice before it and not after),
+Idle and Run (they end on her random choices and on where the Knight is, so their spread is the walk's, not hers), and her hitboxes
+(the guest publishes her body, not her DamageHero boxes; the comparison needs a telemetry row for them). The original's durations are
+Unity frames on a host and the port's are emulator ticks: equal FSM time, not a claim about frame pacing on hardware.
+
 ## Where it lives (RAM)
 
 Everything of hers is carried with her room; the resident image holds three small calls (`game/src/boss_hooks.rs`), the draw

@@ -3226,25 +3226,25 @@ w 181:69 182:69 183:69 184:69 185:69 186:69 187:69 188:69 189:69 190:69 191:69 1
 w 197:69 198:69 199:69 206:137 207:137 208:137 209:137 210:137 211:137 212:137 213:137 214:137 215:137 216:137 217:137 218:137
 w 219:137 220:137 221:137 222:137 223:137 224:137 225:137 226:137 227:137
 c 549 66,90,94 memcpy
-f f1d292b50df2af66 239 <hk_sim::fsm3::Tree>::pass
-w 0:403082 1:403082 2:403082 3:403082 4:403082 5:403082 6:403082 7:403082 8:403082 9:403082 10:403082 11:403082 12:403082 13:403082 14:403082 15:403082
-w 16:403082 17:403082 18:403082 19:403082 20:403082 21:403082 22:403082 23:403082 24:403082 25:403082 26:403082 27:403082 28:403082 29:403082 30:403082 31:403082
-w 32:403082 33:403082 34:403082 35:403082 36:403082 37:403082 38:403082 39:403082 40:403082 41:403082 42:403082 43:403082 44:403082 45:301668 46:301668 47:301668
-w 48:301668 49:301668 50:301668 51:301668 52:301668 53:301668 54:301668 55:301668 56:301668 57:301668 58:301668 59:301668 60:301668 61:301668 62:301668 63:301668
-w 64:301668 65:301668 66:301668 67:301668 68:301668 69:301668 70:301668 71:301668 72:301668 73:301668 74:301668 75:301668 76:301668 77:301668 78:480321 79:480321
-w 80:480321 81:480321 82:480321 83:480321 84:480321 85:480321 86:480321 87:961134 88:961134 89:961134 90:961134 91:961134 92:961134 93:961134 94:961134 95:961134
-w 96:961587 97:961587 98:961587 99:961587 100:961587 101:961587 102:961587 103:961587 104:961587 105:961587 106:961587 107:961587 108:961587 109:961587 110:961587 111:961587
-w 112:961587 113:961587 114:961587 115:961587 116:961587 117:961587 118:961587 119:961587 120:961587 121:961587 122:961587 123:961587 124:961587 125:961587 126:961587 127:961587
-w 128:961587 129:961587 130:961587 131:961587 132:961587 133:961587 134:961587 135:961587 136:961587 137:958377 138:958377 139:784800 140:784800 141:784800 142:784800 143:784800
-w 144:307235 145:307235 146:3210 147:3210 148:480775 149:480775 150:480775 151:480775 152:480775 153:480775 154:480775 155:480775 156:480775 157:480775 158:480775 159:480775
-w 160:480775 161:480775 162:480775 163:480775 164:480775 165:480775 166:480775 167:480775 168:480775 169:480775 170:480775 171:480775 172:480775 173:480775 174:480775 175:1192
-w 176:1192 177:1192 178:1192 179:480775 180:480775 181:480775 182:480775 183:453 184:453 185:453 186:453 187:453 188:453 189:453 190:453 191:453
-w 192:101414 193:101414 194:101414 195:101414 196:101414 197:69 198:69 201:301214 202:301214 203:301214 204:301214 205:301214 206:301214 207:301214 208:301214 209:475084
-w 210:475084 211:475084 212:475084 213:475084 214:475084 215:475084 216:475084 217:174165 218:174165 219:364 220:364 221:364 222:364 223:364 224:403082 225:403082
-w 226:403082 227:403082 228:403082 229:403082 230:403082 231:403082 232:403082 233:403082 234:403082 235:403082 236:403082
-c 817 186,222 <hk_sim::fsm3::Tree>::transition
-c 480775 169 hk_sim::fsm3::dispatch
-c 403082 41 hk_sim::fsm3::layout
+f 5d675eb8f2f0438f 242 <hk_sim::fsm3::Tree>::pass
+w 0:465858 1:465858 2:465858 3:465858 4:465858 5:465858 6:465858 7:465858 8:465858 9:465858 10:465858 11:465858 12:465858 13:465858 14:465858 15:465858
+w 16:465858 17:465858 18:465858 19:465858 20:465858 21:465858 22:465858 23:465858 24:465858 25:465858 26:465858 27:465858 28:465858 29:465858 30:465858 31:465858
+w 32:465858 33:465858 34:465858 35:465858 36:465858 37:465858 38:465858 39:465858 40:465858 41:465858 42:465858 43:465858 44:465858 45:301461 46:301461 47:301461
+w 48:301461 49:301461 50:301461 51:301461 52:301461 53:301461 54:301461 55:301461 56:301461 57:301461 58:301461 59:301461 60:301461 61:301461 62:301461 63:301461
+w 64:301461 65:301461 66:301461 67:301461 68:301461 69:301461 70:301461 71:301461 72:301461 73:580028 74:580028 75:580028 76:580028 77:580028 78:580028 79:580028
+w 80:580028 81:1216263 82:1216263 83:1216263 84:1216263 85:1216263 86:1216263 87:1216263 88:1216263 89:1216263 90:1216609 91:1216609 92:1216609 93:1216609 94:1216609 95:1216609
+w 96:1216609 97:1216609 98:1216609 99:1216609 100:1216609 101:1216609 102:1216609 103:1216609 104:1216609 105:1216609 106:1216609 107:1216609 108:1216609 109:1216609 110:1216609 111:1216609
+w 112:1216609 113:1216609 114:1216609 115:1216609 116:1216609 117:1216609 118:1216609 119:1216609 120:1216609 121:1216609 122:1216609 123:1216609 124:1216609 125:1216609 126:1216609 127:1216609
+w 128:1216609 129:1216609 130:1214284 131:1214284 132:1214284 133:1214111 134:1214111 135:1214111 136:195914 137:195914 138:2325 139:2325 140:2325 141:2325 142:173 143:173
+w 144:173 145:116 146:116 147:116 148:116 149:1018311 150:1018311 151:1018311 152:580373 153:580373 154:580373 155:580373 156:580373 157:580373 158:580373 159:580373
+w 160:580373 161:580373 162:580373 163:580373 164:580373 165:580373 166:580373 167:580373 168:580373 169:580373 170:580373 171:580373 172:580373 173:580373 174:580373 175:580373
+w 176:580373 177:580373 178:933 179:933 180:933 181:933 182:580373 183:580373 184:580373 185:580373 186:347 187:347 188:347 189:347 190:347 191:347
+w 192:347 193:347 194:347 195:164395 196:164395 197:164395 198:164395 199:164395 200:56 201:56 204:301115 205:301115 206:301115 207:301115 208:301115 209:301115
+w 210:301115 211:301115 212:497271 213:497271 214:497271 215:497271 216:497271 217:497271 218:497271 219:497271 220:196385 221:196385 222:286 223:286 224:286 225:286
+w 226:286 227:465858 228:465858 229:465858 230:465858 231:465858 232:465858 233:465858 234:465858 235:465858 236:465858 237:465858 238:465858 239:465858
+c 632 189,225 <hk_sim::fsm3::Tree>::transition
+c 580373 172 hk_sim::fsm3::dispatch
+c 465858 41 hk_sim::fsm3::layout
 f e2fe7248d3bf8cf4 15 <hk_sim::fsm3::Tree>::region
 w 0:749 1:749 2:749 3:749 4:749 5:749 6:749 7:749 8:749 9:749 10:749 11:749 12:749 13:749 14:749
 c 749 7 hk_sim::fsm3::layout
@@ -8953,7 +8953,7 @@ w 80:29576 81:3536733 82:3536739 83:3536739 84:3536739 85:3536739 86:34756 87:34
 w 96:19792 97:19792 98:19792 99:19792
 c 19792 95 psx_io::gpu::write_commands_when_ready_slow
 c 5172 12 psx_vram::upload_bytes
-# placement: psoxide-pgo search, seed 3 rounds 600 batch 24: 28802 window replays, 204 moves kept, objective 4.0000 -> 3.4928
+# placement: psoxide-pgo search, seed 3 rounds 600 batch 24: 28802 window replays, 83 moves kept, objective 4.0000 -> 3.9589
 # placement windows: c37-stand (weight 1), kings-return (weight 3)
 s 8001c7f0
 o 49a6fd02be10d470 68 8001c7f0 hk_psx::input::checkpoint
@@ -8968,10 +8968,10 @@ o ea7771ad736bc770 55 8001e970 __psx_rt_present_kick
 o 8ded6375e4523914 451 8001ea4c hk_psx::frame::take_gate
 o 123ccd7ef0129e77 51 8001f158 hk_psx::render::release_scene
 o 149ff051fdf1da05 221 8001f224 hk_psx::present_spin
-o 1a96597e5f501144 124 8001f598 <psx_mc::Card<hk_psx::save::SlotOne>>::read_dir @hk_psx
-o f54ca02f16d7cccc 282 8001f788 hk_psx::disc::preverify_step
-o 90054f143474ba8f 183 8001fbf0 hk_psx::world::particles::break_effects::stretch_corners
-o 589716cfbec832c2 2 8001fecc <hk_psx::world::State>::checkpoint::{closure#0} @hk_psx
+o 9a511f2f2f259543 122 8001f598 hk_psx::room_decode::copy_match
+o f54ca02f16d7cccc 282 8001f780 hk_psx::disc::preverify_step
+o 90054f143474ba8f 183 8001fbe8 hk_psx::world::particles::break_effects::stretch_corners
+o 6b951e75d60f28f4 4 8001fec4 <hk_psx::save::Save>::items::{closure#0} @hk_psx
 o 82a269c48f2e64ec 160 8001fed4 memcpy
 o 05b3dd143fff3383 953 80020154 hk_psx::save::write
 o ae515851003a6884 38 80021038 <hk_psx::camera::Camera>::exit_lock_zone
@@ -8983,54 +8983,55 @@ o 204aae881895d05a 1967 800215e4 hk_psx::render::scenery_range
 o ce062174b85c9bb7 29 800234a0 hk_psx::disc::tail_retry
 o ab049a7036b0d904 273 80023514 <hk_psx::alpha_scissor_cache::Entry>::map_cached_into
 o 71f8ce36b731ec7d 857 80023958 <hk_psx::disc::Cache>::prepare_coverage
-o dbef7c5005a641cf 159 800246bc <hk_psx::world::State>::apply_mask
-o 2982caeb124edc61 27 80024938 <hk_psx::enemies::Actor>::fsm_ready
-o c641073c79b333aa 23 800249a4 hk_psx::take_pickup
-o 66e232e4f28ef153 10 80024a00 __psx_rt_call_on_stack
-o 106089ea774a0944 213 80024a28 <hk_psx::enemies::Actor>::local_bounds
-o 4fa7f8c2f4e6f6ea 624 80024d7c <hk_psx::disc::Cache>::prepare_code
-o 17046b35b489e151 38 8002573c psx_rt::entry::settle_channel
+o bde671fd3bcb5841 157 800246bc <hk_psx::camera::Camera>::enter_scene
+o 2982caeb124edc61 27 80024930 <hk_psx::enemies::Actor>::fsm_ready
+o 58677a8071eb6422 27 8002499c hk_psx::actor_persistence::dead
+o 66e232e4f28ef153 10 80024a08 __psx_rt_call_on_stack
+o 1b36de9677b35906 6 80024a30 hk_psx::enemies::note_clip_miss
+o 106089ea774a0944 213 80024a48 <hk_psx::enemies::Actor>::local_bounds
+o 4fa7f8c2f4e6f6ea 624 80024d9c <hk_psx::disc::Cache>::prepare_code
+o d18abbbbadd2a254 30 8002575c <hk_sim::wire::SpecPool<13, 4>>::load @hk_psx
 o dbef0ea8194b515b 6160 800257d4 <hk_psx::enemies::EnemyWorld>::tick::<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}> @hk_psx
 o 699617946cdee207 77 8002b814 hk_psx::presentation::set_display_enabled
 o 009c6d9a8c24378e 4878 8002b948 <hk_psx::enemies::Actor>::advance_in_view::<<hk_psx::enemies::EnemyWorld>::tick<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#1}> @hk_psx
-o 589026cfbec22f44 2 80030580 <hk_psx::enemies::no_runner_event as core::ops::function::FnMut<(hk_psx::enemies::RunnerEvent,)>>::call_mut @hk_psx
+o 589716cfbec832c2 2 80030580 <hk_psx::world::State>::checkpoint::{closure#0} @hk_psx
 o f28f701aad6a4939 47 80030588 psx_math::wide_div::divrem_word
 o 2e3947b061dfad64 345 80030644 hk_psx::ambience::set_volume
 o 99111b2a96f9bc34 5 80030ba8 hk_psx::modules::release_claim
 o 6e08aae2c9cfd25b 106 80030bbc hk_psx::render::kick_ready
 o 4b047bd114b8156f 810 80030d64 <hk_psx::world::State>::reset_scene
-o 8522ae4dbcbde102 119 80031a0c hk_psx::enemies::segment_crosses
-o f9273e4295ee2491 307 80031be8 hk_psx::render::occlusion::subtract_many
-o 872e510c268a7657 739 800320b4 hk_psx::frame::debug_reset
-o bb3c530effececa6 23 80032c40 <hk_psx::camera::Camera>::enter_lock_zone
-o 39176b03f764327a 123 80032c9c hk_psx::world::bank_region
-o 7451e8dba0dca55a 118 80032e88 <hk_psx::persist::Store>::set
-o 4af3429cbd8eb8c7 419 80033060 hk_sim::runner_senses::walker_queries_with::<hk_psx::world::terrain::{closure#0}> @hk_psx
-o cb160b56b11944e1 32 800336ec <hk_psx::enemies::Actor>::emit_runner::<<hk_psx::enemies::EnemyWorld>::tick<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#1}> @hk_psx
+o eec304b5dec33269 116 80031a0c <hk_sim::runner::Runner>::step_gas
+o f9273e4295ee2491 307 80031bdc hk_psx::render::occlusion::subtract_many
+o 872e510c268a7657 739 800320a8 hk_psx::frame::debug_reset
+o 09241a787d529bed 28 80032c34 <psx_vram::VramRect>::new
+o 39176b03f764327a 123 80032ca4 hk_psx::world::bank_region
+o 9b185cc8275ad3dd 112 80032e90 <hk_psx::disc::Cache>::prepare_map
+o 4af3429cbd8eb8c7 419 80033050 hk_sim::runner_senses::walker_queries_with::<hk_psx::world::terrain::{closure#0}> @hk_psx
+o 5df477658533a48e 36 800336dc hk_psx::camera::request
 o f44a5d40108c16ff 86 8003376c <hk_format::Room>::texture
 o 6914ea93fa0c686a 170 800338c4 hk_sim::runner_senses::walker_queries_with::<hk_psx::world::terrain::{closure#0}>::{closure#0} @hk_psx
 o 5ae2baddb19ab232 301 80033b6c hk_psx::enemies::climber_ray_hit::<hk_psx::world::terrain::{closure#0}>::{closure#0} @hk_psx
 o 118d56e49e14bb59 11871 80034020 hk_psx::frame::render
-o 7fb304898ddbee3e 407 8003f99c <hk_psx::disc::Cache>::stage
-o d18abbbbadd2a254 30 8003fff8 <hk_sim::wire::SpecPool<13, 4>>::load @hk_psx
-o 89f8cc6ee8404b8d 954 80040070 <hk_psx::geo::World>::tick::<hk_psx::world::terrain::{closure#0}> @hk_psx
-o 575bb6e896e50db5 550 80040f58 <hk_psx::disc::Cache>::prepare_atlases
-o e4a8b0c1ff2b9b3d 19 800417f0 hk_psx::dialogue::width
-o d2ab4d4fd5aee651 270 8004183c hk_psx::render::occlusion::subtract
-o d3d22bf5d5ce2965 784 80041c74 hk_psx::world::particles::break_effects::load_scene
-o 2e80781cf80c623e 155 800428b4 psx_mc::fs::entry_name_eq
+o 575bb6e896e50db5 550 8003f99c <hk_psx::disc::Cache>::prepare_atlases
+o 7c15b9843744dcb0 31 80040234 <hk_psx::enemies::VengeflyRuntime>::apply
+o 89f8cc6ee8404b8d 954 800402b0 <hk_psx::geo::World>::tick::<hk_psx::world::terrain::{closure#0}> @hk_psx
+o 7fb304898ddbee3e 407 80041198 <hk_psx::disc::Cache>::stage
+o d0af8692007ee094 22 800417f4 hk_psx::focus_audio::interrupt
+o d2ab4d4fd5aee651 270 8004184c hk_psx::render::occlusion::subtract
+o d3d22bf5d5ce2965 784 80041c84 hk_psx::world::particles::break_effects::load_scene
+o 43249eff24e57422 151 800428c4 hk_psx::disc::room_drive
 o a195292abc1379bc 296 80042b20 <hk_psx::enemies::EnemyWorld>::prepare_draws::{closure#7} @hk_psx
 o 1812e10afc23d18d 723 80042fc0 <hk_psx::room_decode::Decoder>::step
-o a3d622048b813caa 50 80043b0c psx_math::int32::mul_div_i32.2319
-o 4a544af49073fded 54 80043bd4 hk_psx::render::occlusion::tile_runs::any_hidden
-o c02ca461e969fdba 440 80043cac <hk_psx::disc::Cache>::prepare_scene_ambience
-o 0abdc503a679312c 54 8004438c hk_psx::disc::bank_pending
+o 73d70991b46e7fc7 52 80043b0c <hk_psx::camera::Camera>::slow_down
+o 4a544af49073fded 54 80043bdc hk_psx::render::occlusion::tile_runs::any_hidden
+o c02ca461e969fdba 440 80043cb4 <hk_psx::disc::Cache>::prepare_scene_ambience
+o 00ae6088a7356cd5 52 80044394 hk_psx::props::stalactite_dust
 o 750acb293bd37f95 153 80044464 hk_psx::frame::simulate::{closure#7}::{closure#0} @hk_psx
 o d10bb7fb4468bfb2 516 800446c8 hk_psx::world::gate
-o ee4683e12afd7fd6 137 80044ed8 hk_psx::disc::cut_music
-o b067fc6d107a5cc6 400 800450fc hk_psx::apply_reveal_masks
-o b9bf254a59b21bea 402 8004573c hk_psx::dialogue::save_notice
-o 9e39f3f96799e9b9 70 80045d84 hk_psx::scene_sfx::overwritten
+o f7ff3f3c4a778494 141 80044ed8 hk_psx::persist::apply
+o b067fc6d107a5cc6 400 8004510c hk_psx::apply_reveal_masks
+o b9bf254a59b21bea 402 8004574c hk_psx::dialogue::save_notice
+o 584d40adbd07f9e3 66 80045d94 hk_psx::music::begin
 o 398e3b63e223537c 366 80045e9c <hk_psx::props::World>::append_needed::{closure#0} @hk_psx
 o d7cd1647f1dd8145 721 80046454 <hk_format::scene::SceneValidation>::new
 o d99e32fa14dfb2c7 228 80046f98 <hk_sim::fsm3::Tree>::init
@@ -9042,50 +9043,50 @@ o a8298742e4165da8 512 8004c594 <psx_mc::Card<hk_psx::save::SlotOne>>::write_inn
 o 4e7ec940319b806b 128 8004cd94 psx_pad::controllers::config::<psx_io::periph::ControllerPort> @hk_psx
 o bea1798be5c7aa56 221 8004cf94 <hk_psx::camera::Camera>::tick
 o 01da9b55530035e4 256 8004d308 hk_psx::render::occlusion::tile_runs::visible_runs_rows
-o 78805e86550f0c59 399 8004d708 <hk_psx::enemies::EnemyWorld>::apply_arena
-o 3f5696cea16f5925 47 8004dd44 hk_psx::disc::group_len
-o 8585a027552a4778 12125 8004de00 hk_psx::frame::simulate
-o 9826307c941dd0d1 8 80059b74 <hk_psx::enemies::Actor>::advance_mawlek::<hk_psx::world::terrain::{closure#0}, <hk_psx::enemies::EnemyWorld>::tick<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#1}>::{closure#1} @hk_psx
-o b7209d9a7176db92 37 80059b94 hk_psx::dialogue::open
-o 6df67ed09700da0b 290 80059c28 <hk_psx::geo::World>::reset_enemies
+o b37c8ee9a6035fe7 370 8004d708 <hk_sim::runner::Runner>::horizontal_recoil::<<hk_psx::enemies::EnemyWorld>::tick<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#18}> @hk_psx
+o 8585a027552a4778 12125 8004dcd0 hk_psx::frame::simulate
+o f3da542fcec5c6b0 82 80059a44 psx_io::cd::xa::core_slot::pause_until_complete
+o b7209d9a7176db92 37 80059b8c hk_psx::dialogue::open
+o b15c11e7979eaa92 292 80059c20 hk_psx::ambience::cut
 o 5fb3392ac6129dd8 217 8005a0b0 hk_psx::hero_attacks
-o 9cec1388b94de5aa 398 8005a414 hk_psx::scene_transition::load
-o 336ccb46bc8b8dcc 57 8005aa4c hk_psx::disc::prefetch_discard
-o e5e7f4e4202e8935 69 8005ab30 hk_psx::frame::raise_fk_dust
-o aceab3c220bd08ef 392 8005ac44 <hk_psx::disc::Cache>::prepare_effect_art
-o 832155c63b5fe3a6 105 8005b264 hk_psx::ability_fx::draw_one
-o d8e179cf1e60f448 157 8005b408 hk_psx::render::texture_material_alpha
-o 144c1f8c15eba63a 40 8005b67c <hk_psx::reveal_masks::State>::fire_driver
-o 7e188034e40a0361 925 8005b71c <hk_psx::world::State>::draw_secrets
-o 6bd3cd267ef4a65a 25 8005c590 hk_psx::render::wait_dma_idle
-o cefeac6c4162c266 57 8005c5f4 <psx_io::cd::xa::Engine>::poll_stopping::<psx_io::periph::Cd> @psx_io
-o 42d24bf4c1b75395 1176 8005c6d8 <hk_sim::Player>::step::<&hk_psx::world::terrain::{closure#0}> @hk_psx
-o 94825f0294ad8507 510 8005d938 hk_sim::wire::decode_controller
-o 09241a787d529bed 28 8005e130 <psx_vram::VramRect>::new
-o 3a6755813693c9f7 1219 8005e1a0 <hk_psx::world::State>::apply
-o 56478a39459ca98b 79 8005f4ac hk_psx::persist::reset_semi_persistent
-o 0b27873cf61f89db 676 8005f5e8 hk_psx::geo_render::draw
-o 26876ceff3dbbf6a 683 80060078 <hk_format::scene::SceneValidation>::step
-o eedac94070eb17c9 214 80060b24 <hk_psx::disc::Cache>::window_fits_at
-o 1edc67ec46e166eb 401 80060e7c hk_psx::drip::tick
-o 8b3d0ebe0027fc9c 377 800614c0 hk_psx::world::particles::break_effects::collide::<core::iter::adapters::filter::Filter<core::iter::adapters::map::Map<core::ops::range::Range<usize>, hk_psx::world::particles::break_effects::tick_specs_with_tracks<&hk_psx::world::terrain::{closure#0}>::{closure#2}>, hk_psx::world::particles::break_effects::tick_specs_with_tracks<&hk_psx::world::terrain::{closure#0}>::{closure#3}>> @hk_psx
-o 5663ae2dc9ea8a6d 80 80061aa4 <hk_sim::waves::WaveArena>::tick
+o 78805e86550f0c59 399 8005a414 <hk_psx::enemies::EnemyWorld>::apply_arena
+o a15385947e69bdf7 16 8005aa50 hk_psx::persist::reset
+o e5e7f4e4202e8935 69 8005aa90 hk_psx::frame::raise_fk_dust
+o 94825f0294ad8507 510 8005aba4 hk_sim::wire::decode_controller
+o 8f9ffa87a40a1edd 28 8005b39c hk_psx::boss_hooks::upload
+o d8e179cf1e60f448 157 8005b40c hk_psx::render::texture_material_alpha
+o 17046b35b489e151 38 8005b680 psx_rt::entry::settle_channel
+o 7e188034e40a0361 925 8005b718 <hk_psx::world::State>::draw_secrets
+o 6bd3cd267ef4a65a 25 8005c58c hk_psx::render::wait_dma_idle
+o 336ccb46bc8b8dcc 57 8005c5f0 hk_psx::disc::prefetch_discard
+o 42d24bf4c1b75395 1176 8005c6d4 <hk_sim::Player>::step::<&hk_psx::world::terrain::{closure#0}> @hk_psx
+o 9cec1388b94de5aa 398 8005d934 hk_psx::scene_transition::load
+o d15e7ae59c639416 139 8005df6c <hk_psx::enemies::Actor>::apply_battle_scene
+o 3a6755813693c9f7 1219 8005e198 <hk_psx::world::State>::apply
+o 5663ae2dc9ea8a6d 80 8005f4a4 <hk_sim::waves::WaveArena>::tick
+o 0b27873cf61f89db 676 8005f5e4 hk_psx::geo_render::draw
+o 26876ceff3dbbf6a 683 80060074 <hk_format::scene::SceneValidation>::step
+o eedac94070eb17c9 214 80060b20 <hk_psx::disc::Cache>::window_fits_at
+o 1edc67ec46e166eb 401 80060e78 hk_psx::drip::tick
+o aceab3c220bd08ef 392 800614bc <hk_psx::disc::Cache>::prepare_effect_art
+o fa471544ee7bb304 66 80061adc hk_psx::render::quad_words
 o 05be4c88943a1dbd 54 80061be4 <hk_psx::world::State>::run_levers
 o f7568ec40d4cdd37 220 80061cbc hk_psx::grant_item
 o 1d8b3526c6bc5b18 24 8006202c hk_psx::ability_fx::tick
-o 528f603062a3e960 376 8006208c hk_psx::enemies::push_sprite
-o 9a511f2f2f259543 122 8006266c hk_psx::room_decode::copy_match
+o 8b3d0ebe0027fc9c 377 8006208c hk_psx::world::particles::break_effects::collide::<core::iter::adapters::filter::Filter<core::iter::adapters::map::Map<core::ops::range::Range<usize>, hk_psx::world::particles::break_effects::tick_specs_with_tracks<&hk_psx::world::terrain::{closure#0}>::{closure#2}>, hk_psx::world::particles::break_effects::tick_specs_with_tracks<&hk_psx::world::terrain::{closure#0}>::{closure#3}>> @hk_psx
+o 8522ae4dbcbde102 119 80062670 hk_psx::enemies::segment_crosses
+o 589026cfbec22f44 2 8006284c <hk_psx::enemies::no_runner_event as core::ops::function::FnMut<(hk_psx::enemies::RunnerEvent,)>>::call_mut @hk_psx
 o 3e12890129a44072 33 80062854 hk_psx::strike_chests
 o 94fa15b2165757e5 674 800628d8 hk_psx::frame::simulate::{closure#9} @hk_psx
 o 90a7cdadad30ddcc 317 80063360 hk_psx::world::particles::break_effects::soft_styles
 o 740adbde9d01cc11 14 80063854 hk_psx::modules::fsm_state_block
 o 6b4e5cdda0859744 1075 8006388c hk_psx::respond_to_hurt
-o b37c8ee9a6035fe7 370 80064958 <hk_sim::runner::Runner>::horizontal_recoil::<<hk_psx::enemies::EnemyWorld>::tick<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#18}> @hk_psx
-o c58092e2a3edafb0 248 80064f20 <hk_psx::save::Save>::decode
-o 694d7772f961d448 94 80065300 hk_psx::ability_fx::emit
-o 15161e634e91f75f 269 80065478 psx_spu::dma_write
-o d7a06c5a851ede95 65 800658ac hk_psx::ability_fx::on_edges
-o ef17d2b7e5cd809e 132 800659b0 <hk_psx::enemies::GruzRuntime>::frame_box
+o 528f603062a3e960 376 80064958 hk_psx::enemies::push_sprite
+o d87c1b5c4de43829 239 80064f38 hk_psx::disc::prefetch_take
+o 694d7772f961d448 94 800652f4 hk_psx::ability_fx::emit
+o c58092e2a3edafb0 248 8006546c <hk_psx::save::Save>::decode
+o d7a06c5a851ede95 65 8006584c hk_psx::ability_fx::on_edges
+o 1e9cb4a113852de8 156 80065950 <hk_psx::props::World>::fling
 o 7f86b1b21b70ba0d 55 80065bc0 <hk_sim::Player>::spell_tick
 o e901e0b9c5815733 367 80065c9c <hk_psx::enemies::EnemyWorld>::land_member
 o 619a6646046e3d16 62 80066258 hk_psx::modules::pool_has_room
@@ -9102,25 +9103,26 @@ o 19f0a22f4541179a 366 800691f8 <core::iter::adapters::flatten::FlattenCompat<_,
 o 3ab69c114b7c9e46 360 800697b0 hk_psx::world::polygons_overlap
 o 83e2378a22b3bb12 264 80069d50 hk_psx::dialogue::ornate_frame
 o 8ee25de5530e2a62 69 8006a170 hk_psx::ability_fx::request
-o 4752746a9f821003 357 8006a284 <hk_psx::disc::Cache>::stage_group
-o c4ebd8bdece79cff 162 8006a818 <psx_mc::fs::DataCursor>::read_exact::<hk_psx::save::SlotOne> @hk_psx
-o 5c7d8fdf0720e226 569 8006aaa0 hk_psx::enemies::actor_edges
-o 25e7a5ca3ab0f7d5 357 8006b384 hk_psx::world::bank_trigger
-o 4970d5bd5f59fdf2 18 8006b918 <hk_psx::disc::Cache>::style_art
-o 7e13433957921e44 732 8006b960 <hk_psx::world::particles::Pool>::draw
-o e202551aef2b235f 344 8006c4d0 <hk_psx::disc::Cache>::prepare_runner_audio
-o 9ee97283b0153c36 342 8006ca30 <hk_sim::runner::Runner>::reset::<&mut <hk_psx::enemies::Actor>::advance<hk_psx::world::terrain::{closure#0}, <hk_psx::enemies::EnemyWorld>::tick<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#1}>::{closure#0}> @hk_psx
-o 584d40adbd07f9e3 66 8006cf88 hk_psx::music::begin
-o bdb1dd38ea43e897 848 8006d090 hk_psx::render::submit
+o c4941e46e1ac46b2 109 8006a284 <hk_sim::runner::Runner>::attack
+o 5c7d8fdf0720e226 569 8006a438 hk_psx::enemies::actor_edges
+o 4752746a9f821003 357 8006ad1c <hk_psx::disc::Cache>::stage_group
+o 25e7a5ca3ab0f7d5 357 8006b2b0 hk_psx::world::bank_trigger
+o c06e0c1fb3ae17d9 25 8006b844 <hk_sim::fsm3::Ctx>::set_obj
+o 7e13433957921e44 732 8006b8a8 <hk_psx::world::particles::Pool>::draw
+o e4a007a676c97b00 80 8006c418 <psx_io::cd::xa::Engine>::launch::<psx_io::periph::Cd> @psx_io
+o bdb1dd38ea43e897 848 8006c558 hk_psx::render::submit
+o e202551aef2b235f 344 8006d298 <hk_psx::disc::Cache>::prepare_runner_audio
+o 9ee97283b0153c36 342 8006d7f8 <hk_sim::runner::Runner>::reset::<&mut <hk_psx::enemies::Actor>::advance<hk_psx::world::terrain::{closure#0}, <hk_psx::enemies::EnemyWorld>::tick<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#1}>::{closure#0}> @hk_psx
+o cb160b56b11944e1 32 8006dd50 <hk_psx::enemies::Actor>::emit_runner::<<hk_psx::enemies::EnemyWorld>::tick<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#1}> @hk_psx
 o 4515f16c5a159d18 54 8006ddd0 <hk_psx::enemies::Actor>::gas_touch
 o 052ef1dbcab19e8a 304 8006dea8 <hk_psx::world::State>::strike_secret
-o c06e0c1fb3ae17d9 25 8006e368 <hk_sim::fsm3::Ctx>::set_obj
-o 17300b2043efb6e1 520 8006e3cc <hk_psx::enemies::Actor>::runner_senses::<hk_psx::world::terrain::{closure#0}> @hk_psx
-o c81874bfe6fc0930 336 8006ebec hk_psx::enemies::climber_ray_hit::<hk_psx::world::terrain::{closure#0}> @hk_psx
-o d95d3ac8163ec2a6 303 8006f12c <hk_psx::world::State>::spell_strike
-o 99e1bd9cbc57e5ba 162 8006f5e8 <core::iter::adapters::flatten::FlattenCompat<_, _> as core::iter::traits::iterator::Iterator>::try_fold::flatten::<core::iter::adapters::flatten::Flatten<hk_format::world_meta::Objects>, (), core::ops::control_flow::ControlFlow<(hk_sim::actors::ActorPlacement, &hk_sim::actors::ActorSpec)>, core::iter::adapters::filter::filter_try_fold<hk_format::world_meta::Object, (), core::ops::control_flow::ControlFlow<(hk_sim::actors::ActorPlacement, &hk_sim::actors::ActorSpec)>, hk_psx::world::region_actors::{closure#1}, core::iter::adapters::map::map_try_fold<hk_format::world_meta::Object, (hk_sim::actors::ActorPlacement, &hk_sim::actors::ActorSpec), (), core::ops::control_flow::ControlFlow<(hk_sim::actors::ActorPlacement, &hk_sim::actors::ActorSpec)>, hk_psx::world::region_actors::{closure#2}, core::iter::traits::iterator::Iterator::find::check<(hk_sim::actors::ActorPlacement, &hk_sim::actors::ActorSpec), <hk_psx::enemies::EnemyWorld>::spec_in::{closure#0}>::{closure#0}>::{closure#0}>::{closure#0}>::{closure#0} @hk_psx
-o 4450a39563eeefbe 703 8006f870 <hk_psx::pickups::World>::append_needed
-o b42ade820be5973d 26 8007036c hk_psx::dialogue::ramp
+o c641073c79b333aa 23 8006e368 hk_psx::take_pickup
+o 17300b2043efb6e1 520 8006e3c4 <hk_psx::enemies::Actor>::runner_senses::<hk_psx::world::terrain::{closure#0}> @hk_psx
+o c81874bfe6fc0930 336 8006ebe4 hk_psx::enemies::climber_ray_hit::<hk_psx::world::terrain::{closure#0}> @hk_psx
+o d95d3ac8163ec2a6 303 8006f124 <hk_psx::world::State>::spell_strike
+o c4ebd8bdece79cff 162 8006f5e0 <psx_mc::fs::DataCursor>::read_exact::<hk_psx::save::SlotOne> @hk_psx
+o 4450a39563eeefbe 703 8006f868 <hk_psx::pickups::World>::append_needed
+o 7e6214970d52d610 28 80070364 hk_psx::disc::core_idle
 o 7e19a8909ca1c625 1880 800703d4 hk_psx::dialogue::prepare
 o 5e0d234641a85ad0 300 80072134 <hk_psx::ambience::state::Mixer>::release
 o ad4de31366b95a19 296 800725e4 <core::iter::adapters::flatten::FlattenCompat<_, _> as core::iter::traits::iterator::Iterator>::try_fold::flatten::<core::iter::adapters::map::Map<core::iter::adapters::filter::Filter<core::iter::adapters::flatten::Flatten<hk_format::world_meta::Objects>, hk_psx::world::gates::{closure#1}::{closure#0}::{closure#0}>, hk_psx::world::gates::{closure#1}::{closure#0}::{closure#1}>, (), core::ops::control_flow::ControlFlow<hk_psx::world::Gate>, &mut core::iter::traits::iterator::Iterator::find::check<hk_psx::world::Gate, hk_psx::world::gate::{closure#0}>::{closure#0}>::{closure#0} @hk_psx
@@ -9132,635 +9134,633 @@ o cde5a28e19610de5 1116 80073c90 hk_psx::geo_render::apply
 o 62fc84d06f9d3f27 533 80074e00 hk_psx::drip::prepare
 o 27635644e34da515 161 80075654 hk_psx::draw_frame_scaled
 o 17c76b0ba6ffbf22 293 800758d8 hk_psx::world::particles::break_effects::collide::<core::iter::adapters::copied::Copied<core::slice::iter::Iter<[i32; 4]>>> @hk_psx
-o b15c11e7979eaa92 292 80075d6c hk_psx::ambience::cut
-o 7bf7efe722aff4eb 288 800761fc <psx_mc::hardware::HardwareCard as psx_mc::Block>::read_frame @hk_psx
-o afc2b8b23841fc83 128 8007667c <hk_format::Validation>::step
-o f5bfcaf249b9c9e9 223 8007687c <hk_psx::render::core_map_cache::Cache>::map
-o 53dd9a5803e5b178 24 80076bf8 <hk_sim::fsm3::Block>::cell
-o 68855c2a0c2a63c0 104 80076c58 hk_psx::hit_fx::frames
-o 9f5f2158b22ca1ac 136 80076df8 <hk_psx::drip::Draws>::draw
-o 5d869dcd08e55f5a 121 80077018 <hk_psx::battle_gate_art::Draws>::draw
-o 1d070ce32b1f62a3 419 800771fc <hk_psx::shade::World>::draw
-o 999cd09357147c52 824 80077888 hk_psx::game_map::prepare
-o 38cb4645f604cc9a 153 80078568 hk_psx::blocker_terrain::apply
-o 61034bc62d405868 153 800787cc hk_psx::great_door::apply
-o 2ae79d4ab5df9ec9 510 80078a30 hk_psx::battle_gates::apply
-o 5a9d26232d3cbefb 149 80079228 hk_psx::hero_light::vignette_scene
-o 991c328c7c078e63 328 8007947c hk_psx::render::set_vignette
-o 20565d48c19c0af4 325 8007999c hk_psx::boss_hooks::draw
-o d084e06dba34d623 258 80079eb0 hk_psx::blocker_roller::draw
-o af17cb592b20e64a 78 8007a2b8 hk_psx::dialogue_art::presentation::append_needed
-o f15b557852bd3dbe 46 8007a3f0 hk_psx::charms::presentation::append_needed
-o ca5b94e5c3999d06 15 8007a4a8 hk_psx::boss_hooks::append_needed
-o 95460956b2c7441e 232 8007a4e4 hk_psx::decor::apply
-o 863d00271d1f265c 173 8007a884 hk_psx::props::apply
-o ec585c180ce8e897 200 8007ab38 hk_psx::pickups::kneel_frame
-o 4a0c1080fc97591b 97 8007ae58 hk_psx::pickups::apply
-o fd39f9dad4f68623 45 8007afdc hk_psx::dialogue::panel_up
-o bc89e526f7e257c0 40 8007b090 hk_psx::dialogue::prompt_up
-o e4a584acb2bde3da 186 8007b130 <u16 as core::slice::cmp::SliceContains>::slice_contains
-o 64f61269a395bdd8 705 8007b418 hk_psx::render::repair
-o 09b32ed4deafb96e 2087 8007bf1c hk_psx::render::bind_animation
-o 293f5dd88b5c19bf 151 8007dfb8 <hk_psx::enemies::Draws>::push_part
-o b92fea669972fd5a 105 8007e214 hk_psx::scenery_geometry::legal
-o d4ca98742ca9dcca 56 8007e3b8 <hk_psx::enemies::Draws>::can_push
-o 0e0549fbcbd7214a 110 8007e498 <hk_psx::disc::Cache>::is_ready
-o d820672a2d3f0fa9 8 8007e650 hk_psx::title::run
-o 9ad79f829c4a7279 162 8007e670 hk_psx::world::camera_lock
-o d82543c21be5d2d1 275 8007e8f8 hk_psx::room_decode::fast_sequences
-o 4f3b4c442587e8f8 275 8007ed44 <psx_mc::hardware::HardwareCard as psx_mc::Block>::write_frame @hk_psx
-o a84c69a3d770775c 71 8007f190 hk_psx::audio::ui_confirm
-o ac9f8b1467d3b05b 332 8007f2ac hk_psx::world::resident_with_budget
-o 3a262db38d11b4e4 265 8007f7dc hk_psx::dialogue::ornament_color
-o 67ddf362f0b14f55 261 8007fc00 hk_psx::frame::secret_feedback
-o 226b204fb475261f 161 80080014 hk_sim::runner::gas_polygon
-o 7918bb659d0bc5a6 136 80080298 <hk_format::scene::Scene>::room
-o f794de9d12f59988 251 800804b8 core::str::converts::from_utf8
-o 54a78309ef5673a9 249 800808a4 <hk_psx::disc::Cache>::spill_plan
-o 4e943bf19c80f152 222 80080c88 <hk_psx::world::State>::bind_gates
-o 9363eecd24eb4200 108 80081000 <hk_psx::disc::Cache>::locate_cached
-o 330719207fe991c6 7 800811b0 hk_sim::runner_senses::all_edges
+o 70f849b21239ed6f 21 80075d6c hk_psx::scene_sfx::loop_stop
+o f5bfcaf249b9c9e9 223 80075dc0 <hk_psx::render::core_map_cache::Cache>::map
+o 6df67ed09700da0b 290 8007613c <hk_psx::geo::World>::reset_enemies
+o 7bf7efe722aff4eb 288 800765c4 <psx_mc::hardware::HardwareCard as psx_mc::Block>::read_frame @hk_psx
+o ef17d2b7e5cd809e 132 80076a44 <hk_psx::enemies::GruzRuntime>::frame_box
+o 68855c2a0c2a63c0 104 80076c54 hk_psx::hit_fx::frames
+o 9f5f2158b22ca1ac 136 80076df4 <hk_psx::drip::Draws>::draw
+o 5d869dcd08e55f5a 121 80077014 <hk_psx::battle_gate_art::Draws>::draw
+o 1d070ce32b1f62a3 419 800771f8 <hk_psx::shade::World>::draw
+o 999cd09357147c52 824 80077884 hk_psx::game_map::prepare
+o 38cb4645f604cc9a 153 80078564 hk_psx::blocker_terrain::apply
+o 61034bc62d405868 153 800787c8 hk_psx::great_door::apply
+o 2ae79d4ab5df9ec9 510 80078a2c hk_psx::battle_gates::apply
+o 5a9d26232d3cbefb 149 80079224 hk_psx::hero_light::vignette_scene
+o 991c328c7c078e63 328 80079478 hk_psx::render::set_vignette
+o 20565d48c19c0af4 325 80079998 hk_psx::boss_hooks::draw
+o d084e06dba34d623 258 80079eac hk_psx::blocker_roller::draw
+o af17cb592b20e64a 78 8007a2b4 hk_psx::dialogue_art::presentation::append_needed
+o f15b557852bd3dbe 46 8007a3ec hk_psx::charms::presentation::append_needed
+o ca5b94e5c3999d06 15 8007a4a4 hk_psx::boss_hooks::append_needed
+o 95460956b2c7441e 232 8007a4e0 hk_psx::decor::apply
+o 863d00271d1f265c 173 8007a880 hk_psx::props::apply
+o ec585c180ce8e897 200 8007ab34 hk_psx::pickups::kneel_frame
+o 4a0c1080fc97591b 97 8007ae54 hk_psx::pickups::apply
+o fd39f9dad4f68623 45 8007afd8 hk_psx::dialogue::panel_up
+o bc89e526f7e257c0 40 8007b08c hk_psx::dialogue::prompt_up
+o e4a584acb2bde3da 186 8007b12c <u16 as core::slice::cmp::SliceContains>::slice_contains
+o 64f61269a395bdd8 705 8007b414 hk_psx::render::repair
+o 09b32ed4deafb96e 2087 8007bf18 hk_psx::render::bind_animation
+o 293f5dd88b5c19bf 151 8007dfb4 <hk_psx::enemies::Draws>::push_part
+o b92fea669972fd5a 105 8007e210 hk_psx::scenery_geometry::legal
+o d4ca98742ca9dcca 56 8007e3b4 <hk_psx::enemies::Draws>::can_push
+o 0e0549fbcbd7214a 110 8007e494 <hk_psx::disc::Cache>::is_ready
+o 23dd5e08bd794e25 12 8007e64c hk_psx::ability_fx::cast
+o 9ad79f829c4a7279 162 8007e67c hk_psx::world::camera_lock
+o d82543c21be5d2d1 275 8007e904 hk_psx::room_decode::fast_sequences
+o 4f3b4c442587e8f8 275 8007ed50 <psx_mc::hardware::HardwareCard as psx_mc::Block>::write_frame @hk_psx
+o bb10b9211a5e15ac 150 8007f19c <hk_psx::world::debris::Pool>::publish
+o ac9f8b1467d3b05b 332 8007f3f4 hk_psx::world::resident_with_budget
+o 15161e634e91f75f 269 8007f924 psx_spu::dma_write
+o 3a262db38d11b4e4 265 8007fd58 hk_psx::dialogue::ornament_color
+o 052a3c98b2457bf9 135 8008017c <hk_psx::disc::Cache>::stage_menu
+o 7918bb659d0bc5a6 136 80080398 <hk_format::scene::Scene>::room
+o 67ddf362f0b14f55 261 800805b8 hk_psx::frame::secret_feedback
+o f794de9d12f59988 251 800809cc core::str::converts::from_utf8
+o 7b338b5dfcb8df27 142 80080db8 hk_psx::ability_art::presentation::draw_with
+o 9363eecd24eb4200 108 80080ff0 <hk_psx::disc::Cache>::locate_cached
+o 48744e17e4007444 11 800811a0 hk_psx::ability_fx::quake_land
 o 60464ae679cf83bb 289 800811cc <hk_sim::runner::Runner>::walker_callback::<<hk_psx::enemies::Actor>::advance<hk_psx::world::terrain::{closure#0}, <hk_psx::enemies::EnemyWorld>::tick<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#1}>::{closure#0}> @hk_psx
 o 74bf33127be52440 321 80081650 <hk_psx::enemies::Actor>::apply_runner_actions::<<hk_psx::enemies::EnemyWorld>::tick<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#1}> @hk_psx
 o d581945634f946d3 324 80081b54 hk_psx::render::early_back_allowed
-o d6a53ab6bd7d26d2 247 80082064 hk_psx::persist::snapshot
-o d87c1b5c4de43829 239 80082440 hk_psx::disc::prefetch_take
-o f7f08213b0e777b7 234 800827fc hk_psx::modules::next_background
-o 722e3ad8640abe63 233 80082ba4 hk_psx::render::draw_scenery_xy
-o bf7588607b82e43a 69 80082f48 psx_gpu::wait_idle_impl
+o 54a78309ef5673a9 249 80082064 <hk_psx::disc::Cache>::spill_plan
+o d6a53ab6bd7d26d2 247 80082448 hk_psx::persist::snapshot
+o f7f08213b0e777b7 234 80082824 hk_psx::modules::next_background
+o 722e3ad8640abe63 233 80082bcc hk_psx::render::draw_scenery_xy
+o aba6d8c81bddc149 59 80082f70 hk_psx::ability_fx::raise
 o 6435abf06c749748 232 8008305c hk_sim::combat::polygon_hits_box
-o 6b951e75d60f28f4 4 800833fc <hk_psx::save::Save>::items::{closure#0} @hk_psx
-o c3571aa201c8af40 644 8008340c hk_psx::music::service_tail
-o 6725a3ba2917e107 36 80083e1c hk_psx::world::particles::length3
-o 700ebc49d2162f6e 162 80083eac hk_psx::render::begin_frame
-o e8daccaae08e07ba 28 80084134 hk_psx::frame::render::{closure#5} @hk_psx
-o b1babf0350ea3723 254 800841a4 <hk_psx::alpha_scissor_cache::Entry>::prepare
-o 5d7e81ffa711c99b 204 8008459c hk_psx::disc::chunk_spec
-o 067e697c42d89467 405 800848cc <psx_pad::controllers::Controllers>::step::<psx_io::periph::ControllerPort> @hk_psx
-o 2126b65bff5a2dea 220 80084f20 <hk_psx::disc::Cache>::restore_spill
-o dfcbaca2f2be9fcc 219 80085290 hk_psx::scene_sfx::loop_tick
-o f5cbad04d12db09c 216 800855fc hk_psx::modules::admit_art
-o f039d1adcc8a7944 216 8008595c <psx_math::wide::WideU>::scale_by_ratio
-o a17fabd549628013 128 80085cbc <psx_io::cd::xa::Engine>::begin_read_at::<psx_io::periph::Cd> @psx_io
+o c3571aa201c8af40 644 800833fc hk_psx::music::service_tail
+o 6725a3ba2917e107 36 80083e0c hk_psx::world::particles::length3
+o 700ebc49d2162f6e 162 80083e9c hk_psx::render::begin_frame
+o e8daccaae08e07ba 28 80084124 hk_psx::frame::render::{closure#5} @hk_psx
+o b1babf0350ea3723 254 80084194 <hk_psx::alpha_scissor_cache::Entry>::prepare
+o 5d7e81ffa711c99b 204 8008458c hk_psx::disc::chunk_spec
+o 067e697c42d89467 405 800848bc <psx_pad::controllers::Controllers>::step::<psx_io::periph::ControllerPort> @hk_psx
+o 4e943bf19c80f152 222 80084f10 <hk_psx::world::State>::bind_gates
+o 2126b65bff5a2dea 220 80085288 <hk_psx::disc::Cache>::restore_spill
+o dfcbaca2f2be9fcc 219 800855f8 hk_psx::scene_sfx::loop_tick
+o f5cbad04d12db09c 216 80085964 hk_psx::modules::admit_art
+o 4aa32f832ffcf910 126 80085cc4 <psx_mc::hardware::Link<psx_io::periph::ControllerPort>>::xfer @hk_psx
 o 115017b3f206dd7f 119 80085ebc psx_math::int32::div_u64_by_u32
-o 622b093ee313ffaa 214 80086098 hk_psx::ambience::prefetch_done
-o e18855e9b82522c2 212 800863f0 hk_psx::dialogue::caps_text
-o 429255c827d79426 209 80086740 hk_psx::modules::art_begin
-o 8652b045b00071d9 204 80086a84 hk_psx::world::region_actor
-o 1b36de9677b35906 6 80086db4 hk_psx::enemies::note_clip_miss
-o 625ace5728334303 1070 80086dcc <hk_psx::enemies::EnemyWorld>::sync_region
-o a07c1a51478061d7 26 80087e84 hk_psx::render::begin
-o 8b96ed26c2c953aa 83 80087eec psx_pad::pad_exchange::<psx_io::periph::ControllerPort> @psx_pad
-o 3047bc280549098d 501 80088038 <core::iter::adapters::flatten::FlattenCompat<core::iter::adapters::map::Map<core::iter::adapters::filter::Filter<core::iter::adapters::flatten::FlatMap<core::option::IntoIter<hk_format::world_meta::Region>, core::iter::adapters::flatten::Flatten<hk_format::world_meta::Objects>, hk_psx::world::reveal_bindings::{closure#0}>, hk_psx::world::reveal_bindings::{closure#1}>, hk_psx::world::reveal_bindings::{closure#2}>, hk_format::world_meta::Indices> as core::iter::traits::iterator::Iterator>::next @hk_psx
-o 701da2864c8b5522 202 8008880c hk_psx::title_card::big_line
-o 7865592585187dad 176 80088b34 hk_psx::persist::record_secrets
-o 23370f7595a65044 123 80088df4 <hk_psx::alpha_scissor_cache::Axis>::interval
-o 59affae70a4ab967 202 80088fe0 hk_psx::disc::group_of
-o 9ad74d8c1e641ade 201 80089308 <psx_mc::Card<hk_psx::save::SlotOne>>::read @hk_psx
-o fd439fefe9d7e158 200 8008962c hk_psx::dialogue::board_backdrop
-o 6aa3e2eed7ae7fc9 43 8008994c <hk_psx::world::particles::Pool>::spawn_break_at
+o f039d1adcc8a7944 216 80086098 <psx_math::wide::WideU>::scale_by_ratio
+o 622b093ee313ffaa 214 800863f8 hk_psx::ambience::prefetch_done
+o e18855e9b82522c2 212 80086750 hk_psx::dialogue::caps_text
+o 9ad74d8c1e641ade 201 80086aa0 <psx_mc::Card<hk_psx::save::SlotOne>>::read @hk_psx
+o 625ace5728334303 1070 80086dc4 <hk_psx::enemies::EnemyWorld>::sync_region
+o a07c1a51478061d7 26 80087e7c hk_psx::render::begin
+o 8b96ed26c2c953aa 83 80087ee4 psx_pad::pad_exchange::<psx_io::periph::ControllerPort> @psx_pad
+o 3047bc280549098d 501 80088030 <core::iter::adapters::flatten::FlattenCompat<core::iter::adapters::map::Map<core::iter::adapters::filter::Filter<core::iter::adapters::flatten::FlatMap<core::option::IntoIter<hk_format::world_meta::Region>, core::iter::adapters::flatten::Flatten<hk_format::world_meta::Objects>, hk_psx::world::reveal_bindings::{closure#0}>, hk_psx::world::reveal_bindings::{closure#1}>, hk_psx::world::reveal_bindings::{closure#2}>, hk_format::world_meta::Indices> as core::iter::traits::iterator::Iterator>::next @hk_psx
+o 429255c827d79426 209 80088804 hk_psx::modules::art_begin
+o 5e1da77b99b2f92f 170 80088b48 <hk_psx::enemies::EnemyWorld>::reset_scene
+o 23370f7595a65044 123 80088df0 <hk_psx::alpha_scissor_cache::Axis>::interval
+o 8652b045b00071d9 204 80088fdc hk_psx::world::region_actor
+o 701da2864c8b5522 202 8008930c hk_psx::title_card::big_line
+o 59affae70a4ab967 202 80089634 hk_psx::disc::group_of
+o f570c1b3c95bf095 39 8008995c hk_psx::blocker_terrain::killed
 o 0a93c78b0e933da9 113 800899f8 hk_psx::disc::cd_stream::status
-o eec304b5dec33269 116 80089bbc <hk_sim::runner::Runner>::step_gas
-o 7b5fd6ab90ddfbbe 81 80089d8c hk_psx::disc::start_pool
-o 51ee560e7b49cc3d 79 80089ed0 <psx_math::wide::WideU>::cmp_ratio
+o 7451e8dba0dca55a 118 80089bbc <hk_psx::persist::Store>::set
+o 7b5fd6ab90ddfbbe 81 80089d94 hk_psx::disc::start_pool
+o 1a5a36a9821b60aa 77 80089ed8 hk_psx::display::set_screen
 o 87b6c5ea5f50bec3 173 8008a00c <hk_psx::enemies::EnemyWorld>::arena_step
 o 20df03c99072a7fb 35 8008a2c0 <hk_psx::great_door::World>::begin_gate_entry
 o 437e0b1288ba90ac 27 8008a34c <hk_format::world_meta::Object>::state_id
-o a94228ec9b80cf01 199 8008a3b8 hk_psx::disc::land_prefetch
-o df3dac39089eb377 199 8008a6d4 hk_psx::charms::presentation::icon_sized
-o de3a8b3dc75d6a6a 196 8008a9f0 <hk_psx::camera::Camera>::position_to_hero
-o 5c3403f602190426 196 8008ad00 hk_psx::enemies::segment_hits_edges
-o 4ebb03a603fa4401 180 8008b010 hk_sim::wire::decode_chunk
+o fd439fefe9d7e158 200 8008a3b8 hk_psx::dialogue::board_backdrop
+o a94228ec9b80cf01 199 8008a6d8 hk_psx::disc::land_prefetch
+o df3dac39089eb377 199 8008a9f4 hk_psx::charms::presentation::icon_sized
+o de3a8b3dc75d6a6a 196 8008ad10 <hk_psx::camera::Camera>::position_to_hero
+o 7865592585187dad 176 8008b020 hk_psx::persist::record_secrets
 o 578fa94b2e02d849 53 8008b2e0 <core::iter::adapters::flatten::FlattenCompat<hk_format::world_meta::Points, core::result::IntoIter<[i32; 2]>> as core::iter::traits::iterator::Iterator>::next @hk_psx
-o c42d0312296a3147 196 8008b3b4 psx_rt::entry::gpu_entry_state
-o b48bfe6c11724156 193 8008b6c4 hk_sim::runner_audio::valid_fragment
-o d7bc0794942d8e24 188 8008b9c8 hk_psx::enemies::push_sprite_if_room
-o 40605c94a11cf6fe 174 8008bcb8 <hk_psx::disc::Cache>::prepare_runner_audio::{closure#0} @hk_psx
-o ea5aad81500e1820 172 8008bf70 hk_psx::music::apply
-o 8f9ffa87a40a1edd 28 8008c220 hk_psx::boss_hooks::upload
-o b9afd54dd15f8d96 974 8008c290 hk_psx::scenery_geometry::subdivide_in
-o 2c63c0ecd62b5dad 27 8008d1c8 <hk_format::world_meta::Object>::flags
-o 86fef720c6906771 17 8008d234 <hk_psx::player_data::PlayerData>::reset
-o b075866205caa188 28 8008d278 <hk_format::world_meta::Object>::extra
-o 86c1bb9d1a0fec99 80 8008d2e8 <hk_format::world_meta::Region>::object
-o 5e1da77b99b2f92f 170 8008d428 <hk_psx::enemies::EnemyWorld>::reset_scene
-o 5bd3ea9dfc672673 169 8008d6d0 <core::iter::adapters::flatten::FlattenCompat<_, _> as core::iter::traits::iterator::Iterator>::try_fold::flatten::<core::iter::adapters::map::Map<core::iter::adapters::filter::Filter<core::iter::adapters::flatten::Flatten<hk_format::world_meta::Objects>, hk_psx::world::gates::{closure#1}::{closure#0}::{closure#0}>, hk_psx::world::gates::{closure#1}::{closure#0}::{closure#1}>, (), core::ops::control_flow::ControlFlow<hk_psx::world::Gate>, &mut core::iter::traits::iterator::Iterator::find::check<hk_psx::world::Gate, hk_psx::frame::simulate::{closure#10}>::{closure#0}>::{closure#0} @hk_psx
-o 47218ba613b13a39 169 8008d974 <hk_psx::world::PogoTarget>::hit_by
-o 8e822f8de31db6e1 169 8008dc18 <hk_psx::world::Breakable>::hit_by
-o a91c7d167722919c 168 8008debc hk_psx::dialogue::panel
-o 71783a5cd4e73f80 158 8008e15c <hk_psx::disc::Cache>::split_b_base
+o 5c3403f602190426 196 8008b3b4 hk_psx::enemies::segment_hits_edges
+o c42d0312296a3147 196 8008b6c4 psx_rt::entry::gpu_entry_state
+o b48bfe6c11724156 193 8008b9d4 hk_sim::runner_audio::valid_fragment
+o d7bc0794942d8e24 188 8008bcd8 hk_psx::enemies::push_sprite_if_room
+o 40605c94a11cf6fe 174 8008bfc8 <hk_psx::disc::Cache>::prepare_runner_audio::{closure#0} @hk_psx
+o b9afd54dd15f8d96 974 8008c280 hk_psx::scenery_geometry::subdivide_in
+o 2c63c0ecd62b5dad 27 8008d1b8 <hk_format::world_meta::Object>::flags
+o 83c5b471564910c5 20 8008d224 <hk_psx::disc::Cache>::preload
+o b075866205caa188 28 8008d274 <hk_format::world_meta::Object>::extra
+o 4ebb03a603fa4401 180 8008d2e4 hk_sim::wire::decode_chunk
+o 8543f57fc6f2f39c 152 8008d5b4 <hk_psx::disc::Cache>::audio_bank
+o 86c1bb9d1a0fec99 80 8008d814 <hk_format::world_meta::Region>::object
+o ea5aad81500e1820 172 8008d954 hk_psx::music::apply
+o 5bd3ea9dfc672673 169 8008dc04 <core::iter::adapters::flatten::FlattenCompat<_, _> as core::iter::traits::iterator::Iterator>::try_fold::flatten::<core::iter::adapters::map::Map<core::iter::adapters::filter::Filter<core::iter::adapters::flatten::Flatten<hk_format::world_meta::Objects>, hk_psx::world::gates::{closure#1}::{closure#0}::{closure#0}>, hk_psx::world::gates::{closure#1}::{closure#0}::{closure#1}>, (), core::ops::control_flow::ControlFlow<hk_psx::world::Gate>, &mut core::iter::traits::iterator::Iterator::find::check<hk_psx::world::Gate, hk_psx::frame::simulate::{closure#10}>::{closure#0}>::{closure#0} @hk_psx
+o 47218ba613b13a39 169 8008dea8 <hk_psx::world::PogoTarget>::hit_by
+o 99e1bd9cbc57e5ba 162 8008e14c <core::iter::adapters::flatten::FlattenCompat<_, _> as core::iter::traits::iterator::Iterator>::try_fold::flatten::<core::iter::adapters::flatten::Flatten<hk_format::world_meta::Objects>, (), core::ops::control_flow::ControlFlow<(hk_sim::actors::ActorPlacement, &hk_sim::actors::ActorSpec)>, core::iter::adapters::filter::filter_try_fold<hk_format::world_meta::Object, (), core::ops::control_flow::ControlFlow<(hk_sim::actors::ActorPlacement, &hk_sim::actors::ActorSpec)>, hk_psx::world::region_actors::{closure#1}, core::iter::adapters::map::map_try_fold<hk_format::world_meta::Object, (hk_sim::actors::ActorPlacement, &hk_sim::actors::ActorSpec), (), core::ops::control_flow::ControlFlow<(hk_sim::actors::ActorPlacement, &hk_sim::actors::ActorSpec)>, hk_psx::world::region_actors::{closure#2}, core::iter::traits::iterator::Iterator::find::check<(hk_sim::actors::ActorPlacement, &hk_sim::actors::ActorSpec), <hk_psx::enemies::EnemyWorld>::spec_in::{closure#0}>::{closure#0}>::{closure#0}>::{closure#0}>::{closure#0} @hk_psx
 o 9bc75a86899eec1a 392 8008e3d4 <hk_psx::camera::Camera>::triggers
 o 28ec6a2b296df7aa 6 8008e9f4 <hk_sim::fsm3::Ctx>::set_scratch8
 o 69f07c2a371eac09 64 8008ea0c <hk_format::world_meta::Object>::polygons
 o 6a60de5d8ace8e25 59 8008eb0c <hk_format::world_meta::Polygon>::points
-o 48ffdeadf32d0790 115 8008ebf8 hk_psx::scene_sfx::play_shared
-o f1d292b50df2af66 239 8008edc4 <hk_sim::fsm3::Tree>::pass
-o 307a8227d82c77a1 165 8008f180 <hk_psx::modules::Place>::consider
-o 6f360fe99881bc80 162 8008f414 hk_psx::draw_at
-o bde671fd3bcb5841 157 8008f69c <hk_psx::camera::Camera>::enter_scene
-o 1e9cb4a113852de8 156 8008f910 <hk_psx::props::World>::fling
-o 4d6589f3f0b39764 156 8008fb80 hk_sim::wire::decode_spec
-o 89e9798729a705a6 113 8008fdf0 hk_psx::enemies::nail_answer
-o 8366e2997623d95f 47 8008ffb4 <hk_format::world_meta::Object>::bounds
-o 8543f57fc6f2f39c 152 80090070 <hk_psx::disc::Cache>::audio_bank
-o b9a1e0120b9e741f 60 800902d0 hk_psx::runner_audio::begin_overlay
-o b89e02b9d6c8a57a 26 800903c0 <hk_format::world_meta::Object>::source_id
-o 43249eff24e57422 151 80090428 hk_psx::disc::room_drive
-o bb10b9211a5e15ac 150 80090684 <hk_psx::world::debris::Pool>::publish
-o bd611b650bbe5350 147 800908dc <hk_psx::secret_breaks::Hits>::nail
-o 7b338b5dfcb8df27 142 80090b28 hk_psx::ability_art::presentation::draw_with
-o f7ff3f3c4a778494 141 80090d60 hk_psx::persist::apply
-o e4a007a676c97b00 80 80090f94 <psx_io::cd::xa::Engine>::launch::<psx_io::periph::Cd> @psx_io
-o 60b1a3447172836c 453 800910d4 <hk_psx::world::particles::Pool>::tick
-o 05deb8318152adb7 2064 800917e8 hk_psx::world::particles::break_effects::tick_specs_with_tracks::<&hk_psx::world::terrain::{closure#0}> @hk_psx
-o 4f0cc4c9dc14f4cb 53 80093828 psx_rt::present::wait_slot_empty_on::<psx_rt::present::Hardware> @psx_rt
-o 2450826546def3a1 102 800938fc <hk_sim::fsm3::Tree>::step
-o 0dcd3fd843f2c5ba 499 80093a94 hk_sim::runner_senses::line_of_sight_near::<hk_psx::world::terrain::{closure#0}> @hk_psx
-o 3d3dc5d6f5a8ba41 68 80094260 hk_psx::battle_gates::set_poses
-o 2e2675e0f59ba95d 354 80094370 <hk_sim::runner_senses::Sweep>::new
-o d15e7ae59c639416 139 800948f8 <hk_psx::enemies::Actor>::apply_battle_scene
-o 8db2d461ac39d5f7 139 80094b24 <hk_sim::script3::Scripts>::seat
-o b48daab4e11e03fe 137 80094d50 hk_psx::dialogue::draw_prompt
-o 052a3c98b2457bf9 135 80094f74 <hk_psx::disc::Cache>::stage_menu
-o 17029bed4b5f9c5e 134 80095190 hk_psx::dialogue::pause_backdrop
-o 132fe9ef3a6772c1 132 800953a8 hk_psx::charms::publish
-o c8f4ebe07e489d63 131 800955b8 <hk_sim::fsm3::Tree>::transition
-o 8f9bdab36a375285 10 800957c4 hk_psx::disc::checkpoint
+o 8e822f8de31db6e1 169 8008ebf8 <hk_psx::world::Breakable>::hit_by
+o a91c7d167722919c 168 8008ee9c hk_psx::dialogue::panel
+o ad3114f49666a1b8 95 8008f13c <psx_mc::Card<hk_psx::save::SlotOne>>::write_dir @hk_psx
+o 5d675eb8f2f0438f 242 8008f2b8 <hk_sim::fsm3::Tree>::pass
+o 307a8227d82c77a1 165 8008f680 <hk_psx::modules::Place>::consider
+o 6f360fe99881bc80 162 8008f914 hk_psx::draw_at
+o 226b204fb475261f 161 8008fb9c hk_sim::runner::gas_polygon
+o f00c6f428571131f 104 8008fe20 hk_psx::hard_landing::landed
+o 8366e2997623d95f 47 8008ffc0 <hk_format::world_meta::Object>::bounds
+o dbef7c5005a641cf 159 8009007c <hk_psx::world::State>::apply_mask
+o e53bc4f49ff34dfb 53 800902f8 hk_psx::dialogue::save_notice::{closure#1} @hk_psx
+o b89e02b9d6c8a57a 26 800903cc <hk_format::world_meta::Object>::source_id
+o 71783a5cd4e73f80 158 80090434 <hk_psx::disc::Cache>::split_b_base
+o 4d6589f3f0b39764 156 800906ac hk_sim::wire::decode_spec
+o 2e80781cf80c623e 155 8009091c psx_mc::fs::entry_name_eq
+o bd611b650bbe5350 147 80090b88 <hk_psx::secret_breaks::Hits>::nail
+o 8db2d461ac39d5f7 139 80090dd4 <hk_sim::script3::Scripts>::seat
+o 60b1a3447172836c 453 80091000 <hk_psx::world::particles::Pool>::tick
+o d3fe08a0cd797f5b 56 80091714 hk_psx::dialogue::board_backdrop::{closure#1} @hk_psx
+o 05deb8318152adb7 2064 800917f4 hk_psx::world::particles::break_effects::tick_specs_with_tracks::<&hk_psx::world::terrain::{closure#0}> @hk_psx
+o 4f0cc4c9dc14f4cb 53 80093834 psx_rt::present::wait_slot_empty_on::<psx_rt::present::Hardware> @psx_rt
+o 2450826546def3a1 102 80093908 <hk_sim::fsm3::Tree>::step
+o 0dcd3fd843f2c5ba 499 80093aa0 hk_sim::runner_senses::line_of_sight_near::<hk_psx::world::terrain::{closure#0}> @hk_psx
+o ee4683e12afd7fd6 137 8009426c hk_psx::disc::cut_music
+o 710c7a2df801bd1b 12 80094490 hk_psx::disc::core_prove_stop
+o 2e2675e0f59ba95d 354 800944c0 <hk_sim::runner_senses::Sweep>::new
+o b48daab4e11e03fe 137 80094a48 hk_psx::dialogue::draw_prompt
+o 17029bed4b5f9c5e 134 80094c6c hk_psx::dialogue::pause_backdrop
+o 132fe9ef3a6772c1 132 80094e84 hk_psx::charms::publish
+o c8f4ebe07e489d63 131 80095094 <hk_sim::fsm3::Tree>::transition
+o a7ca7367c2648187 130 800952a0 <hk_psx::enemies::Actor>::fly_body::<hk_psx::world::terrain::{closure#0}> @hk_psx
+o 95caf4b314f074b2 130 800954a8 psx_math::wide_div::divrem_wide
+o 56478a39459ca98b 79 800956b0 hk_psx::persist::reset_semi_persistent
 o d0ea0ab50f243642 279 800957ec hk_psx::ability_art::presentation::draw_slash
 o 53c3bdfcc2362fce 157 80095c48 <psx_rt::present::Presenter>::submit
-o a7ca7367c2648187 130 80095ebc <hk_psx::enemies::Actor>::fly_body::<hk_psx::world::terrain::{closure#0}> @hk_psx
-o 95caf4b314f074b2 130 800960c4 psx_math::wide_div::divrem_wide
-o 0956c39f353cf410 129 800962cc <psx_mc::fs::DataWriter>::flush_frame::<hk_psx::save::SlotOne> @hk_psx
-o 33cef600d1a18a23 127 800964d0 hk_psx::music::tick
-o 209f1018f1ccfa06 127 800966cc psx_spu::upload_adpcm_pio
-o 4aa32f832ffcf910 126 800968c8 <psx_mc::hardware::Link<psx_io::periph::ControllerPort>>::xfer @hk_psx
-o d3fe08a0cd797f5b 56 80096ac0 hk_psx::dialogue::board_backdrop::{closure#1} @hk_psx
-o b6575e549a3d0276 359 80096ba0 hk_psx::input::poll_slow
-o ac48017b473833e2 126 8009713c hk_psx::animation_cache::init
-o 9ddc9cd03eb2a241 72 80097334 hk_psx::locked_for_dash
-o ae56192b9d800b43 144 80097454 hk_psx::music::want_read
-o 4343ad119c042ba0 139 80097694 hk_psx::disc::start_prefetch
-o e54fe6a1bb36845c 68 800978c0 hk_psx::disc::start_tail
-o ad8797d0f15f5769 109 800979d0 hk_psx::disc::start_spill
-o 957b57d6d489804b 291 80097b84 hk_psx::ambience::want_prefetch
-o 9a3fa13f9e07981d 66 80098010 hk_psx::disc::maybe_park
-o 4e9060d6bedf172a 182 80098118 hk_psx::render::occlusion_scratch::dynamic_hidden
-o b83485ceaf61ac38 246 800983f0 hk_psx::music::boss_service
-o 67ee749c2db2ebb8 76 800987c8 <hk_psx::world::State>::refresh_edges
-o 322bdd2b1ec7683d 31 800988f8 <psx_rt::scratchpad::ScratchpadStack<0, 1024>>::stack_entry::<core::option::Option<(hk_psx::world::Region, hk_format::Room)>, hk_psx::frame::simulate::{closure#7}::{closure#0}> @hk_psx
-o 01c6a80efceb24d2 73 80098974 hk_psx::world::particles::perspective::scale
-o 101f4b870b19fdac 126 80098a98 hk_psx::game_map::update_game_map
-o 0669319afcc46a02 126 80098c90 <hk_format::Validation>::new
-o 08dc954165b8e0e0 126 80098e88 hk_sim::fixed::source_rolloff
-o aa8175a091027459 114 80099080 <hk_psx::camera::Camera>::release_lock
-o 04f47570496a6fe1 114 80099248 hk_psx::battle_gates::arena_entry
-o 9b185cc8275ad3dd 112 80099410 <hk_psx::disc::Cache>::prepare_map
-o 539147770802537a 112 800995d0 hk_psx::audio::pool_stop
-o 076de33fee39da77 51 80099790 <psx_cdstream::engine::Engine<psx_cdstream::console::Mmio<true, true, true>, 0, 0, false, false, true>>::fail @psx_cdstream
-o 33cd15f9b6ac497f 207 8009985c hk_psx::render::draw_visibility::set_opacity
-o 5199ea0ecbac410d 112 80099b98 hk_psx::world::inside
-o be379bd313e4c90e 112 80099d58 hk_psx::modules::install_boot
-o 80ab30437632af7f 111 80099f18 hk_psx::scene_sfx::play_pitched
-o 58677a8071eb6422 27 8009a0d4 hk_psx::actor_persistence::dead
-o c4fb28d4cc241e04 219 8009a140 <hk_psx::camera::Camera>::update_camera
-o ff9879750081bd5d 97 8009a4ac <psx_io::cd::xa::Engine>::poll::<psx_io::periph::Cd> @psx_io
-o 1fb7659878c89f6d 402 8009a630 <hk_psx::camera::Camera>::update_target
-o 61388cf4446a1883 110 8009ac78 hk_psx::frame::ability_sound
-o c4941e46e1ac46b2 109 8009ae30 <hk_sim::runner::Runner>::attack
-o b35a48491c3fcd1c 108 8009afe4 <core::slice::iter::Iter<u8> as core::iter::traits::iterator::Iterator>::try_fold::<(), core::iter::adapters::map::map_try_fold<&u8, usize, (), core::ops::control_flow::ControlFlow<usize>, <hk_psx::shop::State>::shelf::{closure#0}, core::iter::traits::iterator::Iterator::find::check<usize, &mut <hk_psx::shop::State>::shelf::{closure#1}>::{closure#0}>::{closure#0}, core::ops::control_flow::ControlFlow<usize>> @hk_psx
-o b4250e676ebb2a2c 107 8009b194 <hk_psx::menu::state::Settings>::adjust
-o f00c6f428571131f 104 8009b340 hk_psx::hard_landing::landed
-o c85b587025292420 104 8009b4e0 hk_psx::render::resident_quad_flash
-o 36035342beebf564 63 8009b680 <psx_mc::Card<hk_psx::save::SlotOne>>::free_blocks_in @hk_psx
-o 92bafb36dc4d2b85 146 8009b77c <hk_sim::fsm3::Tree>::drain
-o 260404dbe9b6ae75 102 8009b9c4 <hk_psx::disc::Cache>::entry
-o f7f7475e62ced614 102 8009bb5c <hk_psx::ambience::state::ClipCheck>::feed
-o b06ef71c1bdbd405 101 8009bcf4 hk_psx::world::camera_lock_objects::<<hk_psx::camera::Camera>::enter_scene::{closure#2}> @hk_psx
-o 058789f81acc307f 74 8009be88 <hk_psx::disc::Cache>::group_sectors
-o de124cee7f345e5c 56 8009bfb0 hk_psx::persist::get
-o 8d646b8b8d00404b 5637 8009c090 hk_psx::frame::interact
-o ad8a12bc7c020e56 101 800a18a4 <hk_psx::boss_art::Bank>::part
-o d7a7f6f420f61032 100 800a1a38 hk_psx::ambience::publish
-o 134af45669f4a670 13 800a1bc8 hk_psx::disc::tail_disarm
-o b20c279be080f2b1 355 800a1bfc <hk_psx::pickups::World>::collect::<hk_psx::frame::interact::{closure#2}> @hk_psx
-o 09577b6355e16291 99 800a2188 <hk_psx::disc::Cache>::split_fits
-o 816b8a59cf100f9f 98 800a2314 <core::slice::iter::Iter<u8> as core::iter::traits::iterator::Iterator>::try_fold::<core::num::nonzero::NonZero<usize>, core::iter::adapters::map::map_try_fold<&u8, usize, core::num::nonzero::NonZero<usize>, core::option::Option<core::num::nonzero::NonZero<usize>>, <hk_psx::shop::State>::shelf::{closure#0}, core::iter::adapters::filter::filter_try_fold<usize, core::num::nonzero::NonZero<usize>, core::option::Option<core::num::nonzero::NonZero<usize>>, <hk_psx::shop::State>::shelf::{closure#1}, <core::iter::adapters::filter::Filter<core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, <hk_psx::shop::State>::shelf::{closure#0}>, <hk_psx::shop::State>::shelf::{closure#1}> as core::iter::traits::iterator::Iterator::advance_by::SpecAdvanceBy>::spec_advance_by::{closure#0}>::{closure#0}>::{closure#0}, core::option::Option<core::num::nonzero::NonZero<usize>>> @hk_psx
-o 145fe121ef98abdc 98 800a249c <psx_mc::Card<hk_psx::save::SlotOne>>::is_formatted @hk_psx
-o 5ab2d04ce11d5b1f 98 800a2624 hk_psx::battle_gates::sprites
-o 7ffcef04ec8fdf7b 98 800a27ac hk_psx::dialogue::interact_hint
-o ad3114f49666a1b8 95 800a2934 <psx_mc::Card<hk_psx::save::SlotOne>>::write_dir @hk_psx
-o f4fe36e677c53030 94 800a2ab0 hk_psx::room_decode::word_hash
-o 4a922f1dade4bc7f 93 800a2c28 <psx_mc::Card<hk_psx::save::SlotOne>>::chain @hk_psx
-o bad9a07d23d655fb 37 800a2d9c hk_psx::disc::fnv
-o 724509b3fdaeef3a 53 800a2e30 <hk_psx::pickups::World>::kneel_tick
-o dca98f8e4a3d8dee 51 800a2f04 psx_gpu::gpu::draw::<psx_gpu::prim::QuadTexturedMaterial> @psx_gpu
-o 75c9218d3bf332c6 189 800a2fd0 hk_psx::enemies::edges_near
-o 9f89b0344a059db7 93 800a32c4 <hk_psx::save::SlotOne>::write_once
-o bb25a340ec6859b7 92 800a3438 hk_psx::modules::evict_boot
-o 23745e5e4b27c4ba 92 800a35a8 hk_psx::geo_audio::pickup
-o 871330e1fea79369 92 800a3718 psx_gpu::compat::draw_quad_textured_material
-o 49e453882b30be71 91 800a3888 hk_psx::disc::open_gap
-o 1a5a36a9821b60aa 77 800a39f4 hk_psx::display::set_screen
-o 22a2ff6b906156b0 183 800a3b28 psx_math::int32::isqrt_u64
-o f8e5a8c73c1888cf 91 800a3e04 hk_sim::wire::decode_corpse
-o d6ec0391bd2bd3f3 90 800a3f70 <hk_sim::runner::Runner>::walk::<&mut <hk_psx::enemies::Actor>::advance<hk_psx::world::terrain::{closure#0}, <hk_psx::enemies::EnemyWorld>::tick<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#1}>::{closure#0}> @hk_psx
-o 6bbce7f403ca1272 88 800a40d8 hk_psx::display::draw_direct
-o 599f1d0c13f91f1f 87 800a4238 <hk_psx::disc::Cache>::staged_prefix
-o 285a3149420d01d3 78 800a4394 <psx_pad::controllers::Slot>::settle::<psx_io::periph::ControllerPort> @hk_psx
+o 0956c39f353cf410 129 80095ebc <psx_mc::fs::DataWriter>::flush_frame::<hk_psx::save::SlotOne> @hk_psx
+o afc2b8b23841fc83 128 800960c0 <hk_format::Validation>::step
+o a17fabd549628013 128 800962c0 <psx_io::cd::xa::Engine>::begin_read_at::<psx_io::periph::Cd> @psx_io
+o 33cef600d1a18a23 127 800964c0 hk_psx::music::tick
+o 209f1018f1ccfa06 127 800966bc psx_spu::upload_adpcm_pio
+o ac48017b473833e2 126 800968b8 hk_psx::animation_cache::init
+o 36035342beebf564 63 80096ab0 <psx_mc::Card<hk_psx::save::SlotOne>>::free_blocks_in @hk_psx
+o b6575e549a3d0276 359 80096bac hk_psx::input::poll_slow
+o 101f4b870b19fdac 126 80097148 hk_psx::game_map::update_game_map
+o 9ddc9cd03eb2a241 72 80097340 hk_psx::locked_for_dash
+o ae56192b9d800b43 144 80097460 hk_psx::music::want_read
+o 4343ad119c042ba0 139 800976a0 hk_psx::disc::start_prefetch
+o e54fe6a1bb36845c 68 800978cc hk_psx::disc::start_tail
+o ad8797d0f15f5769 109 800979dc hk_psx::disc::start_spill
+o 957b57d6d489804b 291 80097b90 hk_psx::ambience::want_prefetch
+o 9a3fa13f9e07981d 66 8009801c hk_psx::disc::maybe_park
+o 4e9060d6bedf172a 182 80098124 hk_psx::render::occlusion_scratch::dynamic_hidden
+o b83485ceaf61ac38 246 800983fc hk_psx::music::boss_service
+o 67ee749c2db2ebb8 76 800987d4 <hk_psx::world::State>::refresh_edges
+o 322bdd2b1ec7683d 31 80098904 <psx_rt::scratchpad::ScratchpadStack<0, 1024>>::stack_entry::<core::option::Option<(hk_psx::world::Region, hk_format::Room)>, hk_psx::frame::simulate::{closure#7}::{closure#0}> @hk_psx
+o 01c6a80efceb24d2 73 80098980 hk_psx::world::particles::perspective::scale
+o 0669319afcc46a02 126 80098aa4 <hk_format::Validation>::new
+o 08dc954165b8e0e0 126 80098c9c hk_sim::fixed::source_rolloff
+o 1a96597e5f501144 124 80098e94 <psx_mc::Card<hk_psx::save::SlotOne>>::read_dir @hk_psx
+o 48ffdeadf32d0790 115 80099084 hk_psx::scene_sfx::play_shared
+o aa8175a091027459 114 80099250 <hk_psx::camera::Camera>::release_lock
+o 04f47570496a6fe1 114 80099418 hk_psx::battle_gates::arena_entry
+o 6aa3e2eed7ae7fc9 43 800995e0 <hk_psx::world::particles::Pool>::spawn_break_at
+o 33cd15f9b6ac497f 207 8009968c hk_psx::render::draw_visibility::set_opacity
+o 89e9798729a705a6 113 800999c8 hk_psx::enemies::nail_answer
+o 539147770802537a 112 80099b8c hk_psx::audio::pool_stop
+o 5199ea0ecbac410d 112 80099d4c hk_psx::world::inside
+o f4fe36e677c53030 94 80099f0c hk_psx::room_decode::word_hash
+o c4fb28d4cc241e04 219 8009a084 <hk_psx::camera::Camera>::update_camera
+o be379bd313e4c90e 112 8009a3f0 hk_psx::modules::install_boot
+o 88320e044cd1d2ca 33 8009a5b0 hk_psx::nail_parry
+o 1fb7659878c89f6d 402 8009a634 <hk_psx::camera::Camera>::update_target
+o 80ab30437632af7f 111 8009ac7c hk_psx::scene_sfx::play_pitched
+o 61388cf4446a1883 110 8009ae38 hk_psx::frame::ability_sound
+o b35a48491c3fcd1c 108 8009aff0 <core::slice::iter::Iter<u8> as core::iter::traits::iterator::Iterator>::try_fold::<(), core::iter::adapters::map::map_try_fold<&u8, usize, (), core::ops::control_flow::ControlFlow<usize>, <hk_psx::shop::State>::shelf::{closure#0}, core::iter::traits::iterator::Iterator::find::check<usize, &mut <hk_psx::shop::State>::shelf::{closure#1}>::{closure#0}>::{closure#0}, core::ops::control_flow::ControlFlow<usize>> @hk_psx
+o b4250e676ebb2a2c 107 8009b1a0 <hk_psx::menu::state::Settings>::adjust
+o 832155c63b5fe3a6 105 8009b34c hk_psx::ability_fx::draw_one
+o c85b587025292420 104 8009b4f0 hk_psx::render::resident_quad_flash
+o 9e39f3f96799e9b9 70 8009b690 hk_psx::scene_sfx::overwritten
+o 92bafb36dc4d2b85 146 8009b7a8 <hk_sim::fsm3::Tree>::drain
+o 260404dbe9b6ae75 102 8009b9f0 <hk_psx::disc::Cache>::entry
+o f7f7475e62ced614 102 8009bb88 <hk_psx::ambience::state::ClipCheck>::feed
+o b06ef71c1bdbd405 101 8009bd20 hk_psx::world::camera_lock_objects::<<hk_psx::camera::Camera>::enter_scene::{closure#2}> @hk_psx
+o d4abed251be852e8 66 8009beb4 <hk_format::world_meta::Region>::neighbours
+o de124cee7f345e5c 56 8009bfbc hk_psx::persist::get
+o ad8a12bc7c020e56 101 8009c09c <hk_psx::boss_art::Bank>::part
+o d7a7f6f420f61032 100 8009c230 hk_psx::ambience::publish
+o 8d646b8b8d00404b 5637 8009c3c0 hk_psx::frame::interact
+o 0049e15ef51760c5 20 800a1bd4 hk_psx::title::load_player
+o b20c279be080f2b1 355 800a1c24 <hk_psx::pickups::World>::collect::<hk_psx::frame::interact::{closure#2}> @hk_psx
+o 09577b6355e16291 99 800a21b0 <hk_psx::disc::Cache>::split_fits
+o 816b8a59cf100f9f 98 800a233c <core::slice::iter::Iter<u8> as core::iter::traits::iterator::Iterator>::try_fold::<core::num::nonzero::NonZero<usize>, core::iter::adapters::map::map_try_fold<&u8, usize, core::num::nonzero::NonZero<usize>, core::option::Option<core::num::nonzero::NonZero<usize>>, <hk_psx::shop::State>::shelf::{closure#0}, core::iter::adapters::filter::filter_try_fold<usize, core::num::nonzero::NonZero<usize>, core::option::Option<core::num::nonzero::NonZero<usize>>, <hk_psx::shop::State>::shelf::{closure#1}, <core::iter::adapters::filter::Filter<core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, <hk_psx::shop::State>::shelf::{closure#0}>, <hk_psx::shop::State>::shelf::{closure#1}> as core::iter::traits::iterator::Iterator::advance_by::SpecAdvanceBy>::spec_advance_by::{closure#0}>::{closure#0}>::{closure#0}, core::option::Option<core::num::nonzero::NonZero<usize>>> @hk_psx
+o 145fe121ef98abdc 98 800a24c4 <psx_mc::Card<hk_psx::save::SlotOne>>::is_formatted @hk_psx
+o 5ab2d04ce11d5b1f 98 800a264c hk_psx::battle_gates::sprites
+o 7ffcef04ec8fdf7b 98 800a27d4 hk_psx::dialogue::interact_hint
+o ff9879750081bd5d 97 800a295c <psx_io::cd::xa::Engine>::poll::<psx_io::periph::Cd> @psx_io
+o 4a922f1dade4bc7f 93 800a2ae0 <psx_mc::Card<hk_psx::save::SlotOne>>::chain @hk_psx
+o 9f89b0344a059db7 93 800a2c54 <hk_psx::save::SlotOne>::write_once
+o eae843c2ee94da2b 28 800a2dc8 <hk_format::world_meta::Region>::global_id
+o 724509b3fdaeef3a 53 800a2e38 <hk_psx::pickups::World>::kneel_tick
+o 570cddd2dc3be034 45 800a2f0c <hk_psx::disc::Cache>::prepare_specs
+o 75c9218d3bf332c6 189 800a2fc0 hk_psx::enemies::edges_near
+o bb25a340ec6859b7 92 800a32b4 hk_psx::modules::evict_boot
+o 23745e5e4b27c4ba 92 800a3424 hk_psx::geo_audio::pickup
+o 871330e1fea79369 92 800a3594 psx_gpu::compat::draw_quad_textured_material
+o 49e453882b30be71 91 800a3704 hk_psx::disc::open_gap
+o f8e5a8c73c1888cf 91 800a3870 hk_sim::wire::decode_corpse
+o a9cbd6c737a9d11e 86 800a39dc hk_psx::spell_pose
+o 22a2ff6b906156b0 183 800a3b34 psx_math::int32::isqrt_u64
+o d6ec0391bd2bd3f3 90 800a3e10 <hk_sim::runner::Runner>::walk::<&mut <hk_psx::enemies::Actor>::advance<hk_psx::world::terrain::{closure#0}, <hk_psx::enemies::EnemyWorld>::tick<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#1}>::{closure#0}> @hk_psx
+o 6bbce7f403ca1272 88 800a3f78 hk_psx::display::draw_direct
+o 599f1d0c13f91f1f 87 800a40d8 <hk_psx::disc::Cache>::staged_prefix
+o 6e4dab90a54a7abd 87 800a4234 hk_psx::audio::great_door_hit
+o 51ee560e7b49cc3d 79 800a4390 <psx_math::wide::WideU>::cmp_ratio
 o 68c7502a7cf2e1c3 1544 800a44cc <hk_psx::geo::Coin>::step::<hk_psx::world::terrain::{closure#0}> @hk_psx
-o 6e4dab90a54a7abd 87 800a5cec hk_psx::audio::great_door_hit
-o caa521a85de6d1d9 87 800a5e48 hk_psx::geo_audio::hit
-o a9cbd6c737a9d11e 86 800a5fa4 hk_psx::spell_pose
-o d3556d44dee389fb 86 800a60fc hk_psx::scene_sfx::break_sound
-o f8dfeaadaa64cdde 85 800a6254 hk_psx::disc::land_tail
-o 808f116539cf2004 85 800a63a8 hk_psx::dialogue::prompt_marker
-o c2df1728e973092f 85 800a64fc <psx_rt::present::Presenter>::begin_frame
-o 5df477658533a48e 36 800a6650 hk_psx::camera::request
-o f7294ba97cebaa4e 281 800a66e0 <hk_sim::script3::Scripts>::tick::<hk_psx::script::tick::{closure#1}> @hk_psx
-o f85cde797ca7b909 84 800a6b44 <hk_sim::runner::Runner>::pause::<&mut <hk_psx::enemies::Actor>::advance<hk_psx::world::terrain::{closure#0}, <hk_psx::enemies::EnemyWorld>::tick<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#1}>::{closure#0}> @hk_psx
-o fbfaa1c62467327f 84 800a6c94 hk_psx::player_data::snapshot
-o 9d1aa20e00c211b3 84 800a6de4 <psx_rt::present::Presenter>::present_drawn
-o 03012b143ac14a83 83 800a6f34 psx_core::fatal::paint
-o a01dd808a204dc1c 49 800a7080 <hk_psx::disc::Cache>::window_sectors
-o e0c64e0bf5212cec 614 800a7144 hk_psx::render::collect_occluders
-o a877d163c55c9b33 25 800a7adc <hk_sim::hero_attack::HeroAttacks>::push
-o e0c72cae4b24f270 279 800a7b40 hk_psx::geo_render::draw_art
-o a15385947e69bdf7 16 800a7f9c hk_psx::persist::reset
-o 3077223113243141 34 800a7fdc <hk_sim::fsm3::Tree>::enter
-o e1952c8ebb704552 36 800a8064 <hk_sim::fsm3::Tree>::event
-o 102e10cef49969a8 93 800a80f4 hk_psx::render::draw_visibility::set_visible
-o f2575a0a572ffe61 63 800a8268 hk_psx::parry_shade
-o 57d46b46c4e14105 19 800a8364 hk_psx::title_card::npcs_inert
-o 55b5bd12b33825d5 325 800a83b0 hk_sim::combat::segments_intersect
-o 83c5b471564910c5 20 800a88c4 <hk_psx::disc::Cache>::preload
-o 9656a15ca499d72d 1186 800a8914 <hk_psx::shade::World>::tick::<hk_psx::world::terrain::{closure#0}> @hk_psx
-o f3da542fcec5c6b0 82 800a9b9c psx_io::cd::xa::core_slot::pause_until_complete
-o aa2687bd28b64339 78 800a9ce4 <hk_psx::disc::Cache>::prepare_world_sfx
-o e1d589b237c04270 151 800a9e1c hk_psx::strike_shade
-o 009058c97f51ecb3 78 800aa078 hk_sim::wire::decode_attack
-o 9859250bbd7b5bd3 23 800aa1b0 <hk_psx::world::State>::hit_object
-o d12644a3a3518c55 131 800aa20c <hk_psx::alpha_scissor_cache::Secondary>::prepare
-o 23879a2682670c17 76 800aa418 hk_psx::modules::fetch_pending
-o 907c23458cf41b5d 75 800aa548 hk_psx::open_chest
-o a07b05c4570b12df 75 800aa674 hk_psx::audio::cocoon_break
-o af1df6d46d7db314 75 800aa7a0 hk_psx::modules::claim_top
-o 58e37a1d294a9a7a 75 800aa8cc hk_sim::terrain_thunk::answer
-o 01d283d31dc84cc4 75 800aa9f8 <psx_pack::Fnv32>::update_bulk
-o 923e0fd896206b40 74 800aab24 hk_psx::boss_hooks::upload_texels
-o deddb8d9bee1ce71 72 800aac4c hk_psx::audio::door
-o 647fe0b5229adba2 71 800aad6c hk_psx::render::resident_quad_tinted
-o e0a45b910b0c3f5d 69 800aae88 <hk_format::Room>::stream_pixels.2225
-o 23db7723e9031a65 68 800aaf9c <psx_gpu::prim::QuadTextured>::with_material
-o 9a468d6959b25de3 67 800ab0ac hk_psx::disc::spill_take
-o f4706ee988e21ac5 54 800ab1b8 hk_psx::audio::set_volume
-o dc0c8303af4386b1 805 800ab290 hk_psx::render::collect_tile_coverage
-o 5ffcfaeb211c826e 67 800abf24 hk_psx::audio::ui_select
-o fa471544ee7bb304 66 800ac030 hk_psx::render::quad_words
-o d4abed251be852e8 66 800ac138 <hk_format::world_meta::Region>::neighbours
-o 70f849b21239ed6f 21 800ac240 hk_psx::scene_sfx::loop_stop
-o a857599dcb2f8f28 319 800ac294 <hk_psx::world::CameraLock>::touches
-o b2a79b64c9a308f8 65 800ac790 <hk_psx::enemies::ZombieShieldRuntime>::clip
-o 94ee2a4efa86c8a9 65 800ac894 hk_format::lerp_tile
-o c580dc7acdddea02 65 800ac998 psx_io::gpu::kick_draw_done_list
-o 4de04c095984a7b7 64 800aca9c hk_sim::wire::decode_params
-o f652a3fe7d40ec29 63 800acb9c psx_gpu::gpu::set_draw_mode
-o ef74a700168951f3 62 800acc98 hk_psx::dialogue::glow
-o fdf18d07906fd87b 60 800acd90 hk_psx::disc::prefetch_guard
-o 0e78e5a4c908c1e7 60 800ace80 psx_gpu::gpu::draw::<psx_gpu::prim::QuadTexturedGouraud> @psx_gpu
-o 00b2ed7240ef99cd 60 800acf70 <psx_io::periph::Cd as psx_io::cd::xa::Drive>::head_lba
-o aba6d8c81bddc149 59 800ad060 hk_psx::ability_fx::raise
-o dbc3d5e9888a5c5f 59 800ad14c <psx_gpu::prim::QuadGouraudBlended>::new
-o 33d68fc261963f4e 59 800ad238 psx_rt::interrupts::install_vblank_counter
-o 92acebe0444f7940 58 800ad324 hk_psx::disc::preverified
+o caa521a85de6d1d9 87 800a5cec hk_psx::geo_audio::hit
+o d3556d44dee389fb 86 800a5e48 hk_psx::scene_sfx::break_sound
+o f8dfeaadaa64cdde 85 800a5fa0 hk_psx::disc::land_tail
+o 808f116539cf2004 85 800a60f4 hk_psx::dialogue::prompt_marker
+o c2df1728e973092f 85 800a6248 <psx_rt::present::Presenter>::begin_frame
+o f85cde797ca7b909 84 800a639c <hk_sim::runner::Runner>::pause::<&mut <hk_psx::enemies::Actor>::advance<hk_psx::world::terrain::{closure#0}, <hk_psx::enemies::EnemyWorld>::tick<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#1}>::{closure#0}> @hk_psx
+o fbfaa1c62467327f 84 800a64ec hk_psx::player_data::snapshot
+o 9d1aa20e00c211b3 84 800a663c <psx_rt::present::Presenter>::present_drawn
+o bad9a07d23d655fb 37 800a678c hk_psx::disc::fnv
+o f7294ba97cebaa4e 281 800a6820 <hk_sim::script3::Scripts>::tick::<hk_psx::script::tick::{closure#1}> @hk_psx
+o 03012b143ac14a83 83 800a6c84 psx_core::fatal::paint
+o 285a3149420d01d3 78 800a6dd0 <psx_pad::controllers::Slot>::settle::<psx_io::periph::ControllerPort> @hk_psx
+o aa2687bd28b64339 78 800a6f08 <hk_psx::disc::Cache>::prepare_world_sfx
+o ef74a700168951f3 62 800a7040 hk_psx::dialogue::glow
+o e0c64e0bf5212cec 614 800a7138 hk_psx::render::collect_occluders
+o 66961c8fc60f69a3 12 800a7ad0 hk_psx::disc::spill_sum
+o e0c72cae4b24f270 279 800a7b00 hk_psx::geo_render::draw_art
+o e7023ee2d8dc75eb 27 800a7f5c hk_psx::geo_audio::break_rock
+o 3077223113243141 34 800a7fc8 <hk_sim::fsm3::Tree>::enter
+o 92be793df3718ef7 43 800a8050 <hk_psx::enemies::BlockerRuntime>::clip
+o 102e10cef49969a8 93 800a80fc hk_psx::render::draw_visibility::set_visible
+o f2575a0a572ffe61 63 800a8270 hk_psx::parry_shade
+o 57d46b46c4e14105 19 800a836c hk_psx::title_card::npcs_inert
+o 55b5bd12b33825d5 325 800a83b8 hk_sim::combat::segments_intersect
+o 86fef720c6906771 17 800a88cc <hk_psx::player_data::PlayerData>::reset
+o 9656a15ca499d72d 1186 800a8910 <hk_psx::shade::World>::tick::<hk_psx::world::terrain::{closure#0}> @hk_psx
+o 009058c97f51ecb3 78 800a9b98 hk_sim::wire::decode_attack
+o 23879a2682670c17 76 800a9cd0 hk_psx::modules::fetch_pending
+o 8f9bdab36a375285 10 800a9e00 hk_psx::disc::checkpoint
+o e1d589b237c04270 151 800a9e28 hk_psx::strike_shade
+o 907c23458cf41b5d 75 800aa084 hk_psx::open_chest
+o b42ade820be5973d 26 800aa1b0 hk_psx::dialogue::ramp
+o d12644a3a3518c55 131 800aa218 <hk_psx::alpha_scissor_cache::Secondary>::prepare
+o a07b05c4570b12df 75 800aa424 hk_psx::audio::cocoon_break
+o af1df6d46d7db314 75 800aa550 hk_psx::modules::claim_top
+o 58e37a1d294a9a7a 75 800aa67c hk_sim::terrain_thunk::answer
+o 01d283d31dc84cc4 75 800aa7a8 <psx_pack::Fnv32>::update_bulk
+o 058789f81acc307f 74 800aa8d4 <hk_psx::disc::Cache>::group_sectors
+o 923e0fd896206b40 74 800aa9fc hk_psx::boss_hooks::upload_texels
+o deddb8d9bee1ce71 72 800aab24 hk_psx::audio::door
+o a84c69a3d770775c 71 800aac44 hk_psx::audio::ui_confirm
+o 647fe0b5229adba2 71 800aad60 hk_psx::render::resident_quad_tinted
+o bf7588607b82e43a 69 800aae7c psx_gpu::wait_idle_impl
+o e0a45b910b0c3f5d 69 800aaf90 <hk_format::Room>::stream_pixels.2225
+o 3d3dc5d6f5a8ba41 68 800ab0a4 hk_psx::battle_gates::set_poses
+o 23db7723e9031a65 68 800ab1b4 <psx_gpu::prim::QuadTextured>::with_material
+o e1952c8ebb704552 36 800ab2c4 <hk_sim::fsm3::Tree>::event
+o dc0c8303af4386b1 805 800ab354 hk_psx::render::collect_tile_coverage
+o 9a468d6959b25de3 67 800abfe8 hk_psx::disc::spill_take
+o 5ffcfaeb211c826e 67 800ac0f4 hk_psx::audio::ui_select
+o 144c1f8c15eba63a 40 800ac200 <hk_psx::reveal_masks::State>::fire_driver
+o a857599dcb2f8f28 319 800ac2a0 <hk_psx::world::CameraLock>::touches
+o b2a79b64c9a308f8 65 800ac79c <hk_psx::enemies::ZombieShieldRuntime>::clip
+o 94ee2a4efa86c8a9 65 800ac8a0 hk_format::lerp_tile
+o c580dc7acdddea02 65 800ac9a4 psx_io::gpu::kick_draw_done_list
+o 4de04c095984a7b7 64 800acaa8 hk_sim::wire::decode_params
+o f652a3fe7d40ec29 63 800acba8 psx_gpu::gpu::set_draw_mode
+o b9a1e0120b9e741f 60 800acca4 hk_psx::runner_audio::begin_overlay
+o fdf18d07906fd87b 60 800acd94 hk_psx::disc::prefetch_guard
+o 0e78e5a4c908c1e7 60 800ace84 psx_gpu::gpu::draw::<psx_gpu::prim::QuadTexturedGouraud> @psx_gpu
+o 00b2ed7240ef99cd 60 800acf74 <psx_io::periph::Cd as psx_io::cd::xa::Drive>::head_lba
+o dbc3d5e9888a5c5f 59 800ad064 <psx_gpu::prim::QuadGouraudBlended>::new
+o 33d68fc261963f4e 59 800ad150 psx_rt::interrupts::install_vblank_counter
+o 92acebe0444f7940 58 800ad23c hk_psx::disc::preverified
+o 14136cf05e109fa3 58 800ad324 psx_rt::interrupts::pace_direct_flip
 o 3eb233cd12a6bd58 55 800ad40c <hk_psx::camera::Camera>::look
 o b6c92ad966b499dc 165 800ad4e8 hk_psx::camera::smooth_damp
 o 3a563a8f1f794929 69 800ad77c <psx_cdstream::engine::Engine<psx_cdstream::console::Mmio<true, true, true>, 0, 0, false, false, true>>::sync_source @psx_cdstream
 o 64ae0989553a4793 27 800ad890 <hk_sim::fsm3::Tree>::age
-o 14136cf05e109fa3 58 800ad8fc psx_rt::interrupts::pace_direct_flip
-o 30eb4cf2a78edb9d 58 800ad9e4 <psx_spu::Voice>::configure_sample
-o 3dad75179616dfd4 56 800adacc <hk_psx::reveal_masks::State>::restore_driven
-o 37d5c219f975f7b4 56 800adbac hk_psx::ability_art::ready
-o fbe21fd99236a7e7 56 800adc8c <hk_format::scene::Scene>::validated_view
-o 48cabeec9ed09c9f 56 800add6c psx_io::gpu::loading_frame_shown_over
-o d54302aa0dc284ff 54 800ade4c hk_psx::camera::sides
-o 570cddd2dc3be034 45 800adf24 <hk_psx::disc::Cache>::prepare_specs
-o df00d25db3f3424d 20 800adfd8 psx_cdstream::console::leave::<psx_cdstream::engine::Engine<psx_cdstream::console::Mmio<true, true, true>, 0, 0, false, false, true>> @psx_cdstream
-o e7271d469f03782a 85 800ae028 hk_psx::ability_fx::parts_of
-o 3910693f547b31e4 107 800ae17c hk_sim::fsm3::dispatch
-o 12607b13b223c288 192 800ae328 hk_psx::render::draw_visibility::set_gain
-o e53bc4f49ff34dfb 53 800ae628 hk_psx::dialogue::save_notice::{closure#1} @hk_psx
-o d00c7b959891d513 53 800ae6fc <hk_psx::enemies::HuskGuardRuntime>::clip
-o 7926ff0aa1e0c515 53 800ae7d0 hk_psx::title_card::card_glyph
-o c49cb0f2eefeb705 53 800ae8a4 psx_rt::present::count_signal
-o 2586a4b879e20712 53 800ae978 psx_rt::interrupts::wait_vblank
-o 73d70991b46e7fc7 52 800aea4c <hk_psx::camera::Camera>::slow_down
-o 00ae6088a7356cd5 52 800aeb1c hk_psx::props::stalactite_dust
-o 04147554ee228b4a 49 800aebec hk_psx::disc::start_music
-o 78d8d4b497ba6d17 49 800aecb0 hk_psx::charms::presentation::upload
-o ccba4d995a734798 49 800aed74 <hk_sim::hero_attack::HeroHit>::centre
-o ba63b25554fa8d56 48 800aee38 <core::iter::adapters::enumerate::Enumerate<core::iter::adapters::chain::Chain<core::slice::iter::Iter<&str>, core::slice::iter::Iter<&str>>> as core::iter::traits::iterator::Iterator>::nth @hk_psx
-o 6de8f6ae16fe6c10 47 800aeef8 hk_psx::music::play
-o 1f74e10aa128aee1 46 800aefb4 <core::slice::iter::Iter<u32> as core::iter::traits::iterator::Iterator>::find_map::<(usize, usize, u8), &mut <hk_psx::persist::Store>::all::{closure#0}> @hk_psx
-o e7023ee2d8dc75eb 27 800af06c hk_psx::geo_audio::break_rock
-o 43587a96cc546aeb 123 800af0d8 hk_psx::render::tile_coverage::claim
-o e885b0f8ccd70e6b 46 800af2c4 hk_psx::runner_audio::release_voices
-o 7ffc09004cfc6623 46 800af37c hk_psx::persist::publish
-o 3c8084a4004f38ad 45 800af434 hk_psx::disc::atlas
-o 43999e0d7c326de7 45 800af4e8 <hk_format::Room>::alpha_cover
-o d5a3ca7fbce0bc2b 45 800af59c <hk_sim::runner::Runner>::took_damage
-o 92be793df3718ef7 43 800af650 <hk_psx::enemies::BlockerRuntime>::clip
-o 6aa3e2eed7ae7fc9 43 800af6fc hk_psx::ability_fx::burst
-o 8753cef5bea61eaf 27 800af7a8 <hk_sim::fsm3::Ctx>::set
-o a9025c6b5fe93d97 531 800af814 hk_psx::render::derive_draw
-o 0a277475011f78f9 43 800b0060 hk_psx::runner_audio::upload_fragment
-o ecdbc1107a8c208f 43 800b010c hk_psx::persist::secrets
-o d763c15e9f51228a 42 800b01b8 hk_psx::fx::raise
-o 2be11ae590126d14 42 800b0260 hk_psx::disc::tail_finish
-o df2f59d37d76bb7f 32 800b0308 <hk_psx::world::State>::queue_lever
-o 1dd647a7b4d30839 139 800b0388 <hk_psx::camera::Camera>::lock_to_area
-o d520e4dafcf09540 66 800b05b4 <hk_format::world_meta::Region>::objects
-o 378c4c5a3e11bfb5 42 800b06bc hk_psx::music::set_volume
-o 6767f9ce27af16db 42 800b0764 psx_math::int32::mul_div_i32
-o d5df975a2bf1cf50 41 800b080c <hk_psx::world::State>::break_object
-o e8b065b826298499 41 800b08b0 <hk_sim::actors::ActorHealth>::hit
-o bac14e6ff2419e93 41 800b0954 hk_psx::ability_fx::draw
-o b379957da6f290c9 41 800b09f8 hk_psx::save::file_name
-o c7db53991b016009 41 800b0a9c <psx_io::cd::xa::Engine>::stop_without_waiting::<psx_io::periph::Cd> @psx_io
-o 6923f1e6e79d19bb 40 800b0b40 hk_psx::scene_sfx::resident
-o e09f1534069ca28f 40 800b0be0 psx_io::cd::begin_polled_command
-o f570c1b3c95bf095 39 800b0c80 hk_psx::blocker_terrain::killed
-o 4798f9db6278df46 39 800b0d1c hk_psx::disc::spill_reset
-o 8909b6e722a48f72 39 800b0db8 hk_psx::persist::load
-o 1ffde01e3518eea3 39 800b0e54 hk_psx::disc::cd_stream::start
-o 868d31aa63ae70c7 39 800b0ef0 <hk_format::world_meta::Indices as core::iter::traits::iterator::Iterator>::next
-o 7bdebc44a328545e 36 800b0f8c <hk_sim::shade::Shade>::begin_retreat
-o 9ab13e378faa8723 36 800b101c psx_rt::present::settle_loading_frame_cold::<psx_rt::present::Hardware> @psx_rt
-o 4612591ed905e8ce 35 800b10ac <hk_psx::enemies::PigeonRuntime>::clip
-o 38cce41b33d04ccd 35 800b1138 hk_psx::disc::tail_pause
-o df9640996243b842 35 800b11c4 <psx_math::wide::WideU>::mul_full
-o ec8a84c8d6733e45 35 800b1250 psx_rt::present::stop_walk_and_raise
-o 800802c3a973c40c 34 800b12dc hk_psx::ability_fx::draw_world
-o 2d11242d6e3ecaff 34 800b1364 psx_rt::present::settle_loading_frame_drawn_cold::<psx_rt::present::Hardware> @psx_rt
-o 6ca2b815cb0648e9 25 800b13ec hk_sim::waves::summon_delay
-o 726ba7cde800b045 148 800b1450 <core::iter::adapters::flatten::FlattenCompat<_, _> as core::iter::traits::iterator::Iterator>::try_fold::flatten::<core::iter::adapters::flatten::Flatten<hk_format::world_meta::Objects>, (), core::ops::control_flow::ControlFlow<hk_psx::world::Bench>, core::iter::adapters::filter::filter_try_fold<hk_format::world_meta::Object, (), core::ops::control_flow::ControlFlow<hk_psx::world::Bench>, hk_psx::world::benches::{closure#1}, core::iter::adapters::map::map_try_fold<hk_format::world_meta::Object, hk_psx::world::Bench, (), core::ops::control_flow::ControlFlow<hk_psx::world::Bench>, hk_psx::world::benches::{closure#2}, core::iter::traits::iterator::Iterator::find::check<hk_psx::world::Bench, <hk_psx::bench::State>::tick::{closure#0}>::{closure#0}>::{closure#0}>::{closure#0}>::{closure#0} @hk_psx
-o 88320e044cd1d2ca 33 800b16a0 hk_psx::nail_parry
-o 257a4cc9fc6edec5 33 800b1724 <hk_psx::persist::Store>::clear_kind
-o d7982cdbff6ccdb0 33 800b17a8 hk_psx::persist::restore_cocoon
-o d4277f8462866849 33 800b182c hk_psx::enemies::project_box_at_depth::toward_centre
-o d0af8692007ee094 22 800b18b0 hk_psx::focus_audio::interrupt
-o 61ec1ff30dbf1f47 83 800b1908 hk_sim::fsm3::layout
-o 20eb0419705197cb 401 800b1a54 <hk_psx::geo::World>::publish
-o 0f86ea5c0a1389b4 33 800b2098 <hk_sim::fsm3::Ctx>::pd_read
-o 49513964ef9c5c60 33 800b211c psx_gpu::gpu::draw::<psx_gpu::prim::Sprite> @psx_gpu
-o 2bb410d002da9ada 32 800b21a0 <hk_psx::enemies::Actor>::gruz
-o 0b6a0a2214541587 32 800b2220 <hk_psx::enemies::Actor>::mawlek
-o 931d8e1224dfa957 32 800b22a0 hk_psx::ability_art::record_word
-o 3c025dd3f71d6a40 32 800b2320 hk_psx::title::open
-o 6c78f0ff85aa7586 32 800b23a0 hk_psx::dialogue::up_age
-o 5795c55dc742775c 32 800b2420 <hk_sim::fsm3::Ctx>::send
-o 48744e17e4007444 11 800b24a0 hk_psx::ability_fx::quake_land
-o 88bc0b733b76909a 216 800b24cc hk_psx::frame::simulate::{closure#3} @hk_psx
-o 7ae58b6702c09f74 32 800b282c <psx_io::cd::xa::Engine>::start::<psx_io::periph::Cd> @psx_io
-o 7c15b9843744dcb0 31 800b28ac <hk_psx::enemies::VengeflyRuntime>::apply
-o fc82679b8dab8ddc 31 800b2928 <hk_sim::wire::Reader>::take
-o 9e68109a7d147e7d 30 800b29a4 psx_gpu::gpu::draw::<psx_gpu::prim::FillRect> @psx_gpu
-o 7e6214970d52d610 28 800b2a1c hk_psx::disc::core_idle
-o eae843c2ee94da2b 28 800b2a8c <hk_format::world_meta::Region>::global_id
-o c45e88cd41306058 27 800b2afc psx_cdstream::console::counted::is_idle
-o 52308c5c005fd4f3 27 800b2b68 psx_core::fatal::fill
-o 269ab9f55247d6e7 27 800b2bd4 <psx_io::periph::Cd as psx_io::cd::xa::Drive>::look_pause
-o a089bbacf4c09dd4 27 800b2c40 psx_io::cd::finish_failed_polled_command
-o b7b999efec1dfe1e 27 800b2cac psx_io::gpu::settle_busy_gpu_channel
-o 8f6b523c8e6a527e 27 800b2d18 psx_spu::upload_adpcm
-o 249e20ebed513f0a 26 800b2d84 <core::iter::adapters::chain::Chain<core::slice::iter::Iter<&str>, core::slice::iter::Iter<&str>> as core::iter::traits::iterator::Iterator>::next @hk_psx
-o 3ed8d794b2ca6207 26 800b2dec <hk_sim::fsm3::Ctx>::obj
-o 475fba2b194a91f0 25 800b2e54 psx_pad::command_byte_failed::<psx_io::periph::ControllerPort> @psx_pad
-o 90d92a30773d8eab 24 800b2eb8 <psx_io::cd::xa::Engine>::reach_end::<psx_io::periph::Cd> @psx_io
-o 741d8da688a87838 23 800b2f18 <hk_sim::Player>::start_quake
-o 9d52ec3295428b5b 23 800b2f74 <hk_sim::wire::Reader>::bool
-o 82206b0503cea3bf 23 800b2fd0 <psx_io::periph::Cd as psx_io::cd::xa::Drive>::begin_stop
-o d4f6502a927a4a4d 22 800b302c psx_math::sincos::sin_q12
-o 628207c2408e2922 22 800b3084 <hk_sim::wire::Reader>::fill_i32
-o 17cc22106f1e61b6 22 800b30dc <hk_sim::wire::Reader>::fill_u16
-o 0049e15ef51760c5 20 800b3134 hk_psx::title::load_player
-o 22cbfae968b36e61 20 800b3184 hk_psx::scene_sfx::play_random_pitch
-o 3c820e441c6f2cae 20 800b31d4 psx_io::gpu::handoff::write_display_control_slow
-o 111886841b25a85c 20 800b3224 <psx_pack::Fnv32>::update
-o 8d74d5fd2e165752 19 800b3274 hk_psx::scene_sfx::tink
-o 22f410209514f794 18 800b32c0 hk_psx::modules::reclaim
-o b67d450388eb4b8d 18 800b3308 psx_rt_fatal_fault
-o e1ed2f4750fa93b8 17 800b3350 hk_psx::persist::set_player
-o 4c5855d44199e761 17 800b3394 psx_cdstream::console::counted::cancel
-o d820672a2d3f0fa9 8 800b33d8 hk_psx::title::close
-o 823c2bd51c33491e 8 800b33f8 psx_cdstream::console::enter::<psx_cdstream::engine::Engine<psx_cdstream::console::Mmio<true, true, true>, 0, 0, false, false, true>> @psx_cdstream
-o 9fbdcdc3fd5a2865 121 800b3418 hk_psx::render::template
-o fe14467a7c295701 17 800b35fc psx_io::cd::xa::set_mixer
-o a3b873605c1c56a9 16 800b3640 hk_psx::dialogue::ornament
-o f276c50bc153a0e6 16 800b3680 psx_core::fnv::of_ram
-o ef99681f7272a839 16 800b36c0 <psx_io::periph::Cd as psx_io::cd::xa::Drive>::end_stop
-o c60eec9dbb9cbff9 16 800b3700 <psx_io::cd::xa::Engine>::stop::<psx_io::periph::Cd> @psx_io
-o aa08b38db6c7da4a 15 800b3740 hk_psx::main::{closure#7} @hk_psx
-o ebfc7b280fe15747 15 800b377c hk_psx::boss_hooks::package
-o 0842f124b4ca68a6 15 800b37b8 hk_psx::save::fnv
-o cd34200804b76369 15 800b37f4 hk_psx::persist::unpack
-o 2695638e5dad08a4 15 800b3830 hk_psx::world::particles::break_effects::u16_at
-o e2fe7248d3bf8cf4 15 800b386c <hk_sim::fsm3::Tree>::region
-o 7f32f61731d963cb 15 800b38a8 psx_core::fatal::gp0
-o e5de1af2d9b128da 251 800b38e4 <hk_sim::terrain_thunk::TerrainThunk>::tick::<hk_psx::world::terrain::{closure#0}> @hk_psx
-o abfd27cef5c7cae8 260 800b3cd0 <hk_format::Room>::frame_tile
-o fabe50f7fc5586cf 15 800b40e0 psx_io::gpu::handoff::display_control_guard_slow
-o f191e5b4438cbf05 14 800b411c hk_psx::modules::data_mut
-o 5541f1306e01dcf0 14 800b4154 <hk_sim::Player>::start_scream
-o 5c8cd681bb561a39 13 800b418c <hk_sim::fsm3::Block>::kill
-o 4716f37c511315eb 13 800b41c0 <hk_sim::waves::WaveArena>::hero_entered
-o f229c5b7cd9ebaaf 13 800b41f4 <hk_sim::waves::WaveArena>::new
-o 4d93efe70da50400 13 800b4228 core::array::try_from_fn::<core::ops::try_trait::NeverShortCircuit<u16>, 4, core::ops::try_trait::Wrapped<u16, usize, hk_sim::wire::clips<4>::{closure#0}>> @hk_sim
-o 992383a9b95dd6f7 13 800b425c psx_io::cd::xa::core_slot::send
-o d820672a2d3f0fa9 8 800b4290 hk_psx::title::retry
-o 803486606e6d1c1f 145 800b42b0 hk_psx::render::draw_visibility::reset_visibility
-o 23dd5e08bd794e25 12 800b44f4 hk_psx::ability_fx::cast
-o 710c7a2df801bd1b 12 800b4524 hk_psx::disc::core_prove_stop
-o 66961c8fc60f69a3 12 800b4554 hk_psx::disc::spill_sum
-o d72ce88760fdb433 12 800b4584 hk_psx::dialogue::row_glow
-o a3be9062a923e921 11 800b45b4 hk_psx::ability_fx::clear
-o 90e2d140a740c877 11 800b45e0 hk_psx::ability_fx::scream
-o c52046c8c11dccd0 11 800b460c hk_psx::persist::set_level
-o 8f9bdab36a375285 10 800b4638 hk_psx::persist::set
-o 9b3b69c6f9ce2776 10 800b4660 hk_psx::world::particles::break_effects::spawn_specs
-o 9c061e59d96b9c30 10 800b4688 __hk_module_trap
-o 7959f84845454338 10 800b46b0 <hk_sim::fsm3::Ctx>::rand
-o d820672a2d3f0fa9 8 800b46d8 hk_psx::title::loading
-o d820672a2d3f0fa9 8 800b46f8 hk_psx::title::restore
-o 089609b07586aee6 8 800b4718 hk_psx::modules::allocate
-o db5243ed15236d75 8 800b4738 hk_psx::dialogue::text
-o f1ab1f21aa7f3f68 8 800b4758 hk_psx::scene_sfx::play
-o 175088b7c54e29b1 8 800b4778 <hk_sim::wire::Reader>::u8
-o c551b9788ec46f9c 8 800b4798 <hk_sim::wire::Reader>::i32
-o 3bbc4cbc00d388be 8 800b47b8 <hk_sim::wire::Reader>::u16
-o 80c705f2a6a3c618 59 800b47d8 psx_pad::pad_begin::<psx_io::periph::ControllerPort> @psx_pad
-o 0ac25e01f9c49292 266 800b48c4 <hk_psx::world::State>::bind_triggers
-o 614e794eee3b5ba6 149 800b4cec <hk_sim::Player>::spell_hits
-o e475ce5d1d83b4e0 24 800b4f40 hk_psx::dialogue::number
-o 5e2f26b589c1a2ba 21 800b4fa0 hk_psx::boss_fx::take
-o 3a33b196e3ef51b8 18 800b4ff4 hk_psx::enemies::take_fk_dust
-o 89551132798db31e 458 800b503c <hk_sim::runner_senses::Sweep>::hits_edge_exact
-o e4efb3336db9e8d8 309 800b5764 hk_psx::render::prepare_back_prefix
-o e105f22f92aa6230 228 800b5c38 hk_psx::render::scenery
-o c340eb810d7daf35 42 800b5fc8 <hk_format::Room>::frame
-o 3cebb05478b5c040 175 800b6070 hk_psx::ability_art::locate
-o dfc405e4dbfefb88 1489 800b632c <hk_psx::geo::World>::strike::<hk_psx::strike_geo::{closure#0}> @hk_psx
-o 91ff0da617ee7a7a 71 800b7a70 hk_psx::render::restore_tile_coverage
-o 5a8270a5b7f2335c 56 800b7b8c hk_psx::modules::pool_want
-o b6fb01230d474384 2106 800b7c6c <hk_psx::world::State>::strike
-o 092e47386e8e910c 480 800b9d54 hk_psx::world::fill_edges
-o ac89eab0da5efb52 2488 800ba4d4 hk_psx::render::collect_solid_core
-o 2be0fe3c9b9e75ff 47 800bcbb4 <hk_psx::world::State>::hazard_tink
-o bce878e8b0be5938 431 800bcc70 hk_psx::props::corners
-o cb731a6dcb3bba39 42 800bd32c <hk_sim::hero_attack::HeroHit>::hits
-o 9e0169ba60cbb246 107 800bd3d4 hk_psx::render::prepare_tile_coverage
-o e8fff640cffd5f94 10 800bd580 <hk_sim::fsm3::Block>::state
-o 41e2845f1fc35554 112 800bd5a8 hk_sim::actors::spawn_separation
-o 93e8845090fe230a 204 800bd768 <hk_psx::world::Breakables as core::iter::traits::iterator::Iterator>::next
-o 88d102e1297d8dee 57 800bda98 <hk_psx::save_ui::Ui as core::cmp::PartialEq>::eq
-o 3245f3e6862737af 54 800bdb7c hk_psx::dialogue::prompt_fade_out
-o 0d7512cb78ec6f89 31 800bdc54 <hk_cache::Cache>::is_resident
-o 97f391bcf23406d5 27 800bdcd0 hk_psx::battle_gates::scene_mask
-o 131dd100da6e051e 72 800bdd3c <hk_format::Room>::frame_grid
-o bbe3f49cd57355e1 103 800bde5c psx_vram::upload_bytes_aligned
-o 8e7d31db1cf289e9 29 800bdff8 <psx_rt::scratchpad::ScratchpadStack<0, 1024>>::stack_entry::<(), hk_psx::frame::simulate::{closure#3}> @hk_psx
-o eb79cdf12477b7cb 1675 800be06c hk_psx::render::init
-o a64431e3258ac2c4 98 800bfa98 hk_psx::dialogue::text_gain
-o 5f6c3525d175eb7f 28 800bfc20 <hk_format::Room>::draw_pool_index
-o c463b86f9aa85eac 41 800bfc90 hk_psx::modules::wanted
-o c9f18ea6aab42d74 27 800bfd34 <hk_format::world_meta::Object>::polygon_count
-o 587ca7954f3ef597 625 800bfda0 hk_psx::modules::pool_service
-o 3ae21da628922e76 26 800c0764 psx_math::fmt::u32_dec
-o e197c780ce9afea5 51 800c07cc hk_psx::display::append
-o a462d18d3cff3ebb 35 800c0898 <psx_rt::scratchpad::ScratchpadStack<0, 1024>>::stack_entry::<(), hk_psx::main::{closure#16}> @hk_psx
-o c472feb6928e9fea 179 800c0924 hk_psx::render::texture_sub
-o 5bf4de38e1877d1a 315 800c0bf0 hk_psx::ability_art::presentation::submit
-o 9bbb4a263f7361f0 127 800c10dc hk_psx::render::opaque_groups::claim
-o 13e5df50585ff7cb 483 800c12d8 <hk_sim::runner_senses::EdgeColumns>::build
-o ff3eef32b95a7ad6 116 800c1a64 hk_psx::modules::scene_modules
-o 06dcdfaf82f73e82 16 800c1c34 <psx_rt::scratchpad::ScratchpadStack<0, 1024>>::stack_entry::<u32, hk_psx::frame::render::{closure#6}> @hk_psx
-o 1a205a06086a0cbf 16 800c1c74 <psx_rt::scratchpad::ScratchpadStack<0, 1024>>::stack_entry::<u32, hk_psx::frame::render::{closure#14}> @hk_psx
-o 1e9d4391c550d68c 296 800c1cb4 hk_psx::modules::service
-o 7ab16ad8a318cfe7 168 800c2154 hk_psx::audio::nail_kind
-o dabd561ca8a2473f 184 800c23f4 <hk_psx::frame::Game>::carry_streamed_art
-o 1b3bbc4735c67702 37 800c26d4 hk_psx::modules::carry
-o ab5d7a41194d89d2 92 800c2768 <hk_psx::render::tile_events::Events<704>>::build @hk_psx
-o 8f9bdab36a375285 10 800c28d8 psx_rt::present::wait_idle_on::<psx_rt::present::Hardware> @psx_rt
-o 0d2709e75a917925 27 800c2900 <hk_format::world_meta::Object>::kind
-o 4ff3099b70ddfc0c 98 800c296c hk_psx::render::core_map_cache::interval
-o d763ee2f3f37f10d 287 800c2af4 <hk_psx::disc::Cache>::locate_box
-o 65c2ad502fcac433 21 800c2f70 <psx_cdstream::console::Mmio<true, true, true> as psx_cdstream::hw::CdHw>::finish_response @psx_cdstream
-o 8933d2864a28c782 353 800c2fc4 <hk_sim::hero_attack::HeroHit>::placed
-o 1b36de9677b35906 6 800c3548 hk_psx::render::record_dynamic_hidden_quad
-o e01572176ae0c921 11 800c3560 psx_io::gpu::handoff::run_armed_guard
-o e306183dc040ccda 35 800c358c psx_rt::present::wait_drawn_idle_on::<psx_rt::present::Hardware> @psx_rt
-o 810d7549ec0703d2 25 800c3618 psx_io::gpu::write_commands_when_ready_slow
-o d00e0b5e4974df3a 299 800c367c psx_cdstream::console::on_counted_interrupt
-o a67d409ba7ad4d97 29 800c3b28 psx_io::gpu::handoff::write_commands_slow
-o 31dae0867563bfea 70 800c3b9c <psx_cdstream::engine::Engine<psx_cdstream::console::Mmio<true, true, true>, 0, 0, false, false, true>>::command @psx_cdstream
-o de924f2dadfa9475 265 800c3cb4 <hk_psx::cheats::Settings>::hurt
-o c62f865a54cb103d 17 800c40d8 <hk_sim::hero_attack::HeroAttacks>::slash
-o 645db41d166aeaf4 8 800c411c hk_psx::disc::cd_stream::received
-o 3c820e441c6f2cae 20 800c413c psx_io::gpu::handoff::write_command_slow
-o b04a6b55dc63ebb1 40 800c418c <psx_cdstream::console::Mmio<true, true, true> as psx_cdstream::hw::CdHw>::pop_sector @psx_cdstream
-o 999af748645b6c6d 21 800c422c psx_io::cd::drain_response_limited
-o f375b5a14040b5db 83 800c4280 hk_psx::disc::land_pool
-o e0ae7d9fa6ee24ca 45 800c43cc hk_psx::apply_hurt
-o dd6fb4f79ae4a130 372 800c4480 hk_psx::scene_sfx::play_one_of
-o bdeb114a4606e885 60 800c4a50 <hk_psx::world::State>::tick_break_particles
-o b73527f394d364cd 12 800c4b40 psx_io::cd::ack_all_and_reset_parameters
-o dfd5ec73373f5c92 116 800c4b70 psx_vram::upload_bytes
-o 621466a7844283fa 28 800c4d40 psx_cdstream::console::wait_room
-o 386585ee11abfa26 282 800c4db0 <hk_sim::shade::Shade>::chase
-o 2258f476f454cab6 52 800c5218 <hk_psx::world::State>::hit_impact
-o 41f87a2e41ce1790 174 800c52e8 <hk_psx::pickups::World>::strike
-o c9582e9eccf1d77f 59 800c55a0 <hk_sim::hero_attack::HeroAttacks>::end_swing
-o 341f1c63477774f2 11 800c568c <psx_cdstream::engine::Engine<psx_cdstream::console::Mmio<true, true, true>, 0, 0, false, false, true>>::pause @psx_cdstream
-o 0367b446759c736b 289 800c56b8 <hk_psx::geo::World>::spawn_enemy
-o 4cb9ea6679e535c6 59 800c5b3c hk_psx::charms::geo_drops
-o 36723e7183c70182 59 800c5c28 <psx_cdstream::engine::Engine<psx_cdstream::console::Mmio<true, true, true>, 0, 0, false, false, true>>::pause_complete @psx_cdstream
-o 5d4b8f572e4ce1bc 108 800c5d14 psx_cdstream::console::counted::submit
-o 620900d915b9adab 820 800c5ec4 <hk_psx::world::particles::Pool>::spawn
-o fd009a792e34994c 91 800c6b94 hk_psx::audio::enemy_death
-o e3657c3a1217c09b 61 800c6d00 <hk_sim::nail_response::NailResponse>::contact
-o 23c821775848dd1c 43 800c6df4 <hk_sim::actors::ActorHealth>::strike
-o cfa2710221e2c645 29 800c6ea0 <hk_format::world_meta::Region>::object_count
-o 6a6d34ebdde6bb77 70 800c6f14 psx_cdstream::engine::location
-o d12bb55ac5aee62d 84 800c702c <hk_psx::enemies::EnemyWorld>::sync_arena
-o 0502afde564c6bed 180 800c717c <hk_psx::geo::Coin>::flung
-o b43ca914ee60a48b 11 800c744c memmove
-o c782dac07e303f59 346 800c7478 <hk_psx::disc::Cache>::camera_view
-o 37c3d0e12ad4aca8 53 800c79e0 <hk_format::world_meta::Points as core::iter::traits::iterator::Iterator>::next
-o b4d4846107419371 34 800c7ab4 hk_psx::hero_params::soul_gain
-o 416c30509a5ceeba 405 800c7b3c core::iter::adapters::flatten::and_then_or_clear::<core::iter::adapters::flatten::FlatMap<core::option::IntoIter<hk_format::world_meta::Region>, core::iter::adapters::filter::Filter<core::iter::adapters::flatten::Flatten<hk_format::world_meta::Objects>, hk_psx::world::reveal_objects::{closure#1}::{closure#0}::{closure#0}>, hk_psx::world::reveal_objects::{closure#1}::{closure#0}>, hk_format::world_meta::Object, <core::iter::adapters::flatten::FlatMap<core::option::IntoIter<hk_format::world_meta::Region>, core::iter::adapters::filter::Filter<core::iter::adapters::flatten::Flatten<hk_format::world_meta::Objects>, hk_psx::world::reveal_objects::{closure#1}::{closure#0}::{closure#0}>, hk_psx::world::reveal_objects::{closure#1}::{closure#0}> as core::iter::traits::iterator::Iterator>::next> @hk_psx
-o 74793fbe02333a75 302 800c8190 <core::iter::adapters::map::Map<core::iter::adapters::flatten::FlatMap<core::option::IntoIter<hk_format::world_meta::WorldMeta>, core::iter::adapters::flatten::FlatMap<core::option::IntoIter<hk_format::world_meta::Region>, core::iter::adapters::filter::Filter<core::iter::adapters::flatten::Flatten<hk_format::world_meta::Objects>, hk_psx::world::reveal_objects::{closure#1}::{closure#0}::{closure#0}>, hk_psx::world::reveal_objects::{closure#1}::{closure#0}>, hk_psx::world::reveal_objects::{closure#1}>, hk_psx::world::reveal_masks::{closure#0}> as core::iter::traits::iterator::Iterator>::next @hk_psx
-o f89cc82e3b578b4f 283 800c8648 <hk_psx::impact::Pool>::spawn
-o 89449cb3e54be21d 104 800c8ab4 hk_sim::buzz::distance_fly_height
-o 837056711f4bd707 55 800c8c54 <hk_psx::shade::World>::parry
-o 22a2ff6b906156b0 183 800c8d30 psx_math::int32::isqrt_u64.2316
-o 52ab42c7686a329e 93 800c900c hk_psx::scene_sfx::lookup
-o db6beed9307ca99c 382 800c9180 hk_psx::audio::pool_key
-o 89d8f738ed5ec4f3 733 800c9778 <hk_psx::enemies::EnemyWorld>::tick::<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#1} @hk_psx
-o f288f02a069317b5 23 800ca2ec hk_psx::boss_hooks::bind_bank
-o e0cb37cd4bd1dc34 88 800ca348 <hk_sim::runner::Runner>::walk::<<hk_psx::enemies::Actor>::advance<hk_psx::world::terrain::{closure#0}, <hk_psx::enemies::EnemyWorld>::tick<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#1}>::{closure#0}> @hk_psx
-o d8594178ecd8fc45 205 800ca4a8 hk_psx::bind_view
-o 011a64c8d1ca7510 193 800ca7dc hk_psx::render::remember_cpu_view
-o 21e8edc71812c5cc 9 800caae0 psx_rt::dispatch::detach
-o 89405b2a9ab27121 46 800cab04 psx_io::gpu::wait_ready_slow
-o dd4ac97a9daa7df4 19 800cabbc psx_rt::dispatch::attach
-o c0d4839ecad0fcf4 82 800cac08 <hk_sim::runner::Runner>::pause::<<hk_psx::enemies::Actor>::advance<hk_psx::world::terrain::{closure#0}, <hk_psx::enemies::EnemyWorld>::tick<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#1}>::{closure#0}> @hk_psx
-o c3dbcf1bd3aadbe6 17 800cad50 <psx_io::periph::ControllerPort as psx_io::controller_port::Transport>::cs_high_gap @psx_pad
-o 5959558d6f11497a 21 800cad94 hk_psx::actor_persistence::killed
-o c9715d4589abd4c9 156 800cade8 <hk_sim::corpse::Corpse>::spawn
-o bc242a4ca512e314 15 800cb058 __psx_rt_dispatch_update
-o d820672a2d3f0fa9 8 800cb094 <psx_pack::WordFnv32>::update
-o de33163f434f43ba 45 800cb0b4 <hk_psx::world::State>::enemy_death_particles
-o 3ac1306c2b070a4d 94 800cb168 hk_psx::dialogue::cancel
-o 4a41b48a6c42d351 84 800cb2e0 hk_psx::modules::missing_art_chunk
-o e0e05399eb50402e 103 800cb430 hk_psx::modules::plan
-o d42cd325390862e9 316 800cb5cc <hk_psx::modules::Install>::run
-o 9076608f33487771 514 800cbabc <hk_psx::geo::World>::queue
-o c7959cb112ac8ae7 69 800cc2c4 hk_psx::modules::package
-o e6f6638a9ee40824 82 800cc3d8 psx_rt::cache::wait_for_quiet::<psx_rt::cache::HwBus> @psx_rt
-o a58729e449027b15 266 800cc520 compiler_builtins::mem::memmove
-o 03ffca3a16ad3d92 42 800cc948 <psx_rt::cache::HwBus as psx_rt::cache::Bus>::dma_busy
-o 66dcda3c659eb4c4 510 800cc9f0 hk_psx::hero_params::compose
-o b28c6819aa762895 18 800cd1e8 <psx_pack::WordFnv32>::update_raw
-o 01ad0d4cd32f1fe7 204 800cd230 hk_sim::actors::spawn_separation::range
-o 0845c9a4ae4a47a1 29 800cd560 psx_rt::cache::spin_until_idle::<psx_rt::cache::HwBus> @psx_rt
-o 1fb985231f8f3b65 19 800cd5d4 psx_rt::cache::flush_instruction_cache
-o ccba36d581bcc389 19 800cd620 <hk_sim::vitals::Vitals>::soul_gain
-o 19f04a3e8063b6c3 279 800cd66c hk_psx::modules::allocate_in
-o 2f7bf2f9562ffc0f 11 800cdac8 hk_psx::actor_bank::clear
-o e265ae432e13c8e4 31 800cdaf4 __psx_rt_flush_i_cache
-o f6b1de138969a364 71 800cdb70 hk_psx::modules::flush_instruction_cache_idle
-o 84e9abec7e003c6d 126 800cdc8c <hk_psx::frame::Game>::carry_ability_art
-o c79c4cec344b604c 24 800cde84 hk_psx::actor_persistence::key
-o bea19d7279cf8d1e 22 800cdee4 <hk_sim::vitals::Vitals>::add_soul
-o 2cf9dfc3789834c6 119 800cdf3c <core::array::iter::IntoIter<[i32; 2], 4> as core::iter::traits::iterator::Iterator>::min_by_key::<i32, hk_sim::actors::spawn_separation::{closure#0}> @hk_sim
-o b453b328566f12e4 47 800ce118 psx_math::wide_div::rounded_magnitude
-o 7c0fcb941f007742 154 800ce1d4 hk_psx::modules::gap_in
-o 9f53613739da45ed 96 800ce43c <hk_psx::pickups::World>::enter_scene
-o ac017724ffa155b9 36 800ce5bc <hk_psx::camera::Camera>::seat
-o 9dc34e5bcb2be396 97 800ce64c <hk_psx::enemies::EnemyWorld>::publish_walk_shots
-o 6a76e5a35eb25912 66 800ce7d0 hk_psx::enemies::walk_ranged
-o 8669da7604ecb80f 40 800ce8d8 hk_psx::publish_walk_senses
-o 0585d05f957bf1c8 32 800ce978 <hk_sim::fsm3::Ctx>::bit
-o 56f299b4bc07ab6b 64 800ce9f8 <hk_sim::fsm3::Ctx>::value_of
-o fe637c6b1fe88de2 10 800ceaf8 <hk_sim::fsm3::Ctx>::scratch32
-o f2bdd11f1262b454 36 800ceb20 <hk_sim::fsm3::Ctx>::set_bit
-o 89e4305ea2f07eaf 10 800cebb0 <hk_sim::fsm3::Ctx>::scratch16
-o 7b257cd324507542 8 800cebd8 <hk_sim::fsm3::Ctx>::set_scratch16
-o a633cea320d2aaab 247 800cebf8 __psx_rt_exception_handler
-o f175fa328bae719b 8 800cefd4 <hk_sim::fsm3::Ctx>::scratch8
-o 6d15a895e4d04703 32 800ceff4 <hk_sim::fsm3::Ctx>::array
-o 8ebead02c673849b 11 800cf074 <hk_sim::fsm3::Block>::dead
-o 612d4fd80b17f1e6 7 800cf0a0 <hk_sim::fsm3::Ctx>::set_scratch32
-o be2c809f2420cad1 18 800cf0bc <hk_sim::fsm3::Ctx>::bit_of
-o 8e1dd6490c231583 15 800cf104 <hk_sim::fsm3::Ctx>::event
-o 9610293135b27676 88 800cf140 __psx_rt_dispatch_tramp
-o 51ad1761f91d0cc6 74 800cf2a0 hk_psx::disc::tail_service
+o 30eb4cf2a78edb9d 58 800ad8fc <psx_spu::Voice>::configure_sample
+o cefeac6c4162c266 57 800ad9e4 <psx_io::cd::xa::Engine>::poll_stopping::<psx_io::periph::Cd> @psx_io
+o 3dad75179616dfd4 56 800adac8 <hk_psx::reveal_masks::State>::restore_driven
+o 37d5c219f975f7b4 56 800adba8 hk_psx::ability_art::ready
+o fbe21fd99236a7e7 56 800adc88 <hk_format::scene::Scene>::validated_view
+o 48cabeec9ed09c9f 56 800add68 psx_io::gpu::loading_frame_shown_over
+o 0abdc503a679312c 54 800ade48 hk_psx::disc::bank_pending
+o 7bdebc44a328545e 36 800adf20 <hk_sim::shade::Shade>::begin_retreat
+o df00d25db3f3424d 20 800adfb0 psx_cdstream::console::leave::<psx_cdstream::engine::Engine<psx_cdstream::console::Mmio<true, true, true>, 0, 0, false, false, true>> @psx_cdstream
+o 134af45669f4a670 13 800ae000 hk_psx::disc::tail_disarm
+o e7271d469f03782a 85 800ae034 hk_psx::ability_fx::parts_of
+o 3910693f547b31e4 107 800ae188 hk_sim::fsm3::dispatch
+o 12607b13b223c288 192 800ae334 hk_psx::render::draw_visibility::set_gain
+o f4706ee988e21ac5 54 800ae634 hk_psx::audio::set_volume
+o d54302aa0dc284ff 54 800ae70c hk_psx::camera::sides
+o d00c7b959891d513 53 800ae7e4 <hk_psx::enemies::HuskGuardRuntime>::clip
+o 7926ff0aa1e0c515 53 800ae8b8 hk_psx::title_card::card_glyph
+o c49cb0f2eefeb705 53 800ae98c psx_rt::present::count_signal
+o 2586a4b879e20712 53 800aea60 psx_rt::interrupts::wait_vblank
+o 076de33fee39da77 51 800aeb34 <psx_cdstream::engine::Engine<psx_cdstream::console::Mmio<true, true, true>, 0, 0, false, false, true>>::fail @psx_cdstream
+o dca98f8e4a3d8dee 51 800aec00 psx_gpu::gpu::draw::<psx_gpu::prim::QuadTexturedMaterial> @psx_gpu
+o a3d622048b813caa 50 800aeccc psx_math::int32::mul_div_i32.2319
+o a01dd808a204dc1c 49 800aed94 <hk_psx::disc::Cache>::window_sectors
+o 04147554ee228b4a 49 800aee58 hk_psx::disc::start_music
+o 78d8d4b497ba6d17 49 800aef1c hk_psx::charms::presentation::upload
+o ccba4d995a734798 49 800aefe0 <hk_sim::hero_attack::HeroHit>::centre
+o a3b873605c1c56a9 16 800af0a4 hk_psx::dialogue::ornament
+o 43587a96cc546aeb 123 800af0e4 hk_psx::render::tile_coverage::claim
+o ba63b25554fa8d56 48 800af2d0 <core::iter::adapters::enumerate::Enumerate<core::iter::adapters::chain::Chain<core::slice::iter::Iter<&str>, core::slice::iter::Iter<&str>>> as core::iter::traits::iterator::Iterator>::nth @hk_psx
+o 3f5696cea16f5925 47 800af390 hk_psx::disc::group_len
+o 6de8f6ae16fe6c10 47 800af44c hk_psx::music::play
+o 1f74e10aa128aee1 46 800af508 <core::slice::iter::Iter<u32> as core::iter::traits::iterator::Iterator>::find_map::<(usize, usize, u8), &mut <hk_psx::persist::Store>::all::{closure#0}> @hk_psx
+o e885b0f8ccd70e6b 46 800af5c0 hk_psx::runner_audio::release_voices
+o 7ffc09004cfc6623 46 800af678 hk_psx::persist::publish
+o 5c8cd681bb561a39 13 800af730 <hk_sim::fsm3::Block>::kill
+o a9025c6b5fe93d97 531 800af764 hk_psx::render::derive_draw
+o 3c8084a4004f38ad 45 800affb0 hk_psx::disc::atlas
+o 43999e0d7c326de7 45 800b0064 <hk_format::Room>::alpha_cover
+o d5a3ca7fbce0bc2b 45 800b0118 <hk_sim::runner::Runner>::took_damage
+o 6aa3e2eed7ae7fc9 43 800b01cc hk_psx::ability_fx::burst
+o 0a277475011f78f9 43 800b0278 hk_psx::runner_audio::upload_fragment
+o 22cbfae968b36e61 20 800b0324 hk_psx::scene_sfx::play_random_pitch
+o 1dd647a7b4d30839 139 800b0374 <hk_psx::camera::Camera>::lock_to_area
+o 9826307c941dd0d1 8 800b05a0 <hk_psx::enemies::Actor>::advance_mawlek::<hk_psx::world::terrain::{closure#0}, <hk_psx::enemies::EnemyWorld>::tick<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#1}>::{closure#1} @hk_psx
+o d520e4dafcf09540 66 800b05c0 <hk_format::world_meta::Region>::objects
+o ecdbc1107a8c208f 43 800b06c8 hk_psx::persist::secrets
+o d763c15e9f51228a 42 800b0774 hk_psx::fx::raise
+o 2be11ae590126d14 42 800b081c hk_psx::disc::tail_finish
+o 378c4c5a3e11bfb5 42 800b08c4 hk_psx::music::set_volume
+o 6767f9ce27af16db 42 800b096c psx_math::int32::mul_div_i32
+o d5df975a2bf1cf50 41 800b0a14 <hk_psx::world::State>::break_object
+o e8b065b826298499 41 800b0ab8 <hk_sim::actors::ActorHealth>::hit
+o bac14e6ff2419e93 41 800b0b5c hk_psx::ability_fx::draw
+o b379957da6f290c9 41 800b0c00 hk_psx::save::file_name
+o c7db53991b016009 41 800b0ca4 <psx_io::cd::xa::Engine>::stop_without_waiting::<psx_io::periph::Cd> @psx_io
+o 6923f1e6e79d19bb 40 800b0d48 hk_psx::scene_sfx::resident
+o e09f1534069ca28f 40 800b0de8 psx_io::cd::begin_polled_command
+o 4798f9db6278df46 39 800b0e88 hk_psx::disc::spill_reset
+o 8909b6e722a48f72 39 800b0f24 hk_psx::persist::load
+o 1ffde01e3518eea3 39 800b0fc0 hk_psx::disc::cd_stream::start
+o 868d31aa63ae70c7 39 800b105c <hk_format::world_meta::Indices as core::iter::traits::iterator::Iterator>::next
+o 9ab13e378faa8723 36 800b10f8 psx_rt::present::settle_loading_frame_cold::<psx_rt::present::Hardware> @psx_rt
+o 4612591ed905e8ce 35 800b1188 <hk_psx::enemies::PigeonRuntime>::clip
+o 38cce41b33d04ccd 35 800b1214 hk_psx::disc::tail_pause
+o df9640996243b842 35 800b12a0 <psx_math::wide::WideU>::mul_full
+o ec8a84c8d6733e45 35 800b132c psx_rt::present::stop_walk_and_raise
+o 800802c3a973c40c 34 800b13b8 hk_psx::ability_fx::draw_world
+o 330719207fe991c6 7 800b1440 hk_sim::runner_senses::all_edges
+o 726ba7cde800b045 148 800b145c <core::iter::adapters::flatten::FlattenCompat<_, _> as core::iter::traits::iterator::Iterator>::try_fold::flatten::<core::iter::adapters::flatten::Flatten<hk_format::world_meta::Objects>, (), core::ops::control_flow::ControlFlow<hk_psx::world::Bench>, core::iter::adapters::filter::filter_try_fold<hk_format::world_meta::Object, (), core::ops::control_flow::ControlFlow<hk_psx::world::Bench>, hk_psx::world::benches::{closure#1}, core::iter::adapters::map::map_try_fold<hk_format::world_meta::Object, hk_psx::world::Bench, (), core::ops::control_flow::ControlFlow<hk_psx::world::Bench>, hk_psx::world::benches::{closure#2}, core::iter::traits::iterator::Iterator::find::check<hk_psx::world::Bench, <hk_psx::bench::State>::tick::{closure#0}>::{closure#0}>::{closure#0}>::{closure#0}>::{closure#0} @hk_psx
+o 2d11242d6e3ecaff 34 800b16ac psx_rt::present::settle_loading_frame_drawn_cold::<psx_rt::present::Hardware> @psx_rt
+o 257a4cc9fc6edec5 33 800b1734 <hk_psx::persist::Store>::clear_kind
+o bb3c530effececa6 23 800b17b8 <hk_psx::camera::Camera>::enter_lock_zone
+o 61ec1ff30dbf1f47 83 800b1814 hk_sim::fsm3::layout
+o d7982cdbff6ccdb0 33 800b1960 hk_psx::persist::restore_cocoon
+o fc82679b8dab8ddc 31 800b19e4 <hk_sim::wire::Reader>::take
+o 20eb0419705197cb 401 800b1a60 <hk_psx::geo::World>::publish
+o d4277f8462866849 33 800b20a4 hk_psx::enemies::project_box_at_depth::toward_centre
+o 0f86ea5c0a1389b4 33 800b2128 <hk_sim::fsm3::Ctx>::pd_read
+o 49513964ef9c5c60 33 800b21ac psx_gpu::gpu::draw::<psx_gpu::prim::Sprite> @psx_gpu
+o df2f59d37d76bb7f 32 800b2230 <hk_psx::world::State>::queue_lever
+o 2bb410d002da9ada 32 800b22b0 <hk_psx::enemies::Actor>::gruz
+o 0b6a0a2214541587 32 800b2330 <hk_psx::enemies::Actor>::mawlek
+o 931d8e1224dfa957 32 800b23b0 hk_psx::ability_art::record_word
+o 3c025dd3f71d6a40 32 800b2430 hk_psx::title::open
+o 88bc0b733b76909a 216 800b24b0 hk_psx::frame::simulate::{closure#3} @hk_psx
+o 6c78f0ff85aa7586 32 800b2810 hk_psx::dialogue::up_age
+o 5795c55dc742775c 32 800b2890 <hk_sim::fsm3::Ctx>::send
+o 7ae58b6702c09f74 32 800b2910 <psx_io::cd::xa::Engine>::start::<psx_io::periph::Cd> @psx_io
+o 9e68109a7d147e7d 30 800b2990 psx_gpu::gpu::draw::<psx_gpu::prim::FillRect> @psx_gpu
+o 8753cef5bea61eaf 27 800b2a08 <hk_sim::fsm3::Ctx>::set
+o c45e88cd41306058 27 800b2a74 psx_cdstream::console::counted::is_idle
+o 52308c5c005fd4f3 27 800b2ae0 psx_core::fatal::fill
+o 269ab9f55247d6e7 27 800b2b4c <psx_io::periph::Cd as psx_io::cd::xa::Drive>::look_pause
+o a089bbacf4c09dd4 27 800b2bb8 psx_io::cd::finish_failed_polled_command
+o b7b999efec1dfe1e 27 800b2c24 psx_io::gpu::settle_busy_gpu_channel
+o 8f6b523c8e6a527e 27 800b2c90 psx_spu::upload_adpcm
+o 249e20ebed513f0a 26 800b2cfc <core::iter::adapters::chain::Chain<core::slice::iter::Iter<&str>, core::slice::iter::Iter<&str>> as core::iter::traits::iterator::Iterator>::next @hk_psx
+o 3ed8d794b2ca6207 26 800b2d64 <hk_sim::fsm3::Ctx>::obj
+o a877d163c55c9b33 25 800b2dcc <hk_sim::hero_attack::HeroAttacks>::push
+o 6ca2b815cb0648e9 25 800b2e30 hk_sim::waves::summon_delay
+o 475fba2b194a91f0 25 800b2e94 psx_pad::command_byte_failed::<psx_io::periph::ControllerPort> @psx_pad
+o 53dd9a5803e5b178 24 800b2ef8 <hk_sim::fsm3::Block>::cell
+o 90d92a30773d8eab 24 800b2f58 <psx_io::cd::xa::Engine>::reach_end::<psx_io::periph::Cd> @psx_io
+o 9859250bbd7b5bd3 23 800b2fb8 <hk_psx::world::State>::hit_object
+o 741d8da688a87838 23 800b3014 <hk_sim::Player>::start_quake
+o 9d52ec3295428b5b 23 800b3070 <hk_sim::wire::Reader>::bool
+o 82206b0503cea3bf 23 800b30cc <psx_io::periph::Cd as psx_io::cd::xa::Drive>::begin_stop
+o d4f6502a927a4a4d 22 800b3128 psx_math::sincos::sin_q12
+o 628207c2408e2922 22 800b3180 <hk_sim::wire::Reader>::fill_i32
+o 17cc22106f1e61b6 22 800b31d8 <hk_sim::wire::Reader>::fill_u16
+o 3c820e441c6f2cae 20 800b3230 psx_io::gpu::handoff::write_display_control_slow
+o 111886841b25a85c 20 800b3280 <psx_pack::Fnv32>::update
+o e4a8b0c1ff2b9b3d 19 800b32d0 hk_psx::dialogue::width
+o e1ed2f4750fa93b8 17 800b331c hk_psx::persist::set_player
+o 823c2bd51c33491e 8 800b3360 psx_cdstream::console::enter::<psx_cdstream::engine::Engine<psx_cdstream::console::Mmio<true, true, true>, 0, 0, false, false, true>> @psx_cdstream
+o 8d74d5fd2e165752 19 800b3380 hk_psx::scene_sfx::tink
+o 4970d5bd5f59fdf2 18 800b33cc <hk_psx::disc::Cache>::style_art
+o 22f410209514f794 18 800b3414 hk_psx::modules::reclaim
+o b67d450388eb4b8d 18 800b345c psx_rt_fatal_fault
+o 4c5855d44199e761 17 800b34a4 psx_cdstream::console::counted::cancel
+o 9fbdcdc3fd5a2865 121 800b34e8 hk_psx::render::template
+o fe14467a7c295701 17 800b36cc psx_io::cd::xa::set_mixer
+o c3dbcf1bd3aadbe6 17 800b3710 <psx_io::periph::ControllerPort as psx_io::controller_port::Transport>::cs_high_gap @psx_pad
+o f276c50bc153a0e6 16 800b3754 psx_core::fnv::of_ram
+o ef99681f7272a839 16 800b3794 <psx_io::periph::Cd as psx_io::cd::xa::Drive>::end_stop
+o c60eec9dbb9cbff9 16 800b37d4 <psx_io::cd::xa::Engine>::stop::<psx_io::periph::Cd> @psx_io
+o aa08b38db6c7da4a 15 800b3814 hk_psx::main::{closure#7} @hk_psx
+o ebfc7b280fe15747 15 800b3850 hk_psx::boss_hooks::package
+o 0842f124b4ca68a6 15 800b388c hk_psx::save::fnv
+o 8f9bdab36a375285 10 800b38c8 hk_psx::persist::set
+o e5de1af2d9b128da 251 800b38f0 <hk_sim::terrain_thunk::TerrainThunk>::tick::<hk_psx::world::terrain::{closure#0}> @hk_psx
+o abfd27cef5c7cae8 260 800b3cdc <hk_format::Room>::frame_tile
+o cd34200804b76369 15 800b40ec hk_psx::persist::unpack
+o 2695638e5dad08a4 15 800b4128 hk_psx::world::particles::break_effects::u16_at
+o e2fe7248d3bf8cf4 15 800b4164 <hk_sim::fsm3::Tree>::region
+o 7f32f61731d963cb 15 800b41a0 psx_core::fatal::gp0
+o fabe50f7fc5586cf 15 800b41dc psx_io::gpu::handoff::display_control_guard_slow
+o f191e5b4438cbf05 14 800b4218 hk_psx::modules::data_mut
+o 5541f1306e01dcf0 14 800b4250 <hk_sim::Player>::start_scream
+o 4716f37c511315eb 13 800b4288 <hk_sim::waves::WaveArena>::hero_entered
+o f229c5b7cd9ebaaf 13 800b42bc <hk_sim::waves::WaveArena>::new
+o 4d93efe70da50400 13 800b42f0 core::array::try_from_fn::<core::ops::try_trait::NeverShortCircuit<u16>, 4, core::ops::try_trait::Wrapped<u16, usize, hk_sim::wire::clips<4>::{closure#0}>> @hk_sim
+o 992383a9b95dd6f7 13 800b4324 psx_io::cd::xa::core_slot::send
+o d72ce88760fdb433 12 800b4358 hk_psx::dialogue::row_glow
+o a3be9062a923e921 11 800b4388 hk_psx::ability_fx::clear
+o 90e2d140a740c877 11 800b43b4 hk_psx::ability_fx::scream
+o c52046c8c11dccd0 11 800b43e0 hk_psx::persist::set_level
+o 9b3b69c6f9ce2776 10 800b440c hk_psx::world::particles::break_effects::spawn_specs
+o 9c061e59d96b9c30 10 800b4434 __hk_module_trap
+o d820672a2d3f0fa9 8 800b445c hk_psx::title::run
+o d820672a2d3f0fa9 8 800b447c hk_psx::title::close
+o d820672a2d3f0fa9 8 800b449c hk_psx::title::retry
+o d820672a2d3f0fa9 8 800b44bc hk_psx::title::loading
+o d820672a2d3f0fa9 8 800b44dc hk_psx::title::restore
+o 089609b07586aee6 8 800b44fc hk_psx::modules::allocate
+o db5243ed15236d75 8 800b451c hk_psx::dialogue::text
+o f1ab1f21aa7f3f68 8 800b453c hk_psx::scene_sfx::play
+o 175088b7c54e29b1 8 800b455c <hk_sim::wire::Reader>::u8
+o c551b9788ec46f9c 8 800b457c <hk_sim::wire::Reader>::i32
+o 3bbc4cbc00d388be 8 800b459c <hk_sim::wire::Reader>::u16
+o 803486606e6d1c1f 145 800b45bc hk_psx::render::draw_visibility::reset_visibility
+o 7959f84845454338 10 800b4800 <hk_sim::fsm3::Ctx>::rand
+o 80c705f2a6a3c618 59 800b4828 psx_pad::pad_begin::<psx_io::periph::ControllerPort> @psx_pad
+o 0ac25e01f9c49292 266 800b4914 <hk_psx::world::State>::bind_triggers
+o 614e794eee3b5ba6 149 800b4d3c <hk_sim::Player>::spell_hits
+o e475ce5d1d83b4e0 24 800b4f90 hk_psx::dialogue::number
+o 5e2f26b589c1a2ba 21 800b4ff0 hk_psx::boss_fx::take
+o 3a33b196e3ef51b8 18 800b5044 hk_psx::enemies::take_fk_dust
+o 89551132798db31e 458 800b508c <hk_sim::runner_senses::Sweep>::hits_edge_exact
+o e4efb3336db9e8d8 309 800b57b4 hk_psx::render::prepare_back_prefix
+o e105f22f92aa6230 228 800b5c88 hk_psx::render::scenery
+o c340eb810d7daf35 42 800b6018 <hk_format::Room>::frame
+o 3cebb05478b5c040 175 800b60c0 hk_psx::ability_art::locate
+o dfc405e4dbfefb88 1489 800b637c <hk_psx::geo::World>::strike::<hk_psx::strike_geo::{closure#0}> @hk_psx
+o 91ff0da617ee7a7a 71 800b7ac0 hk_psx::render::restore_tile_coverage
+o 5a8270a5b7f2335c 56 800b7bdc hk_psx::modules::pool_want
+o b6fb01230d474384 2106 800b7cbc <hk_psx::world::State>::strike
+o 092e47386e8e910c 480 800b9da4 hk_psx::world::fill_edges
+o ac89eab0da5efb52 2488 800ba524 hk_psx::render::collect_solid_core
+o 2be0fe3c9b9e75ff 47 800bcc04 <hk_psx::world::State>::hazard_tink
+o bce878e8b0be5938 431 800bccc0 hk_psx::props::corners
+o cb731a6dcb3bba39 42 800bd37c <hk_sim::hero_attack::HeroHit>::hits
+o 9e0169ba60cbb246 107 800bd424 hk_psx::render::prepare_tile_coverage
+o e8fff640cffd5f94 10 800bd5d0 <hk_sim::fsm3::Block>::state
+o 41e2845f1fc35554 112 800bd5f8 hk_sim::actors::spawn_separation
+o 93e8845090fe230a 204 800bd7b8 <hk_psx::world::Breakables as core::iter::traits::iterator::Iterator>::next
+o 88d102e1297d8dee 57 800bdae8 <hk_psx::save_ui::Ui as core::cmp::PartialEq>::eq
+o 3245f3e6862737af 54 800bdbcc hk_psx::dialogue::prompt_fade_out
+o 0d7512cb78ec6f89 31 800bdca4 <hk_cache::Cache>::is_resident
+o 97f391bcf23406d5 27 800bdd20 hk_psx::battle_gates::scene_mask
+o 131dd100da6e051e 72 800bdd8c <hk_format::Room>::frame_grid
+o bbe3f49cd57355e1 103 800bdeac psx_vram::upload_bytes_aligned
+o 8e7d31db1cf289e9 29 800be048 <psx_rt::scratchpad::ScratchpadStack<0, 1024>>::stack_entry::<(), hk_psx::frame::simulate::{closure#3}> @hk_psx
+o eb79cdf12477b7cb 1675 800be0bc hk_psx::render::init
+o a64431e3258ac2c4 98 800bfae8 hk_psx::dialogue::text_gain
+o 5f6c3525d175eb7f 28 800bfc70 <hk_format::Room>::draw_pool_index
+o c463b86f9aa85eac 41 800bfce0 hk_psx::modules::wanted
+o c9f18ea6aab42d74 27 800bfd84 <hk_format::world_meta::Object>::polygon_count
+o 587ca7954f3ef597 625 800bfdf0 hk_psx::modules::pool_service
+o 3ae21da628922e76 26 800c07b4 psx_math::fmt::u32_dec
+o e197c780ce9afea5 51 800c081c hk_psx::display::append
+o a462d18d3cff3ebb 35 800c08e8 <psx_rt::scratchpad::ScratchpadStack<0, 1024>>::stack_entry::<(), hk_psx::main::{closure#16}> @hk_psx
+o c472feb6928e9fea 179 800c0974 hk_psx::render::texture_sub
+o 5bf4de38e1877d1a 315 800c0c40 hk_psx::ability_art::presentation::submit
+o 9bbb4a263f7361f0 127 800c112c hk_psx::render::opaque_groups::claim
+o 13e5df50585ff7cb 483 800c1328 <hk_sim::runner_senses::EdgeColumns>::build
+o ff3eef32b95a7ad6 116 800c1ab4 hk_psx::modules::scene_modules
+o 06dcdfaf82f73e82 16 800c1c84 <psx_rt::scratchpad::ScratchpadStack<0, 1024>>::stack_entry::<u32, hk_psx::frame::render::{closure#6}> @hk_psx
+o 1a205a06086a0cbf 16 800c1cc4 <psx_rt::scratchpad::ScratchpadStack<0, 1024>>::stack_entry::<u32, hk_psx::frame::render::{closure#14}> @hk_psx
+o 1e9d4391c550d68c 296 800c1d04 hk_psx::modules::service
+o 7ab16ad8a318cfe7 168 800c21a4 hk_psx::audio::nail_kind
+o dabd561ca8a2473f 184 800c2444 <hk_psx::frame::Game>::carry_streamed_art
+o 1b3bbc4735c67702 37 800c2724 hk_psx::modules::carry
+o ab5d7a41194d89d2 92 800c27b8 <hk_psx::render::tile_events::Events<704>>::build @hk_psx
+o 8f9bdab36a375285 10 800c2928 psx_rt::present::wait_idle_on::<psx_rt::present::Hardware> @psx_rt
+o 0d2709e75a917925 27 800c2950 <hk_format::world_meta::Object>::kind
+o 4ff3099b70ddfc0c 98 800c29bc hk_psx::render::core_map_cache::interval
+o d763ee2f3f37f10d 287 800c2b44 <hk_psx::disc::Cache>::locate_box
+o 65c2ad502fcac433 21 800c2fc0 <psx_cdstream::console::Mmio<true, true, true> as psx_cdstream::hw::CdHw>::finish_response @psx_cdstream
+o 8933d2864a28c782 353 800c3014 <hk_sim::hero_attack::HeroHit>::placed
+o 1b36de9677b35906 6 800c3598 hk_psx::render::record_dynamic_hidden_quad
+o e01572176ae0c921 11 800c35b0 psx_io::gpu::handoff::run_armed_guard
+o e306183dc040ccda 35 800c35dc psx_rt::present::wait_drawn_idle_on::<psx_rt::present::Hardware> @psx_rt
+o 810d7549ec0703d2 25 800c3668 psx_io::gpu::write_commands_when_ready_slow
+o d00e0b5e4974df3a 299 800c36cc psx_cdstream::console::on_counted_interrupt
+o a67d409ba7ad4d97 29 800c3b78 psx_io::gpu::handoff::write_commands_slow
+o 31dae0867563bfea 70 800c3bec <psx_cdstream::engine::Engine<psx_cdstream::console::Mmio<true, true, true>, 0, 0, false, false, true>>::command @psx_cdstream
+o de924f2dadfa9475 265 800c3d04 <hk_psx::cheats::Settings>::hurt
+o c62f865a54cb103d 17 800c4128 <hk_sim::hero_attack::HeroAttacks>::slash
+o 645db41d166aeaf4 8 800c416c hk_psx::disc::cd_stream::received
+o 3c820e441c6f2cae 20 800c418c psx_io::gpu::handoff::write_command_slow
+o b04a6b55dc63ebb1 40 800c41dc <psx_cdstream::console::Mmio<true, true, true> as psx_cdstream::hw::CdHw>::pop_sector @psx_cdstream
+o 999af748645b6c6d 21 800c427c psx_io::cd::drain_response_limited
+o f375b5a14040b5db 83 800c42d0 hk_psx::disc::land_pool
+o e0ae7d9fa6ee24ca 45 800c441c hk_psx::apply_hurt
+o dd6fb4f79ae4a130 372 800c44d0 hk_psx::scene_sfx::play_one_of
+o bdeb114a4606e885 60 800c4aa0 <hk_psx::world::State>::tick_break_particles
+o b73527f394d364cd 12 800c4b90 psx_io::cd::ack_all_and_reset_parameters
+o dfd5ec73373f5c92 116 800c4bc0 psx_vram::upload_bytes
+o 621466a7844283fa 28 800c4d90 psx_cdstream::console::wait_room
+o 386585ee11abfa26 282 800c4e00 <hk_sim::shade::Shade>::chase
+o 2258f476f454cab6 52 800c5268 <hk_psx::world::State>::hit_impact
+o 41f87a2e41ce1790 174 800c5338 <hk_psx::pickups::World>::strike
+o c9582e9eccf1d77f 59 800c55f0 <hk_sim::hero_attack::HeroAttacks>::end_swing
+o 341f1c63477774f2 11 800c56dc <psx_cdstream::engine::Engine<psx_cdstream::console::Mmio<true, true, true>, 0, 0, false, false, true>>::pause @psx_cdstream
+o 0367b446759c736b 289 800c5708 <hk_psx::geo::World>::spawn_enemy
+o 4cb9ea6679e535c6 59 800c5b8c hk_psx::charms::geo_drops
+o 36723e7183c70182 59 800c5c78 <psx_cdstream::engine::Engine<psx_cdstream::console::Mmio<true, true, true>, 0, 0, false, false, true>>::pause_complete @psx_cdstream
+o 5d4b8f572e4ce1bc 108 800c5d64 psx_cdstream::console::counted::submit
+o 620900d915b9adab 820 800c5f14 <hk_psx::world::particles::Pool>::spawn
+o fd009a792e34994c 91 800c6be4 hk_psx::audio::enemy_death
+o e3657c3a1217c09b 61 800c6d50 <hk_sim::nail_response::NailResponse>::contact
+o 23c821775848dd1c 43 800c6e44 <hk_sim::actors::ActorHealth>::strike
+o cfa2710221e2c645 29 800c6ef0 <hk_format::world_meta::Region>::object_count
+o 6a6d34ebdde6bb77 70 800c6f64 psx_cdstream::engine::location
+o d12bb55ac5aee62d 84 800c707c <hk_psx::enemies::EnemyWorld>::sync_arena
+o 0502afde564c6bed 180 800c71cc <hk_psx::geo::Coin>::flung
+o b43ca914ee60a48b 11 800c749c memmove
+o c782dac07e303f59 346 800c74c8 <hk_psx::disc::Cache>::camera_view
+o 37c3d0e12ad4aca8 53 800c7a30 <hk_format::world_meta::Points as core::iter::traits::iterator::Iterator>::next
+o b4d4846107419371 34 800c7b04 hk_psx::hero_params::soul_gain
+o 416c30509a5ceeba 405 800c7b8c core::iter::adapters::flatten::and_then_or_clear::<core::iter::adapters::flatten::FlatMap<core::option::IntoIter<hk_format::world_meta::Region>, core::iter::adapters::filter::Filter<core::iter::adapters::flatten::Flatten<hk_format::world_meta::Objects>, hk_psx::world::reveal_objects::{closure#1}::{closure#0}::{closure#0}>, hk_psx::world::reveal_objects::{closure#1}::{closure#0}>, hk_format::world_meta::Object, <core::iter::adapters::flatten::FlatMap<core::option::IntoIter<hk_format::world_meta::Region>, core::iter::adapters::filter::Filter<core::iter::adapters::flatten::Flatten<hk_format::world_meta::Objects>, hk_psx::world::reveal_objects::{closure#1}::{closure#0}::{closure#0}>, hk_psx::world::reveal_objects::{closure#1}::{closure#0}> as core::iter::traits::iterator::Iterator>::next> @hk_psx
+o 74793fbe02333a75 302 800c81e0 <core::iter::adapters::map::Map<core::iter::adapters::flatten::FlatMap<core::option::IntoIter<hk_format::world_meta::WorldMeta>, core::iter::adapters::flatten::FlatMap<core::option::IntoIter<hk_format::world_meta::Region>, core::iter::adapters::filter::Filter<core::iter::adapters::flatten::Flatten<hk_format::world_meta::Objects>, hk_psx::world::reveal_objects::{closure#1}::{closure#0}::{closure#0}>, hk_psx::world::reveal_objects::{closure#1}::{closure#0}>, hk_psx::world::reveal_objects::{closure#1}>, hk_psx::world::reveal_masks::{closure#0}> as core::iter::traits::iterator::Iterator>::next @hk_psx
+o f89cc82e3b578b4f 283 800c8698 <hk_psx::impact::Pool>::spawn
+o 89449cb3e54be21d 104 800c8b04 hk_sim::buzz::distance_fly_height
+o 837056711f4bd707 55 800c8ca4 <hk_psx::shade::World>::parry
+o 22a2ff6b906156b0 183 800c8d80 psx_math::int32::isqrt_u64.2316
+o 52ab42c7686a329e 93 800c905c hk_psx::scene_sfx::lookup
+o db6beed9307ca99c 382 800c91d0 hk_psx::audio::pool_key
+o 89d8f738ed5ec4f3 733 800c97c8 <hk_psx::enemies::EnemyWorld>::tick::<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#1} @hk_psx
+o f288f02a069317b5 23 800ca33c hk_psx::boss_hooks::bind_bank
+o e0cb37cd4bd1dc34 88 800ca398 <hk_sim::runner::Runner>::walk::<<hk_psx::enemies::Actor>::advance<hk_psx::world::terrain::{closure#0}, <hk_psx::enemies::EnemyWorld>::tick<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#1}>::{closure#0}> @hk_psx
+o d8594178ecd8fc45 205 800ca4f8 hk_psx::bind_view
+o 011a64c8d1ca7510 193 800ca82c hk_psx::render::remember_cpu_view
+o 21e8edc71812c5cc 9 800cab30 psx_rt::dispatch::detach
+o 89405b2a9ab27121 46 800cab54 psx_io::gpu::wait_ready_slow
+o dd4ac97a9daa7df4 19 800cac0c psx_rt::dispatch::attach
+o c0d4839ecad0fcf4 82 800cac58 <hk_sim::runner::Runner>::pause::<<hk_psx::enemies::Actor>::advance<hk_psx::world::terrain::{closure#0}, <hk_psx::enemies::EnemyWorld>::tick<hk_psx::runner_event, hk_psx::frame::simulate::{closure#7}>::{closure#1}>::{closure#0}> @hk_psx
+o 5959558d6f11497a 21 800cada0 hk_psx::actor_persistence::killed
+o c9715d4589abd4c9 156 800cadf4 <hk_sim::corpse::Corpse>::spawn
+o bc242a4ca512e314 15 800cb064 __psx_rt_dispatch_update
+o d820672a2d3f0fa9 8 800cb0a0 <psx_pack::WordFnv32>::update
+o de33163f434f43ba 45 800cb0c0 <hk_psx::world::State>::enemy_death_particles
+o 3ac1306c2b070a4d 94 800cb174 hk_psx::dialogue::cancel
+o 4a41b48a6c42d351 84 800cb2ec hk_psx::modules::missing_art_chunk
+o e0e05399eb50402e 103 800cb43c hk_psx::modules::plan
+o d42cd325390862e9 316 800cb5d8 <hk_psx::modules::Install>::run
+o 9076608f33487771 514 800cbac8 <hk_psx::geo::World>::queue
+o c7959cb112ac8ae7 69 800cc2d0 hk_psx::modules::package
+o e6f6638a9ee40824 82 800cc3e4 psx_rt::cache::wait_for_quiet::<psx_rt::cache::HwBus> @psx_rt
+o a58729e449027b15 266 800cc52c compiler_builtins::mem::memmove
+o 03ffca3a16ad3d92 42 800cc954 <psx_rt::cache::HwBus as psx_rt::cache::Bus>::dma_busy
+o 66dcda3c659eb4c4 510 800cc9fc hk_psx::hero_params::compose
+o b28c6819aa762895 18 800cd1f4 <psx_pack::WordFnv32>::update_raw
+o 01ad0d4cd32f1fe7 204 800cd23c hk_sim::actors::spawn_separation::range
+o 0845c9a4ae4a47a1 29 800cd56c psx_rt::cache::spin_until_idle::<psx_rt::cache::HwBus> @psx_rt
+o 1fb985231f8f3b65 19 800cd5e0 psx_rt::cache::flush_instruction_cache
+o ccba36d581bcc389 19 800cd62c <hk_sim::vitals::Vitals>::soul_gain
+o 19f04a3e8063b6c3 279 800cd678 hk_psx::modules::allocate_in
+o 2f7bf2f9562ffc0f 11 800cdad4 hk_psx::actor_bank::clear
+o e265ae432e13c8e4 31 800cdb00 __psx_rt_flush_i_cache
+o f6b1de138969a364 71 800cdb7c hk_psx::modules::flush_instruction_cache_idle
+o 84e9abec7e003c6d 126 800cdc98 <hk_psx::frame::Game>::carry_ability_art
+o c79c4cec344b604c 24 800cde90 hk_psx::actor_persistence::key
+o bea19d7279cf8d1e 22 800cdef0 <hk_sim::vitals::Vitals>::add_soul
+o 2cf9dfc3789834c6 119 800cdf48 <core::array::iter::IntoIter<[i32; 2], 4> as core::iter::traits::iterator::Iterator>::min_by_key::<i32, hk_sim::actors::spawn_separation::{closure#0}> @hk_sim
+o b453b328566f12e4 47 800ce124 psx_math::wide_div::rounded_magnitude
+o 7c0fcb941f007742 154 800ce1e0 hk_psx::modules::gap_in
+o 9f53613739da45ed 96 800ce448 <hk_psx::pickups::World>::enter_scene
+o ac017724ffa155b9 36 800ce5c8 <hk_psx::camera::Camera>::seat
+o 9dc34e5bcb2be396 97 800ce658 <hk_psx::enemies::EnemyWorld>::publish_walk_shots
+o 6a76e5a35eb25912 66 800ce7dc hk_psx::enemies::walk_ranged
+o 8669da7604ecb80f 40 800ce8e4 hk_psx::publish_walk_senses
+o 0585d05f957bf1c8 32 800ce984 <hk_sim::fsm3::Ctx>::bit
+o 56f299b4bc07ab6b 64 800cea04 <hk_sim::fsm3::Ctx>::value_of
+o fe637c6b1fe88de2 10 800ceb04 <hk_sim::fsm3::Ctx>::scratch32
+o f2bdd11f1262b454 36 800ceb2c <hk_sim::fsm3::Ctx>::set_bit
+o 89e4305ea2f07eaf 10 800cebbc <hk_sim::fsm3::Ctx>::scratch16
+o 7b257cd324507542 8 800cebe4 <hk_sim::fsm3::Ctx>::set_scratch16
+o a633cea320d2aaab 247 800cec04 __psx_rt_exception_handler
+o f175fa328bae719b 8 800cefe0 <hk_sim::fsm3::Ctx>::scratch8
+o 6d15a895e4d04703 32 800cf000 <hk_sim::fsm3::Ctx>::array
+o 8ebead02c673849b 11 800cf080 <hk_sim::fsm3::Block>::dead
+o 612d4fd80b17f1e6 7 800cf0ac <hk_sim::fsm3::Ctx>::set_scratch32
+o be2c809f2420cad1 18 800cf0c8 <hk_sim::fsm3::Ctx>::bit_of
+o 8e1dd6490c231583 15 800cf110 <hk_sim::fsm3::Ctx>::event
+o 9610293135b27676 88 800cf14c __psx_rt_dispatch_tramp
+o 51ad1761f91d0cc6 74 800cf2ac hk_psx::disc::tail_service
