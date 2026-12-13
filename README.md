@@ -72,8 +72,11 @@ checked, and a fault or a pinned value (`REQUIRED`) fails the build:
 - **Walk scripts** (39 in `tools/walks`, docs/ROUTES.md "Walks"): compiled
   closed-loop scripts that play the shipping disc in `HK_WALK_LIBRARY`, with
   its link map from `<library>/game.map`, else the last build's
-  (`.hkpsx/build.json`). The driver plays them one at a time (about 35
-  minutes).
+  (`.hkpsx/build.json`). The driver plays them side by side, `HK_WALK_JOBS` at
+  a time (default half the threads, at most 8): 11 minutes for the 39 walks
+  on 24 threads, against 35 one at a time. They wait for the title to read
+  the pad (`tools/walks/title-ready.walk`), not for a fixed tick.
+  `HK_VALIDATE_ONLY=walks cargo hk-build routes` plays only the walks.
 
 Because the tapes and the walks want different discs, a full validation on this
 fork is four steps. Test discs go in a temporary folder inside the disc
@@ -98,8 +101,7 @@ $CAP cargo hk-build build --no-validate
 
 On this 24-thread, 15 GB machine, 10 compile jobs and 6 cook jobs peaked at
 10.8 GB under an 11 GB cap (`systemd-run --user --scope -p MemoryMax=11G`);
-do not go higher. The walks are independent of each other and run in about 11
-minutes eight at a time, but the driver does not run them in parallel yet.
+do not go higher.
 
 The current game is always `~/Downloads/ps1 games/Hollow Knight (hk-psx).cue`. There are no
 alternate candidate or telemetry discs; every build updates this same entry.
@@ -175,7 +177,7 @@ worker process per scene), the asset stage (skipped when no cooker code, the
 region report or a generated output changed) and the menu. The independent
 route replays run concurrently and the journey segments run one after
 another beside them, each on the card the one before it wrote; the walks
-run after them, one at a time, and set the validation's wall time. `--recook` bypasses the caches.
+run after them, in parallel, and the longest walk sets the validation's wall time. `--recook` bypasses the caches.
 
 The cookers are moving from Python (`host/*.py`) to Rust, one tool at a time,
 each port byte-identical to the Python it replaces before the Python goes.

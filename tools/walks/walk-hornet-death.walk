@@ -5,7 +5,7 @@ sync poll
 # hornet-04-entry.mcd (walk-hornet-fight's card): Fungus1_04 at the gate from Fungus1_21. The Knight walks in, takes her greeting and
 # then runs back and forth without striking until she kills him (5 masks, no cheat).
 card hornet-04-entry.mcd
-wait 600
+include title-ready.walk
 press cross
 wait 53
 press cross

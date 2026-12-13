@@ -564,6 +564,16 @@ fn sha256_hex(path: &Path) -> Result<String> {
     super::sha256_file(path)
 }
 
+/// The link map of the disc in `library`: `game.map` beside it (a disc built elsewhere than the
+/// last build), else the last build's (`.hkpsx/build.json`). Nothing is written into the library.
+pub fn link_map(root: &Path, library: &Path) -> Result<PathBuf> {
+    if library.join("game.map").is_file() {
+        return Ok(library.join("game.map"));
+    }
+    let build: Value = serde_json::from_slice(&std::fs::read(root.join(".hkpsx/build.json"))?)?;
+    Ok(PathBuf::from(build["link_map"]["path"].as_str().ok_or("build.json has no link map")?))
+}
+
 /// Generate the route's journey for the disc in `library` and start the gate on it.
 /// `card_in` is the card a journey segment boots from (what the segment before it left).
 pub fn spawn_closed(
@@ -576,14 +586,7 @@ pub fn spawn_closed(
     probe: bool,
 ) -> Result<ClosedRun> {
     let cuts = route.cuts.as_ref().ok_or("route has no cut list")?;
-    // The link map of the disc under test: game.map beside it in the library (a disc built elsewhere
-    // than the last build), else the last build's.
-    let map = if library.join("game.map").is_file() {
-        library.join("game.map")
-    } else {
-        let build: Value = serde_json::from_slice(&std::fs::read(root.join(".hkpsx/build.json"))?)?;
-        PathBuf::from(build["link_map"]["path"].as_str().ok_or("build.json has no link map")?)
-    };
+    let map = link_map(root, library)?;
     let tape = Tape::parse(&std::fs::read(root.join(format!("tools/tapes/{}.pxtape", route.name)))?)?;
     let dir = out.join(format!("{}-sd", route.name));
     let _ = std::fs::remove_dir_all(&dir);

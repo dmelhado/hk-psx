@@ -1,0 +1,5 @@
+# Wait for the title to read the pad, closed loop (a fragment for walks that then press through the title): the cursor
+# moves only once the title's menu reads the pad (HK_MENU_ROW), so the first press is never lost. A fixed `wait 300`
+# was too short for walks that boot a card in frame sync (2026-12-13). Leaves the cursor back on Start Game.
+hold down until HK_MENU_ROW == 1 timeout 4000
+hold up until HK_MENU_ROW == 0 timeout 600

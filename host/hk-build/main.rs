@@ -2682,7 +2682,7 @@ fn validate(root: &Path, options: &Options) -> Result<()> {
 /// `tests/<name>.toml`, the same journey `play_walks` hands the gate.
 fn walk_compile(root: &Path, library: &Path) -> Result<()> {
     let cue = disc::disc_cue(library);
-    let map = library.join("game.map");
+    let map = routes::link_map(root, library)?;
     let cards = root.join("tools/cards");
     let out = root.join("tests");
     let mut written = 0;
@@ -2698,23 +2698,54 @@ fn walk_compile(root: &Path, library: &Path) -> Result<()> {
 
 fn play_walks(root: &Path, gate: &Path, library: &Path, out: &Path, only: Option<&[String]>) -> Result<Vec<String>> {
     let walk_library = std::env::var_os("HK_WALK_LIBRARY").map(PathBuf::from).unwrap_or_else(|| library.to_path_buf());
-    let map = if walk_library.join("game.map").is_file() {
-        walk_library.join("game.map")
-    } else {
-        let build: Value = serde_json::from_slice(&std::fs::read(root.join(".hkpsx/build.json"))?)?;
-        PathBuf::from(build["link_map"]["path"].as_str().ok_or("build.json has no link map")?)
-    };
-    let mut failed = Vec::new();
+    let map = routes::link_map(root, &walk_library)?;
+    // The walks are independent (each its own gate process, directory and card), so they run side
+    // by side: HK_WALK_JOBS of them (default half the threads, at most 8, which measured 11 minutes
+    // for the 39 walks against 35 one at a time on 24 threads, 2026-12-13). The longest scripts start
+    // first, since the longest walk sets the wall time.
+    let mut walks: Vec<(String, PathBuf, usize)> = Vec::new();
     for (name, script) in walk::scripts(root)? {
-        if !only.is_none_or(|o| o.iter().any(|x| *x == name || x == "walks")) {
-            continue;
-        }
-        let (ok, headline) = walk::play(gate, &walk_library, &map, out, &name, &script)?;
-        println!("{} {name} (walk): {headline}", if ok { "PASS" } else { "FAIL" });
-        if !ok {
-            failed.push(name);
+        if only.is_none_or(|o| o.iter().any(|x| *x == name || x == "walks")) {
+            let size = walk::expand(&script)?.len();
+            walks.push((name, script, size));
         }
     }
+    walks.sort_by(|a, b| b.2.cmp(&a.2).then_with(|| a.0.cmp(&b.0)));
+    let threads = std::thread::available_parallelism().map_or(1, |n| n.get());
+    let jobs = std::env::var("HK_WALK_JOBS")
+        .ok()
+        .and_then(|v| v.parse::<usize>().ok())
+        .unwrap_or((threads / 2).clamp(1, 8))
+        .clamp(1, walks.len().max(1));
+    println!("walks: {} on {jobs} workers (HK_WALK_JOBS)", walks.len());
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let results: std::sync::Mutex<Vec<(usize, std::result::Result<bool, String>)>> = std::sync::Mutex::new(Vec::new());
+    std::thread::scope(|scope| {
+        for _ in 0..jobs {
+            scope.spawn(|| loop {
+                let i = next.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+                let Some((name, script, _)) = walks.get(i) else { break };
+                let result = walk::play(gate, &walk_library, &map, out, name, script).map_err(|e| e.to_string());
+                match &result {
+                    Ok((ok, headline)) => println!("{} {name} (walk): {headline}", if *ok { "PASS" } else { "FAIL" }),
+                    Err(error) => println!("FAIL {name} (walk): {error}"),
+                }
+                results.lock().unwrap().push((i, result.map(|(ok, _)| ok)));
+            });
+        }
+    });
+    let mut results = results.into_inner().unwrap();
+    results.sort_by_key(|(i, _)| *i);
+    let mut failed = Vec::new();
+    for (i, result) in results {
+        let name = &walks[i].0;
+        match result {
+            Ok(true) => {}
+            Ok(false) => failed.push(name.clone()),
+            Err(error) => return Err(format!("{name}: {error}").into()),
+        }
+    }
+    failed.sort();
     Ok(failed)
 }
 
@@ -2851,7 +2882,7 @@ fn usage() -> ! {
          cook-memo report|prune --keep-gb N [--apply]  the cook memos (HK_COOK_MEMO, else .hkpsx/cook-memo)\n          \
          (HK_COOK_STORE=DIR; docs/COOK-STORE.md): restore exits 3 when it holds no snapshot for this checkout\n\
          scene-specs cut the ActorSpec statics out of data/regions.rs and pack them (data/scene-specs, data/scene_specs.rs,\n          data/regions_guest.rs; a build does this itself, after the asset stage)\n         intro-cook  encode the install's Prologue and Intro clips into .hkpsx/intro (host/hk-intro-cook; --recook\n          cooks again) and compile the player into data/intro.exe\n\
-         walk-compile  compile every walk script into tests/<name>.toml (git-ignored), the gate journey for the disc in --library\n          (its link map as <library>/game.map), for psoxide-test to play"
+         walk-compile  compile every walk script into tests/<name>.toml (git-ignored), the gate journey for the disc in --library\n          (its link map: <library>/game.map, else the last build's), for psoxide-test to play"
     );
     std::process::exit(2)
 }
@@ -2973,7 +3004,7 @@ fn main() {
         let result = (|| -> Result<()> {
             let library = std::path::PathBuf::from(library);
             let cue = disc::disc_cue(&library);
-            let map = library.join("game.map");
+            let map = routes::link_map(&root(), &library)?;
             let text = walk::expand(std::path::Path::new(&script))?;
             let cards = root().join("tools/cards");
             let toml = walk::compile(&text, &walk::Setup { disc: &cue, symbols: &map, cards: &cards })?;
@@ -3207,7 +3238,7 @@ fn main() {
         // Cut the spec statics out of data/regions.rs and pack them (a build does this itself).
         "scene-specs" => scene_specs::pack(&root).and_then(|()| guest_manifest::pack(&root)),
         // Every walk script as the gate journey it compiles to, for the disc in --library (its link map
-        // as <library>/game.map), written to tests/<name>.toml (ignored by git): psoxide-test plays them.
+        // <library>/game.map, else the last build's), written to tests/<name>.toml (ignored by git): psoxide-test plays them.
         "walk-compile" => walk_compile(&root, &selected_library(&options)),
         "intro-cook" => {
             if options.recook {

@@ -1,3 +1,48 @@
+## Linux fork: sources, oracle and full validation, 2026-12-13
+
+Fork-only work (dmelhado/hk-psx, branch `linux-sources`); nothing here is
+gameplay progress. What works:
+
+- **Cook input**: the private Windows copy at `~/hk-source/windows`
+  (tools/doctor.py selects it first). The shipping disc cooked from it was
+  byte-identical to the one cooked from the Steam (Proton) install.
+- **Oracle**: tools/hkref runs the native Linux build (`~/hk-source/linux`)
+  headless; the Fungus1_22 Plant Trap profile matched the macOS reference
+  (Cooldown 2.355 to 2.359 s against 2.356).
+- **Source check**: tools/compare_sources.py compared every object of the two
+  copies (1,623 files, 2,068,715 objects). Six differences are unexplained:
+  White_Palace_02's `wp_floor_long` is unparented on Linux, three sprite meshes
+  (Room_Sly_Storeroom, Crossroads_02, Abyss_09) and two SceneTeleportMap hashes.
+  Do not trust the oracle in those scenes without checking.
+- **Validation, all passing on the final discs**: 51/51 open-loop tapes,
+  journey-kings and journey-crossroads (route-input disc); 39/39 walks
+  (shipping disc); the power-cut save check; 0 hazards.
+
+Changes made to get there:
+
+- Walks pressed the title at a fixed tick 300, which was too early in frame sync
+  with a card, so 18 walks lost their first press. `tools/walks/title-ready.walk`
+  now waits until the title's cursor actually moves (HK_MENU_ROW), and 20 title
+  waits use it. walk-menu-sfx counts the two extra select sounds.
+- `BOSS_FADE` became `#[no_mangle] HK_MUSIC_BOSS_FADE`: the link map listed the
+  private static as `BOSS_FADE (.0)`, which psoxide-gate cannot resolve. Its
+  value and uses are unchanged. The disc layout moved and the tapes were rerun.
+- The driver plays walks in parallel (HK_WALK_JOBS, default half the threads
+  up to 8): the 39 walks took 651 s through `cargo hk-build routes`
+  with `HK_VALIDATE_ONLY=walks`, against about 35 minutes one at a time.
+- `walk-compile` and `walk` use the build's link map when the library has no
+  `game.map`, as the routes and walks already did.
+
+Not changed: the cook caches still include the source path, so moving
+`~/hk-source/windows` costs a full recook (about 35 minutes). The
+journey-false-knight and journey-reload pins stay retired (docs/REPIN-LOG.md);
+the walks cover them.
+
+Commands: README "Validation". Evidence: `.hkpsx/ri-validate-20261213-b.log`,
+`.hkpsx/walks-20261213/`, `.hkpsx/source-compare.json`.
+
+Next concrete step: resume gameplay work from NEXT_PROMPT.md.
+
 ## Shared-runtime harmonisation, 2026-09-21
 
 The runtime uses SDK integer roots, aligned texture uploads and SPU IRQ control while

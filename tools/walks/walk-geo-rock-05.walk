@@ -5,7 +5,7 @@ max_ticks 6000
 # rock's path through the scene metadata bank (KIND_GEO_ROCK strike test and payout, KIND_GEO_VIEW collider edges), not the journey to it. The rock stands at
 # x 24.8 to 26.3 (y 14.7 to 16.2) and is solid until broken; 6 swings are five hits and a spare.
 card geo-rock-05.mcd
-wait 600
+include title-ready.walk
 press cross
 wait 40
 press cross

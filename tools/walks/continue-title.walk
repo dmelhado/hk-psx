@@ -1,7 +1,7 @@
 # Continue from the save on the card the console booted with: the title, Start Game, profile 1 (a saved one), the game loads where it saved.
 # After `reboot` (continue-reload.walk) and after `card FILE` the boot is the same, so a walk that resumes from an earned card plays exactly
 # what a chain that reboots there plays.
-wait 600                                       # the title takes input later than 245 ticks with a card in frame sync: 300 lost this press (2026-12-13)
+include title-ready.walk
 press cross                                    # Start Game
 wait 40
 press cross                                    # profile 1: the save

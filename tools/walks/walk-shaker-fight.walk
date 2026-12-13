@@ -4,7 +4,7 @@ max_ticks 6000
 # Boots from tools/cards/shaker-01.mcd (a seeded record, tools/seed_card.py: Fungus1_01 scene 46, region 710, the ledge at (53.0, 15.5) three and a half
 # units left of the Shaker's post at (56.5, 15.6), full health, nothing hit). It proves the Shaker's Gas attack and its death, not the journey to it.
 card shaker-01.mcd
-wait 600
+include title-ready.walk
 press cross
 wait 40
 press cross

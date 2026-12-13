@@ -2,7 +2,7 @@
 # route-input feature: the title, Start Game, an empty profile (a new game), two presses for each of the
 # three opening parts (the poem, the Prologue, the Intro: each skips on its own, as in the original), the drop
 # from the top gate and the landing on the ledge.
-wait 600                                       # the title takes input later than 245 ticks with a card in frame sync: 300 lost this press (2026-12-13)
+include title-ready.walk
 press cross                                    # Start Game
 wait 40
 press cross                                    # profile 1, an empty one: a new game
