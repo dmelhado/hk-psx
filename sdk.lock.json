@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/EBonura/PSoXide.git",
-  "revision": "80d432926e69dc0bc6ac328c3c9b143a8d875754",
+  "revision": "4fa0cc1bb6d9eaf1d6eb74b43cf040540b0fe097",
   "guest_tree": "2f950678bddef550175466c750862e2495891d6eae369c06b5d95d7fce26a423",
   "toolchain": "nightly-2026-03-25",
   "source_owner": "PSoXide SDK split checkout (PSoXide locally)",

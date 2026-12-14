@@ -20,6 +20,7 @@ include!(concat!(env!("CARGO_MANIFEST_DIR"), "/../data/params.rs"));
 /// fall in the shaft.
 const NEW_GAME_ENTRY: (i32, i32, usize) = (34 * 65536 + 32768, 92 * 65536, 78);
 mod ability_art;
+mod ps3_probe;
 mod ability_fx;
 mod unpack;
 mod ambience;
@@ -1005,15 +1006,36 @@ fn boot_prefix<'a>(
     // before the first CD read. Its code runs from the module pool, where psx-rt's `__boot_entry` put it
     // before `_start` (which flushes the whole I-cache before `main`).
     presentation::boot_splash(fb);
+    ps3_probe::mark(ps3_probe::step::SPLASH_DONE, 0, 0);
     // Each slot's one line on the save screen (save.rs `slot_lines`, boot-only code).
     let slot_lines = save::slot_lines(&slots, slot_text);
     audio::init();
+    ps3_probe::mark(ps3_probe::step::AUDIO_DONE, 0, 0);
     // The disc's directory, once, by boot-only code (disc.rs `boot_init`, run from the module pool, so before the
     // title module installs there). Retried until it reads: no scene loads without it, and nothing after boot can.
-    while unsafe { &mut *(&raw mut ROOM_CACHE) }.boot_init().is_err() {}
+    ps3_probe::mark(ps3_probe::step::DIR_START, 0, 0);
+    #[cfg(feature = "ps3-probe")]
+    let mut attempts = 0u32;
+    while let Err(_e) = unsafe { &mut *(&raw mut ROOM_CACHE) }.boot_init() {
+        #[cfg(feature = "ps3-probe")]
+        {
+        attempts += 1;
+        let [a, b, c] = unsafe { ps3_probe::DIR_EVIDENCE };
+        // A: the LoadError in the top byte, the entry and field mask from the evidence, the attempts' low byte.
+        ps3_probe::mark3(
+            ps3_probe::step::DIR_RETRY,
+            (_e as u32) << 28 | (a & 0x0fff_ff00) | (attempts & 0xff),
+            b,
+            c,
+        );
+        let _ = unsafe { disc::HK_PROBE_CD_STATUS };
+        }
+    }
+    ps3_probe::mark(ps3_probe::step::DIR_DONE, 0, 0);
     // Before the title: it plays two of these. A failed read is retried by
     // bootstrap's prepare_ambience, so it only costs the title its clips.
-    let _ = unsafe { &mut *(&raw mut ROOM_CACHE) }.prepare_world_sfx();
+    let _sfx = unsafe { &mut *(&raw mut ROOM_CACHE) }.prepare_world_sfx();
+    ps3_probe::mark(ps3_probe::step::SFX_DONE, _sfx.is_ok() as u32, 0);
     (slots, card_fault, slot_lines)
 }
 
@@ -1045,12 +1067,14 @@ fn main() {
     // The title's code (an overlay, title.rs) and the title art follow it on the disc, in that order;
     // menu::run uploads the art to VRAM before anything else takes the arena.
     let opened = title::open(unsafe { &mut *(&raw mut ROOM_CACHE) });
+    ps3_probe::mark(ps3_probe::step::TITLE_OPEN, opened as u32, 0);
     let art = unsafe { &mut *(&raw mut ROOM_CACHE) }.menu_art().ok();
     // The art the game uploads once, from the same chunk while it is staged.
     if let Some(boot) = art {
         lifeblood::upload(boot);
     }
     // A disc that would not give the title's code starts a game with the settings a fresh card has.
+    ps3_probe::mark(ps3_probe::step::TITLE_RUN, 0, 0);
     let (settings, profile) = if opened {
         title::run(&mut fb, art, &slot_lines, profile_fault)
     } else {

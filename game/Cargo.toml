@@ -7,6 +7,8 @@ license = "GPL-2.0-or-later"
 emulator-telemetry = ["psx-telemetry/emit"]
 # Console probes for the music transport instead of the game (audio_probe.rs).
 audio-probe = []
+# PS3 boot probe (ps3_probe.rs): a colour and hex codes on screen per boot step. A diagnostic disc only, never shipped.
+ps3-probe = []
 # Memory card diagnostics for a console (card_diag.rs): a CARD DIAG page after the
 # title and a two-line state overlay in play. A diagnostic disc only, never shipped.
 card-diag = []

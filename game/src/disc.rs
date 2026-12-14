@@ -1121,13 +1121,21 @@ fn core_prove_stop() -> bool {
 }
 /// Read `sectors` from member LBA `lba` into the scene arena through the scene core: one seek-first start, the
 /// core's retries and its proven Pause at the end.
+/// The scene core's status from the last directory read (ps3-probe builds only).
+#[cfg(feature = "ps3-probe")]
+pub static mut HK_PROBE_CD_STATUS: u32 = 0;
 fn core_read(lba: u32, sectors: usize) -> bool {
     if sectors * SECTOR_BYTES > SCENE_ARENA_BYTES {
         return false;
     }
     // SAFETY: the arena holds `sectors` sectors (checked above), word aligned; `boot_init` is the only caller and
     // refuses to run while a scene owns the arena.
-    if unsafe { core_cd::read(lba, sectors as u32, (&raw mut BUFFERS.words).cast::<u32>(), None) } != 0 {
+    let status = unsafe { core_cd::read(lba, sectors as u32, (&raw mut BUFFERS.words).cast::<u32>(), None) };
+    #[cfg(feature = "ps3-probe")]
+    unsafe {
+        HK_PROBE_CD_STATUS = status
+    };
+    if status != 0 {
         return false;
     }
     unsafe { HK_CD_SECTORS_READ = HK_CD_SECTORS_READ.saturating_add(sectors as u32) };
@@ -1249,6 +1257,27 @@ impl Cache {
                     || e.sector_offset as usize != next
                     || e.sector_count as usize != size.div_ceil(SECTOR_BYTES)
                 {
+                    #[cfg(feature = "ps3-probe")]
+                    {
+                        let mask = (size == 0 || size.div_ceil(SECTOR_BYTES) > capacity / SECTOR_BYTES) as u32
+                            | ((group_of(i) != Some((group, j))) as u32) << 1
+                            | ((e.chunk_id as usize != i + 1) as u32) << 2
+                            | ((e.byte_size as usize != size) as u32) << 3
+                            | ((!word_hashed(i) && !self_checked(i) && e.checksum != checksum) as u32) << 4
+                            | ((e.sector_offset as usize != next) as u32) << 5
+                            | ((e.sector_count as usize != size.div_ceil(SECTOR_BYTES)) as u32) << 6;
+                        let mut nibbles = [0u32; 2];
+                        for s in 0..PACK_HEADER_SECTORS.min(16) {
+                            let mut h = 0x811c_9dc5u32;
+                            for w in bytes[s * SECTOR_BYTES..(s + 1) * SECTOR_BYTES].chunks_exact(4) {
+                                h = (h ^ u32::from_le_bytes([w[0], w[1], w[2], w[3]])).wrapping_mul(0x0100_0193);
+                            }
+                            nibbles[s / 8] |= (h >> 28) << (28 - 4 * (s % 8));
+                        }
+                        unsafe {
+                            crate::ps3_probe::DIR_EVIDENCE = [(position as u32) << 16 | mask << 8, nibbles[0], nibbles[1]];
+                        }
+                    }
                     return Err(LoadError::RoomMismatch);
                 }
                 next = next
