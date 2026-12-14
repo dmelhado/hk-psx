@@ -1,3 +1,36 @@
+## PS3 (ps1_emu) compatibility, branch ps3-compat, 2026-12-13
+
+Fork-only work. Target: a CECH-3001A PS3 with HEN and webMAN, the disc mounted
+from the internal drive (`/dev_hdd0/PSXISO`) with webMAN's default `ps1_emu`.
+
+- **Symptom**: a freeze right after the boot splash, nothing on screen.
+- **Cause** (found with the `ps3-probe` feature, `game/src/ps3_probe.rs`: a colour
+  and hex codes per boot step, photographed off the TV): the directory read
+  reported success but returned each sector about eight times (sector 0 x8,
+  then sector 1 x7), so `boot_init` failed `RoomMismatch` forever. The SDK's
+  sector waits accept a still-full data FIFO as the next sector, and the data
+  request (BFRD) was never dropped; `ps1_emu` keeps the FIFO full while it is set.
+- **Fix**: every sector pop clears the data request (psx-core, with the prebuilt
+  image rebuilt and hazard-scanned; psx-io's reader; both psx-cdstream pops).
+  It is PSoXide commit `4fa0cc1b` on `80d4329`, which `sdk.lock.json` pins. That commit
+  exists only in a local PSoXide checkout. To recreate it, check out `80d4329` in
+  `../PSoXide` and run `git am --committer-date-is-author-date
+  tools/sdk-patches/psoxide-4fa0cc1b-cd-fifo.patch`. With the same committer name
+  and email this gives `4fa0cc1b` exactly (checked); otherwise repin `sdk.lock.json`.
+- `game/hk.layout`: psx-cdstream's `pop_sector` record rebound by hand (40 to 43
+  words, old counts kept, the new tail at the per-sector count); no search.
+- **On the console**: the shipping disc `ad54e814` boots and plays on `ps1_emu`.
+  `ps1_netemu` still stops on the probe's step 4 (directory mismatch): open.
+- **Validation** (`ad54e814`): 53/53 open-loop tapes, both journeys, the
+  power-cut check, 37/39 walks. `walk-fungus1-31-bench-to-hornet` and
+  `walk-new-game-to-hornet` time out in the Hornet fight waiting for
+  `HK_HORNET_PHASE` to leave 1. Both passed on the pre-fix disc `f07497f37cf4`;
+  `walk-hornet-fight` passes. Suspected walk phase sensitivity (docs/ROUTES.md),
+  not proven. Next: `cargo hk-build phase-sweep` on both walks against the
+  archived pre-fix disc and the current one.
+- Probe discs: `HK_HOT_LAYOUT=0 HK_GUEST_FEATURES=ps3-probe cargo hk-build build
+  --no-validate` (the feature changes hot code, so the layout refuses it).
+
 ## Linux fork: sources, oracle and full validation, 2026-12-13
 
 Fork-only work (dmelhado/hk-psx, branch `linux-sources`); nothing here is

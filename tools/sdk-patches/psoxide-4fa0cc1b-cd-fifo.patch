@@ -1,0 +1,142 @@
+From 4fa0cc1bb6d9eaf1d6eb74b43cf040540b0fe097 Mon Sep 17 00:00:00 2001
+From: Dante Melhado <melhado.dante@gmail.com>
+Date: Sun, 13 Dec 2026 21:53:42 -0300
+Subject: [PATCH] CD: drop the data request after each popped sector
+
+The PS3's ps1_emu keeps the data FIFO reporting data while the request
+(BFRD) stays set, so a wait that takes a ready FIFO as the next sector
+(psx-core's cmd::wait, psx-io's reader) popped the same buffered sector
+again: on hk-psx's 15-sector directory read, sector 0 came back eight
+times, then sector 1 seven times, and the read reported success.
+
+Clearing the request once all 2048 bytes are out empties the FIFO (as on
+silicon), so only a fresh DataReady and request load the next sector.
+Applied to every sector pop: the core (prebuilt image rebuilt; hazard
+scan clean, published stack depths unchanged), psx-io's SectorReader and
+both psx-cdstream pops.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ sdk/crates/psx-cdstream/src/console.rs    |   3 +++
+ sdk/crates/psx-cdstream/src/drain.rs      |   3 +++
+ sdk/crates/psx-core/image/src/main.rs     |   6 ++++++
+ sdk/crates/psx-core/prebuilt/psx-core.bin | Bin 8040 -> 8056 bytes
+ sdk/crates/psx-io/src/cd/reader.rs        |   3 +++
+ 5 files changed, 15 insertions(+)
+
+diff --git a/sdk/crates/psx-cdstream/src/console.rs b/sdk/crates/psx-cdstream/src/console.rs
+index 5b0204c15..bc58ac446 100644
+--- a/sdk/crates/psx-cdstream/src/console.rs
++++ b/sdk/crates/psx-cdstream/src/console.rs
+@@ -170,6 +170,9 @@ impl<const SINGLE: bool, const LEAN: bool, const COUNT: bool> CdHw for Mmio<SING
+                 }
+             }
+         }
++        // Drop the request: the FIFO empties, so it cannot hand this sector over again as the
++        // next one (the PS3's ps1_emu keeps it full while the request stays set).
++        cd.clear_data_request();
+         true
+     }
+ 
+diff --git a/sdk/crates/psx-cdstream/src/drain.rs b/sdk/crates/psx-cdstream/src/drain.rs
+index cb4980a1e..e3010b7fd 100644
+--- a/sdk/crates/psx-cdstream/src/drain.rs
++++ b/sdk/crates/psx-cdstream/src/drain.rs
+@@ -229,6 +229,9 @@ unsafe fn pop_sector(cd: &mut Cd, destination: *mut u32, store_words: usize) ->
+             }
+         }
+     }
++    // Drop the request: the FIFO empties, so it cannot hand this sector over again as the
++    // next one (the PS3's ps1_emu keeps it full while the request stays set).
++    cd.clear_data_request();
+     true
+ }
+ 
+diff --git a/sdk/crates/psx-core/image/src/main.rs b/sdk/crates/psx-core/image/src/main.rs
+index 149360454..49701ba07 100644
+--- a/sdk/crates/psx-core/image/src/main.rs
++++ b/sdk/crates/psx-core/image/src/main.rs
+@@ -445,6 +445,9 @@ mod drive {
+                 let _ = r8(CD_PARAM);
+                 n += 1;
+             }
++            // The sector is out: drop the request, which empties the FIFO. Left set, a drive that
++            // keeps the FIFO full (the PS3's ps1_emu) hands the same sector over again.
++            cmd::clear_data_request();
+             return true;
+         }
+         let plain = hash.is_null();
+@@ -494,6 +497,9 @@ mod drive {
+             // SAFETY: as above.
+             unsafe { *hash = h };
+         }
++        // As for a stale sector above: the FIFO is emptied, so `cmd::wait` cannot take a FIFO
++        // still reporting this sector for the next one (ps1_emu on the PS3 did, eight times each).
++        cmd::clear_data_request();
+         true
+     }
+ 
+diff --git a/sdk/crates/psx-core/prebuilt/psx-core.bin b/sdk/crates/psx-core/prebuilt/psx-core.bin
+index c8157e8c7f44c1c504fb41c8038940e220b603f4..2d32154918b2bcb84bafb4cb5a29971e95398caf 100755
+GIT binary patch
+delta 1367
+zcmZ8h+iM(E82`@fZf4fKWM{9l+1>2S?wM>`E6Jv*L5SViUQDpoC_!vcFpG%PEeH{D
+zC6;a<tj4CX>!;|0h3Z4_vTX?=4<gd$56FX{V31-83RTEM;)CfWyMAYOg5bb8-+bqM
+zm*00gcMfeIsyyA26`(KE?$9-dzv0j?9r}$!uRHWlhi*DF=IFoS@EZ<YY*g~B)_8Z6
+zB^#>~%v>_qw~W=6R;BMHR>N7(-|F;z+0VeuJz#~*uPoTYi(O~gItJtt8^sgyTk6U^
+z*)Kp&-|c|h!k^`mclUG)GYa`wDl0C=eqTD~J<ATtP>-AXl(cVK_M3Yw>7TY05*8Nk
+zbu4s&9u|BMz@`Aw{2Y3H1-6Jq--m1-SA3CZJ<CQw%MAfoS6rGwRKJ2h`RWAxIsdq~
+z)-t#ojJZv`>dzaV2eSWT)x*t87MMCnf<F$#f9CMG=|@|~f?`v_i-8F?g|`C<cjUgT
+zpyi1&1=V1dj2D9`b`nnnkFe9&2);xoo54un0}>OM^*S4=q1s&yOtp&KrIjBILYOb(
+zY<E9f!0)=B5BzFNs=Ona3H3WCySkI139@-L^f2vfp=u!ZKvv8UFc}VWFFvbYVEgcv
+zTF8h1YcMz`ytbh{$Ux#r$VEAXxPnGFLiz{8C04;VX|LgOc-Tz0M6KLB09I7!aY}=r
+zeyW6^4*Ez*6_TRveYRwXPh%yLA}ePiFT{lBry$qy+&(-+|IHcPi1gEaCi<!H6|GV-
+z2TAH^UlRAmN~ANuUj%nwk~}KV#ovMOwN*S58#Qjyi8-K40+T4sh=a-NU_6C?#E!Gi
+zu^2Cq<;i$q@{}X-5J}jG3C~I3bLJk9ayufDF7Bc`H{qYLc>tH_HQnk&Nb-Nt`55TU
+zEY%BsGltANI(&p{aZ%yB@%PwGJeLshEG8n4>>}zFGw{9z3p=7Bx-<^uOCoC$7z2LL
+zJ6LctkvDfGI_Pq9B4eki8S|j>U)s5-&{ps<O+-}D691DoI45K}tu!r-7LeWoUe*pU
+zjz4PSq-7*ur@fJU)mx-t7I{00tY?_IqHNd21-d;`3aq;X##(E%NrTao-CJwrxB^c!
+z-EgeQ;EVkdAr~2wXuU?Z_S0Rb4=(pq)mm$akHIJNV^F^a5TQOuriAC&l*rWAsbQAG
+z+o^v0oe-U+h$_}CSV1G5Vq5rlTEzHDx<r-?x?Oh-iP-EZS*E*byp_(<d$N<xleCd3
+zXg>R~Qu%iKhk_e!Tpy(u2xwGs-K()D@$Jk7Rz*+m1nrZ(Gs*L9QP^|T!(r(BAE5sb
+RoX3scmr3!z51+|u{{j&RRL1}S
+
+delta 1392
+zcmY*ZUuauZ82`>q(wnqNnw#7tw@uRAo1EKBT}kJnMQoSb&9#*|HYu`+7CU_K&M4Bo
+z=%%vtp}4VjHhvZbU)E_sF;+|6!;o2@#XSzHFy;`U10Nb>*!^kZcamGg^KicNo$vSk
+z|IXRkx3TZU;kxVvTFFL>t~>mX4qbHUR}Niv=!Qc#9jZF|ryTw-hkjQ%k!5yeW|V1_
+z>*I{C8tiMv?A7bi4-&KSyytIa>VfQM;N~8%Lgtqi)NrotEW3pPxyVNFu>7|2(|y@5
+zf;@Gv6=V%>$VK1IZ4Fai^07MXbusqG>OtRGcCZ7=F;kzE9^I1t<}OS6r(uPJg>sq=
+zf|e-&SeIOyQMhtnSky1IfgTp}AV8A>NEhevUVDyRL8IeC_7SdhL~y;MOfkRcKjO3N
+z26uxoyNN6Qtl@qr`#)AZ+?=<-)Ik#bAt3%!hsV2qZ0cCBrz&G5FrGYGH+hh<K28xb
+zXyZROER})6!w+OHS{~IS(*f|!cpUqK?v!w7L1xwhy~<#Cw;OcTJXeOi$_9_&^T7kG
+zgbTq}41p^UP9&qicr)qq!V)dL%m!_Yc9sH1>wCCM8-6kfVg5bNb>`U;Uh6y-_^pXl
+zcnfKS^3KhU?nG#u3a}D-jP{$MQb2tud(99q8TNB8zMx!SkKk=3M^axn5tZvye2Otj
+zjg|ai@-LD9r@}=xiKl6|@oIQLNe~LC5CO1M5oH!xBto)iq}V59Vl;Z2vJe-eBCr_;
+z>!;%Vm)UgWrKrgNIVb-{V}F6p)iYR&<jJC;ej<FTC2GavgnFh|!@g*dbo%+r;O^C^
+zZC+}{dk|j!1*fB<#v0w2{kkM#6ODbEc;V0I__y&+^bq?DpNNT^Ct|ri+d;GwqFF_X
+z=Q!|La~DX)w$N_lE|R$^i!-<qi*$*I?~r7SI-8~r!7Za;Zs<_Ko3S)m-Hv_0)^H}C
+zH|=_czXQYbA_5t7>aCmaMARc5&p8X0@Yi^PwC={U=F+z4jxM$0$jk~)Z_v<YY0TCe
+z8CA$+9MW<_c72I+_@b)A=hY-!u4=GYrTO9iw_p%PCyY)QoiKU}gNxc;mc<*|5%Ozx
+zy+!*%*K59h`T<1E4xp!dfbNF6;~u*{TBQfnE%G|uod}#H%x)N|w&rcIyQJ9l0w05g
+zi(^n;28i$}OeKWHxrEU9CNaPa{4<g7+nEHf=uFvyozFnL4T;`{sF6Y$m}On6;c!y)
+z=VY=-_6_cZ-(3ZfN%K8iCD|0-PNwP0VX3UY)|@c_QJu<WQfY7gYzp6MT+6v(?b{KY
+tNTu1c_<rgFdmVi}<FrroyxTR?pjpwU0cg@&=e=|e!3@@VUd73@_AhS%U7r8|
+
+diff --git a/sdk/crates/psx-io/src/cd/reader.rs b/sdk/crates/psx-io/src/cd/reader.rs
+index fe687964e..4f9448c4e 100644
+--- a/sdk/crates/psx-io/src/cd/reader.rs
++++ b/sdk/crates/psx-io/src/cd/reader.rs
+@@ -288,6 +288,9 @@ impl SectorReader {
+             // SAFETY: `word` is a live, aligned `&mut u32` into `buffer`.
+             unsafe { core::ptr::write_volatile(word, (b3 << 24) | (b2 << 16) | (b1 << 8) | b0) };
+         }
++        // Drop the request: the FIFO empties, so a FIFO-ready test cannot take this sector for the
++        // next one (the PS3's ps1_emu keeps it full while the request stays set).
++        cd.clear_data_request();
+         true
+     }
+ 
+-- 
+2.47.3
+
