@@ -3496,10 +3496,10 @@ f 65c2ad502fcac433 21 <psx_cdstream::console::Mmio<true, true, true> as psx_cdst
 w 0:16822 1:16822 2:16822 3:16822 4:16822 5:16822 6:16822 7:16822 8:16822 9:16822 10:16822 11:16822 12:16822 13:16822 14:16822 15:16822
 w 16:16822 17:16822 18:16822 19:16822 20:16822
 c 16822 3 psx_io::cd::drain_response_limited
-f b04a6b55dc63ebb1 40 <psx_cdstream::console::Mmio<true, true, true> as psx_cdstream::hw::CdHw>::pop_sector @psx_cdstream
+f 81d9c518747f05b9 43 <psx_cdstream::console::Mmio<true, true, true> as psx_cdstream::hw::CdHw>::pop_sector @psx_cdstream
 w 0:8974 1:8974 2:8974 3:8974 4:8974 5:8974 6:8974 7:8974 8:8974 9:8974 10:8974 11:8974 12:8974 13:8974 14:8974 15:8974
 w 16:8974 17:8974 18:8974 19:4594439 20:4594439 21:4594439 22:4594439 23:4594439 24:4594439 25:4594439 26:4594439 27:4594439 28:4594439 29:4587796 30:4587796 31:4587796
-w 32:4587796 33:4587796 34:4587796 35:4587796 38:8974 39:8974
+w 32:4587796 33:4587796 34:4587796 35:4587796 38:8974 39:8974 40:8974 41:8974 42:8974
 f 31dae0867563bfea 70 <psx_cdstream::engine::Engine<psx_cdstream::console::Mmio<true, true, true>, 0, 0, false, false, true>>::command @psx_cdstream
 w 0:5554 1:5554 2:5554 3:5554 4:5554 5:5554 6:5554 7:5554 8:5554 9:5554 10:5554 11:5554 12:5554 13:5554 14:5554 15:5554
 w 16:5554 17:5554 18:5554 19:5554 20:5554 21:5554 22:5554 23:5554 24:5554 25:5554 26:5554 27:5554 28:5554 29:5554 30:5554 31:4315
@@ -9667,7 +9667,7 @@ o de924f2dadfa9475 265 800c3d04 <hk_psx::cheats::Settings>::hurt
 o c62f865a54cb103d 17 800c4128 <hk_sim::hero_attack::HeroAttacks>::slash
 o 645db41d166aeaf4 8 800c416c hk_psx::disc::cd_stream::received
 o 3c820e441c6f2cae 20 800c418c psx_io::gpu::handoff::write_command_slow
-o b04a6b55dc63ebb1 40 800c41dc <psx_cdstream::console::Mmio<true, true, true> as psx_cdstream::hw::CdHw>::pop_sector @psx_cdstream
+o 81d9c518747f05b9 43 800c41dc <psx_cdstream::console::Mmio<true, true, true> as psx_cdstream::hw::CdHw>::pop_sector @psx_cdstream
 o 999af748645b6c6d 21 800c427c psx_io::cd::drain_response_limited
 o f375b5a14040b5db 83 800c42d0 hk_psx::disc::land_pool
 o e0ae7d9fa6ee24ca 45 800c441c hk_psx::apply_hurt
